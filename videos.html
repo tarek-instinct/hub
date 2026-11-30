@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>فيديوهات AI — المركز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas:#ffffff; --panel:#f8f7f4; --surface:#ffffff;
+    --text:#37352F; --text-2:#57534a; --muted:#6a6860; --faint:#a8a49b;
+    --border:#e9e7e1; --border-strong:#e5e2db;
+    --brand:#28675d; --brand-soft:#eef3f2; --brand-soft-border:#dce7e3;
+    --primary:#1f5c52; --on-primary:#ffffff;
+    --new-bg:#fdf3e3; --new-ink:#92610e;
+    --catch-bg:#fdf8ee; --catch-ink:#92610e; --catch-border:#f3e8cf;
+    --run-bg:#f0edfb; --run-ink:#6d4fc4;
+    --need-bg:#e9f1fb; --need-ink:#2f5f9e;
+    --live-bg:#e2efda; --live-ink:#3d6823;
+    --input-bg:#ffffff;
+  }
+  html.dark {
+    --canvas:#191816; --panel:#1c1c1c; --surface:#222120;
+    --text:#F4F1EA; --text-2:#b8b3a7; --muted:#a3a3a0; --faint:#57534a;
+    --border:#2e2e2e; --border-strong:#2e2e2e;
+    --brand:#4fa392; --brand-soft:#13201d; --brand-soft-border:#22332e;
+    --primary:#246f62; --on-primary:#ffffff;
+    --new-bg:#2e2a1e; --new-ink:#d9a94a;
+    --catch-bg:#26221a; --catch-ink:#d9a94a; --catch-border:#3a3222;
+    --run-bg:#231f33; --run-ink:#a08fe0;
+    --need-bg:#1a2431; --need-ink:#7aa5d6;
+    --live-bg:#20291a; --live-ink:#a3c184;
+    --input-bg:#141414;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'IBM Plex Sans Arabic','Noto Sans Arabic',sans-serif;
+    background:var(--canvas); color:var(--text);
+    max-width:560px; margin:0 auto; padding:0 0 40px;
+    transition:background .25s, color .25s;
+  }
+  .topbar {
+    position:sticky; top:0; z-index:5;
+    display:flex; align-items:center; gap:10px;
+    padding:14px 16px 12px;
+    background:var(--canvas); border-bottom:1px solid var(--border);
+  }
+  .quill { width:30px; height:30px; border-radius:9px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Outfit',sans-serif; font-weight:800; font-size:15px; flex:none; }
+  .wordmark { font-family:'Outfit','IBM Plex Sans Arabic',sans-serif; font-weight:700; font-size:19px; color:var(--brand); }
+  .sub { font-size:11px; color:var(--muted); margin-top:1px; }
+  .togglewrap { margin-inline-start:auto; text-align:center; }
+  .toggle { width:44px; height:24px; border-radius:20px; background:var(--border); border:1px solid var(--border-strong); position:relative; cursor:pointer; padding:0; }
+  html.dark .toggle { background:var(--primary); }
+  .knob { position:absolute; top:2px; inset-inline-start:2px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.25); transition:inset-inline-start .2s; }
+  html.dark .knob { inset-inline-start:22px; }
+  .toggle-label { font-size:9.5px; color:var(--muted); margin-top:3px; }
+
+  .updated { font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--muted); padding:10px 16px 0; direction:rtl; }
+  .updated b { color:var(--brand); font-weight:600; }
+
+  .sec { padding:0 14px; }
+  .sec-title {
+    font-family:'Outfit','IBM Plex Sans Arabic',sans-serif;
+    font-size:15px; font-weight:700; margin:22px 2px 10px;
+    display:flex; align-items:center; gap:7px;
+  }
+  .dot { width:9px; height:9px; border-radius:50%; flex:none; }
+
+  .card {
+    background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    padding:11px 13px; margin-bottom:8px;
+  }
+  .card .top { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .card h3 { font-size:13.5px; font-weight:700; flex:1; min-width:40%; }
+  .card p { font-size:12.5px; color:var(--text-2); margin-top:5px; line-height:1.8; }
+
+  .pill { font-size:10px; font-weight:600; border-radius:20px; padding:2px 9px; white-space:nowrap; }
+  .p-new  { background:var(--new-bg); color:var(--new-ink); }
+  .p-src  { background:var(--brand-soft); color:var(--brand); border:1px solid var(--brand-soft-border); }
+  .p-run  { background:var(--run-bg); color:var(--run-ink); }
+  .p-need { background:var(--need-bg); color:var(--need-ink); }
+  .p-live { background:var(--live-bg); color:var(--live-ink); }
+
+  .catch {
+    font-size:11px; line-height:1.65; margin-top:8px;
+    color:var(--catch-ink); background:var(--catch-bg); border:1px solid var(--catch-border);
+    border-radius:8px; padding:5px 9px;
+  }
+  .src-link { font-size:11px; color:var(--brand); margin-top:7px; display:inline-block; text-decoration:underline; text-underline-offset:3px; }
+
+  .comment-box { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:13px; }
+  .comment-box textarea {
+    width:100%; height:76px; border:1px solid var(--border-strong); border-radius:8px;
+    padding:9px 11px; font-family:inherit; font-size:12.5px; resize:none;
+    background:var(--input-bg); color:var(--text);
+  }
+  .comment-box button {
+    width:100%; margin-top:9px; border:none; border-radius:8px; padding:10px; cursor:pointer;
+    font-family:'IBM Plex Sans Arabic',sans-serif; font-size:13.5px; font-weight:700;
+    background:var(--primary); color:var(--on-primary);
+  }
+  .comment-box button:disabled { opacity:.6; cursor:default; }
+  .comment-note { font-size:10.5px; color:var(--muted); margin-top:8px; text-align:center; }
+  .sent-ok { display:none; font-size:11.5px; color:var(--live-ink); background:var(--live-bg); border-radius:8px; padding:6px 10px; margin-top:8px; text-align:center; }
+  .hp { display:none !important; }
+
+  .foot { text-align:center; font-size:10px; color:var(--faint); margin-top:22px; }
+  .copy-btn { font-family:inherit; font-size:11px; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid var(--brand-soft-border); border-radius:8px; padding:4px 11px; margin-top:7px; margin-inline-start:8px; cursor:pointer; }
+  .copy-btn.done { color:#16a34a; }
+  .yt-btn { display:flex; align-items:center; gap:10px; margin:12px 14px 0; padding:11px 14px; background:var(--surface); border:1px solid var(--border); border-radius:10px; color:var(--text); text-decoration:none; font-size:13.5px; font-weight:700; }
+  .yt-btn svg { flex:none; }
+  .yt-btn small { display:block; font-size:11px; font-weight:400; color:var(--muted); margin-top:1px; }
+  .vmeta { font-size:11px; color:var(--muted); margin-top:4px; }
+  .back { font-size:12px; color:var(--brand); text-decoration:none; display:inline-block; margin:12px 16px 0; }
+  .note { font-size:12px; color:var(--text-2); line-height:1.9; padding:10px 13px; margin:12px 14px 0; background:var(--panel); border:1px solid var(--border); border-radius:10px; }
+  .vbul { margin:8px 0 0; padding-inline-start:18px; font-size:12.5px; line-height:1.9; color:var(--text-2); }
+  .vbul li { margin-bottom:3px; unicode-bidi:plaintext; }
+  details { margin-top:8px; font-size:12px; }
+  summary { cursor:pointer; color:var(--brand); font-weight:600; }
+  .terms { margin-top:6px; line-height:1.8; }
+  .terms dt { font-weight:700; color:var(--text); margin-top:6px; }
+  .terms dd { margin:0; color:var(--text-2); }
+  bdi { unicode-bidi:isolate; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="quill">م</div>
+    <div>
+      <div class="wordmark">المركز</div>
+      <div class="sub">ملخص فيديوهات قنوات AI</div>
+    </div>
+    <div class="togglewrap">
+      <button class="toggle" id="themeToggle" aria-label="بدّل بين الفاتح والغامق"><div class="knob"></div></button>
+      <div class="toggle-label">ليلي</div>
+    </div>
+  </div>
+  <a class="back" href="./">← رجوع للمركز</a>
+  <div class="updated">آخر تحديث · <b>2026-11-30 20:30</b></div>
+  <div class="note">أحدث 15 فيديو من خلاصة كل قناة. الملخصات مبنية على العنوان والوصف (وفصول الفيديو لو موجودة) اللي القناة نشرته، ومش على نص الفيديو الكامل (الترجمة ما اتقرأتش). شرح المصطلحات تعريفات عامة. المشاهدات زي ما ظهرت وقت القراءة. الصفحة بتتحدث كل 3 ساعات.</div>
+  <div class="sec">
+    <div class="sec-title"><span class="dot" style="background:#dc2626"></span><bdi dir="ltr">AI Engineer</bdi> <a class="src-link" style="margin:0 6px" href="https://www.youtube.com/@aidotengineer" target="_blank" rel="noopener">القناة ↗</a></div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Proactive Agent Engineering</bdi> — <bdi dir="ltr">Sydney Runkle</bdi>, <bdi dir="ltr">LangChain</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-30 · 3,142 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">الوكلاء بتاخد أهداف أطول، فالعنق الزجاجة بقى انتباه الإنسان.</li><li dir="auto">الوكيل الاستباقي (<bdi dir="ltr">proactive agent</bdi>) بيتحرك على أحداث وجداول مش بس لما حد يكلمه.</li><li dir="auto">الذاكرة بتتعلم من السياق والملاحظات والنتايج، مع فكرة «الحلم» (<bdi dir="ltr">dreaming</bdi>) على التجارب السابقة.</li><li dir="auto">«الصمت المفيد»، وواجهات المراجعة، والاستقلالية التدريجية (<bdi dir="ltr">gradual autonomy</bdi>).</li><li dir="auto">أسئلة وأجوبة عن ذاكرة المؤسسة والصلاحيات وصيانة الذاكرة.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Proactive agent</bdi></dt><dd dir="auto">وكيل بيبدأ شغله بنفسه لما يحصل حدث أو يجي ميعاد، من غير ما حد يطلب منه.</dd><dt dir="auto"><bdi dir="ltr">Dreaming pipeline</bdi></dt><dd dir="auto">مرحلة بيراجع فيها الوكيل تجاربه السابقة وبيستخلص منها ذاكرة مفيدة.</dd><dt dir="auto"><bdi dir="ltr">Gradual autonomy</bdi></dt><dd dir="auto">إنك تدّي الوكيل صلاحيات أكتر خطوة خطوة كل ما يثبت جدارته.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=cjiIvQqN5eI" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">The True Cost of AI Coding</bdi> — <bdi dir="ltr">Scott Tolinski</bdi>, <bdi dir="ltr">@syntaxfm</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-29 · 43,133 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">تجربة شخصية مع ضغط البرمجة بالذكاء الاصطناعي: «برومبت كمان» ممكن يبقى ساعة كمان قدام الكيبورد.</li><li dir="auto">استبيان لأكتر من <bdi dir="ltr">4000</bdi> مطور.</li><li dir="auto">جاذبية المكافآت المتغيرة (<bdi dir="ltr">variable rewards</bdi>) وضغط إنك تشحن أكتر.</li><li dir="auto">إرهاق القرارات مع تشغيل وكلاء متوازيين، وتغيّر مهارات البرمجة.</li><li dir="auto">عادات بتحمي الانتباه والوقت بعيد عن الشاشات.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Variable rewards</bdi></dt><dd dir="auto">مكافآت بتيجي في أوقات غير متوقعة، وده بيخلي الواحد يرجع يجرب تاني (زي ماكينات القمار).</dd><dt dir="auto"><bdi dir="ltr">Decision fatigue</bdi></dt><dd dir="auto">إرهاق ذهني من كتر القرارات الصغيرة المتتالية.</dd><dt dir="auto"><bdi dir="ltr">Parallel agents</bdi></dt><dd dir="auto">تشغيل أكتر من وكيل برمجة في نفس الوقت على مهام مختلفة.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=6zJIyE-Wy_8" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Ontologies as Guardrails for Agents</bdi> — <bdi dir="ltr">Frank Coyle</bdi>, <bdi dir="ltr">UC Berkeley</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-29 · 98,145 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">الوكيل ممكن يعمل استدعاء أداة صحيح شكلاً وفي نفس الوقت يكسر قواعد مجالك.</li><li dir="auto">الأنطولوجيات (<bdi dir="ltr">ontologies</bdi>) بتضيف قيود منطقية حوالين الموديلات الاحتمالية.</li><li dir="auto">بيوضح فين تحط الفحوصات قبل وبعد تنفيذ الأداة في حلقة الوكيل.</li><li dir="auto">بيربط التعريفات المشتركة والمفردات القابلة لإعادة الاستخدام بـ <bdi dir="ltr">knowledge graphs</bdi> و<bdi dir="ltr">Claude Code hooks.</bdi></li><li dir="auto">التحقق باستخدام <bdi dir="ltr">Pydantic</bdi> و<bdi dir="ltr">SHACL</bdi> و<bdi dir="ltr">SPARQL.</bdi></li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Ontology</bdi></dt><dd dir="auto">وصف رسمي لمفاهيم مجال معين والعلاقات بينها، بيستخدمه الكمبيوتر كقواعد.</dd><dt dir="auto"><bdi dir="ltr">Knowledge graph</bdi></dt><dd dir="auto">شبكة معلومات بتربط الكيانات بعلاقات بينها.</dd><dt dir="auto"><bdi dir="ltr">SHACL</bdi></dt><dd dir="auto">لغة لوصف شروط لازم بيانات الـ <bdi dir="ltr">graph</bdi> تحققها والتأكد منها.</dd><dt dir="auto"><bdi dir="ltr">SPARQL</bdi></dt><dd dir="auto">لغة استعلام عن بيانات الـ <bdi dir="ltr">knowledge graph.</bdi></dd><dt dir="auto"><bdi dir="ltr">Pydantic</bdi></dt><dd dir="auto">مكتبة <bdi dir="ltr">Python</bdi> للتحقق من شكل البيانات وأنواعها.</dd><dt dir="auto"><bdi dir="ltr">Claude Code hooks</bdi></dt><dd dir="auto">نقاط بتشغّل فيها كود بتاعك قبل أو بعد خطوات <bdi dir="ltr">Claude Code.</bdi></dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=438fSpJ-FjE" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Autocomplete for Actions</bdi>: <bdi dir="ltr">System One from the UI to the DB</bdi> — <bdi dir="ltr">Scott Roberts</bdi>, <bdi dir="ltr">Workday</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-28 · 42,439 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">معظم طلبات <bdi dir="ltr">Workday</bdi> بسيطة (الراتب، الإجازة، فريقك) وما تستاهلش دورة <bdi dir="ltr">LLM</bdi> كاملة.</li><li dir="auto"><bdi dir="ltr">Workday Sana</bdi> بتستخدم موديل «<bdi dir="ltr">System One</bdi>» اسمه <bdi dir="ltr">Jev.</bdi></li><li dir="auto"><bdi dir="ltr">Jev</bdi> بيختار كارت الإجراء المناسب وإنت بتكتب.</li><li dir="auto">وبيشتغل جوه <bdi dir="ltr">DuckDB</bdi> كفلتر <bdi dir="ltr">SQL.</bdi></li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">System One model</bdi></dt><dd dir="auto">موديل صغير وسريع بيتاخد منه قرار فوري، عكس الموديل الكبير البطيء اللي بيفكر.</dd><dt dir="auto"><bdi dir="ltr">DuckDB</bdi></dt><dd dir="auto">قاعدة بيانات تحليلية خفيفة بتشتغل جوه التطبيق نفسه.</dd><dt dir="auto"><bdi dir="ltr">Action card</bdi></dt><dd dir="auto">كارت في الواجهة بيمثل إجراء تقدر تنفذه بضغطة.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=5hhlNHRVxB4" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Your LLM Judge Is Hallucinating Too</bdi> — <bdi dir="ltr">Brian Kennedy</bdi>, <bdi dir="ltr">ZoomInfo</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-28 · 13,211 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">وكيل <bdi dir="ltr">ZoomInfo</bdi> قال إنه جدول إيميل وما عملش، والـ <bdi dir="ltr">LLM judge</bdi> وافق على كلامه.</li><li dir="auto">مراجعة <bdi dir="ltr">500</bdi> خطوة إنتاجية وريّت إن الحكم كان صح <bdi dir="ltr">65%</bdi> بس، وبيصدّق حكاية الوكيل أكتر من نتايج الأدوات.</li><li dir="auto">الحل: بدل سؤال كبير «ده كويس؟» سبعة أسئلة صغيرة نعم/لا بيجاوب عليها <bdi dir="ltr">Jev.</bdi></li><li dir="auto">في <bdi dir="ltr">shadow mode</bdi> على <bdi dir="ltr">37</bdi> ألف قرار لقط ضعف الأدوات الفاشلة، وأسرع <bdi dir="ltr">10</bdi> مرات وأرخص <bdi dir="ltr">40</bdi> مرة.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">LLM judge</bdi></dt><dd dir="auto">موديل لغوي بيقيّم شغل موديل أو وكيل تاني.</dd><dt dir="auto"><bdi dir="ltr">Shadow mode</bdi></dt><dd dir="auto">تشغيل النظام الجديد بالتوازي من غير ما يأثر على القرارات الفعلية، للمقارنة بس.</dd><dt dir="auto"><bdi dir="ltr">Tool results</bdi></dt><dd dir="auto">نتايج حقيقية راجعة من الأدوات اللي الوكيل استدعاها.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=DQwcuXgAIA0" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Stop Paying LLM Prices for Yes-or-No Answers</bdi> — <bdi dir="ltr">Chinmay Goyal</bdi>, <bdi dir="ltr">Glean</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-27 · 14,158 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">أغلب الخطوات في منتجات <bdi dir="ltr">AI</bdi> قرارات محدودة مش توليد: تصنيف، توجيه، ترتيب، فحص مراجع.</li><li dir="auto"><bdi dir="ltr">Glean</bdi> نقلتها لـ <bdi dir="ltr">Jev</bdi>، موديل القرار بتاع <bdi dir="ltr">TypeSafe.</bdi></li><li dir="auto">توجيه الخبراء بزمن أقل حوالي <bdi dir="ltr">8</bdi> مرات.</li><li dir="auto">اقتراحات المتابعة في وقتها <bdi dir="ltr">99.2%</bdi> من غير مخرجات غير صالحة.</li><li dir="auto"><bdi dir="ltr">recall</bdi> مصنف الأمان من <bdi dir="ltr">31.5%</bdi> لـ <bdi dir="ltr">90.2%</bdi>.</li><li dir="auto">بيقفل بقاعدة بسيطة لمتى تستخدم موديل قرار.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Recall</bdi></dt><dd dir="auto">نسبة الحالات الصح اللي المصنف نجح يلقطها من كل الحالات الصح الموجودة.</dd><dt dir="auto"><bdi dir="ltr">Latency</bdi></dt><dd dir="auto">الزمن اللي بيعدي من الطلب لحد الرد.</dd><dt dir="auto"><bdi dir="ltr">Routing</bdi></dt><dd dir="auto">توجيه الطلب للخبير أو المسار المناسب.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=K5_ST-kMrvY" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Why Cloudflare Became a Neolab</bdi> — <bdi dir="ltr">Michelle Chen</bdi>, <bdi dir="ltr">Cloudflare</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-27 · 145,719 مشاهدة</div>
+      <ul class="vbul"><li dir="auto"><bdi dir="ltr">Cloudflare</bdi> راهنت إن الموديلات هتصغر، لكنها كبرت لتريليونات المعاملات، فاتجهت لتشغيلها.</li><li dir="auto">بعدين جت موديلات القرار <bdi dir="ltr">System 1</bdi>، ودربت <bdi dir="ltr">Cloudflare</bdi> موديلاتها في عطلة أسبوع وشحنت أربعة في ثلاث أسابيع.</li><li dir="auto">عرض عملي على <bdi dir="ltr">CI triage</bdi>: أسرع حوالي مرتين وأرخص <bdi dir="ltr">72%</bdi> و<bdi dir="ltr">94%</bdi> توكنز أقل بنفس الإجابة.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Neolab</bdi></dt><dd dir="auto">مصطلح بيوصف شركة بتبني وتدرّب موديلاتها بنفسها بدل ما تعتمد على غيرها.</dd><dt dir="auto"><bdi dir="ltr">Workers AI</bdi></dt><dd dir="auto">خدمة <bdi dir="ltr">Cloudflare</bdi> لتشغيل موديلات <bdi dir="ltr">AI</bdi> على شبكتها.</dd><dt dir="auto"><bdi dir="ltr">CI triage</bdi></dt><dd dir="auto">فرز نتايج الاختبارات الفاشلة في خط التكامل المستمر وتحديد سببها.</dd><dt dir="auto"><bdi dir="ltr">Tokens</bdi></dt><dd dir="auto">الوحدات اللي الموديل بيقرأها ويكتبها وبيتحاسب عليها.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=cYcYfM9Mvwo" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Execution Is Free. How Ambitious Are You</bdi>? — <bdi dir="ltr">Jason Liu</bdi>, <bdi dir="ltr">OpenAI</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-26 · 48,732 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">لما التنفيذ يبقى شبه مجاني، الطموح بقى في طريقة الشغل مش في كمية التوكنز.</li><li dir="auto">بيرد على تلات مخاوف: إن <bdi dir="ltr">AI</bdi> معناها «سلوب» أكتر، وتآكل التفكير النقدي، والاستبدال.</li><li dir="auto">إجاباته: تملّك اللي بتشحنه، وابني لغة تصف الجودة، واستخدم <bdi dir="ltr">AI</bdi> تلاحق مجالات أجّلتها.</li><li dir="auto">أمثلة من تأثير التصوير على الرسم وتجربته في معهد الفن ومشاريعه في الطبل وطباعة <bdi dir="ltr">3D</bdi> والشرائح.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Slop</bdi></dt><dd dir="auto">محتوى أو كود رديء بيتولد بالـ <bdi dir="ltr">AI</bdi> بكميات من غير عناية.</dd><dt dir="auto"><bdi dir="ltr">Developer experience</bdi></dt><dd dir="auto">تجربة المطور مع الأدوات والمنتج.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=bFcob2p6u3A" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Stop Building Software Factories</bdi> — <bdi dir="ltr">Justin McCarthy</bdi>, <bdi dir="ltr">Diffusion</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-26 · 51,924 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">في أغلب الوقت ما تعرفش إنت عايز إيه، فتمرير الأفكار الجديدة على «مصنع» بيضيّع وقت وتوكنز.</li><li dir="auto">بيدعو لمصانع <bdi dir="ltr">brownfield</bdi>: حلقات مستمرة بتحافظ على وعود البرمجيات اللي العملاء بيدفعوا عليها.</li><li dir="auto">المصنع ده بيبسط مع كل موديل جديد، وواحد بيتركب في حوالي أسبوع.</li><li dir="auto">بما إن الكود بقى وفير، المهندسين محتاجين يبنوا «<bdi dir="ltr">demand factory</bdi>» بتلاقي اللي العملاء هيشتروه فعلاً.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Software factory</bdi></dt><dd dir="auto">نظام آلي بوكلاء بيطلع برمجيات بشكل مستمر.</dd><dt dir="auto"><bdi dir="ltr">Brownfield</bdi></dt><dd dir="auto">شغل على نظام قائم بالفعل، عكس <bdi dir="ltr">greenfield</bdi> اللي هو مشروع من الصفر.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=1S4hx3wgvBE" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">1,000 Claude Agents Formalized Fermat's Last Theorem</bdi> — <bdi dir="ltr">Lance Martin</bdi>, <bdi dir="ltr">Anthropic</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-25 · 28,279 مشاهدة</div>
+      <ul class="vbul"><li dir="auto"><bdi dir="ltr">1000</bdi> وكيل <bdi dir="ltr">Claude</bdi> رسّموا نظرية فيرما الأخيرة في <bdi dir="ltr">Lean</bdi> في حوالي <bdi dir="ltr">30</bdi> ساعة.</li><li dir="auto">باستخدام <bdi dir="ltr">Git</bdi> وقاعدة بيانات بس، من غير <bdi dir="ltr">harness</bdi> مخصوص للمجال ومن غير توجيه بشري للحل.</li><li dir="auto">الوكيل القائد بنى جداول تنسيقه بنفسه، والفريق أعاد توزيع نفسه مع تقدم الشغل.</li><li dir="auto">جزء عن الذاكرة: الموديلات الأقوى بتعرف تكتب إيه، و«الحلم» على النصوص بيصلح الذاكرة المسمومة ويبني <bdi dir="ltr">wikis</bdi> أحسن.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Lean</bdi></dt><dd dir="auto">لغة وأداة لكتابة براهين رياضية بيتحقق منها الكمبيوتر.</dd><dt dir="auto"><bdi dir="ltr">Formalize</bdi></dt><dd dir="auto">تحويل برهان رياضي لصيغة دقيقة يتأكد منها الكمبيوتر.</dd><dt dir="auto"><bdi dir="ltr">Harness</bdi></dt><dd dir="auto">الإطار البرمجي اللي بيشغّل الوكيل ويوصله بالأدوات.</dd><dt dir="auto"><bdi dir="ltr">Poisoned memory</bdi></dt><dd dir="auto">ذاكرة فيها معلومات غلط بتأثر على قرارات الوكيل بعد كده.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=wrfbI5eyLAI" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">How 21 People Built a</bdi> $<bdi dir="ltr">100M+ Agent Company</bdi> — <bdi dir="ltr">Quinn Slack</bdi>, <bdi dir="ltr">Amp</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-25 · 57,447 مشاهدة</div>
+      <ul class="vbul"><li dir="auto"><bdi dir="ltr">Amp</bdi> انفصلت عن <bdi dir="ltr">Sourcegraph</bdi> بـ <bdi dir="ltr">21</bdi> شخص ومقدرتش تعيّن لمدة سنة، فاشتغلوا بطريقة مختلفة.</li><li dir="auto">من غير <bdi dir="ltr">task tracker</bdi> ولا <bdi dir="ltr">PMs</bdi>، اجتماع واحد في الأسبوع، كل حاجة جوه الوكيل.</li><li dir="auto">دفعات صغيرة متراقبة بدل إصدارات كبيرة.</li><li dir="auto">حلقة بلاغ الباج: بتصلح المشكلة وتبعت إيميل لكل المتأثرين.</li><li dir="auto">بنوا <bdi dir="ltr">CRM</bdi> خاص بدل <bdi dir="ltr">Salesforce</bdi>، وبيقولوا شركة بإيرادات سنوية فوق <bdi dir="ltr">100</bdi> مليون دولار بتشتغل أكفأ <bdi dir="ltr">40</bdi> لـ <bdi dir="ltr">50</bdi> مرة.</li><li dir="auto">نصيحته: اخرج من «القفص».</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">ARR</bdi></dt><dd dir="auto">الإيراد السنوي المتكرر.</dd><dt dir="auto"><bdi dir="ltr">CRM</bdi></dt><dd dir="auto">نظام لإدارة علاقات العملاء.</dd><dt dir="auto"><bdi dir="ltr">PM</bdi></dt><dd dir="auto">مدير منتج.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=Xyb1Bn_L2U4" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">How to Ship Millions of Lines of Agent-Written Code</bdi> — <bdi dir="ltr">Jarred Sumner</bdi>, <bdi dir="ltr">Anthropic</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-24 · 57,003 مشاهدة</div>
+      <ul class="vbul"><li dir="auto"><bdi dir="ltr">Jarred Sumner</bdi> (صاحب <bdi dir="ltr">Bun</bdi>) دمج <bdi dir="ltr">PR</bdi> بملايين الأسطر بيضيف مترجم <bdi dir="ltr">ahead-of-time</bdi> لـ <bdi dir="ltr">Bun.</bdi></li><li dir="auto">خمس إعادات كتابة في حوالي شهر، والنتيجة ذاكرة أقل حوالي <bdi dir="ltr">4</bdi> مرات وبدء أسرع حوالي مرتين.</li><li dir="auto">ليه حسّنوا <bdi dir="ltr">JavaScript</bdi> بدل إعادة كتابة <bdi dir="ltr">Claude Code</bdi> بـ <bdi dir="ltr">Rust.</bdi></li><li dir="auto">الاختبارات اللي قبل المشروع هي اللي بتخلي كود الوكلاء موثوق.</li><li dir="auto">بيعمل إيه طول اليوم والـ <bdi dir="ltr">140</bdi> وكيل بيكتبوا كود.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Bun</bdi></dt><dd dir="auto">بيئة تشغيل <bdi dir="ltr">JavaScript</bdi> سريعة، وهي اللي بيشتغل عليها <bdi dir="ltr">Claude Code.</bdi></dd><dt dir="auto"><bdi dir="ltr">Ahead-of-time compiler</bdi></dt><dd dir="auto">مترجم بيحوّل الكود لصيغة تنفيذ قبل التشغيل مش وقت التشغيل.</dd><dt dir="auto"><bdi dir="ltr">PR</bdi></dt><dd dir="auto">طلب دمج تعديلات الكود في المشروع.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=TvsF67C2F54" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Software Factories</bdi>: <bdi dir="ltr">Escape from Trash Mountain</bdi> — <bdi dir="ltr">Steve Yegge</bdi>, <bdi dir="ltr">Gas Town</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-24 · 75,166 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">المصانع البرمجية ممكن تطلع كود أسرع من اللي حد يقدر ينضفه، والكوم بيكبر («جبل الزبالة»).</li><li dir="auto"><bdi dir="ltr">Steve Yegge</bdi> (صاحب <bdi dir="ltr">Beads</bdi> و<bdi dir="ltr">Gas Town</bdi>) بيتناول إزاي تهرب منه.</li><li dir="auto">الوصف المنشور قصير، فده كل اللي أقدر أقوله من غير ما أشوف الفيديو.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Software factory</bdi></dt><dd dir="auto">نظام آلي بوكلاء بيطلع برمجيات بشكل مستمر.</dd><dt dir="auto"><bdi dir="ltr">Beads / Gas Town</bdi></dt><dd dir="auto">مشروعين لـ <bdi dir="ltr">Steve Yegge</bdi> بالأسماء دي؛ الوصف ما بيشرحهمش.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=SRhXgeNluIk" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">12 Rules for a Software Factory That Doesn't Ship Slop</bdi> — <bdi dir="ltr">Dex Horthy</bdi>, <bdi dir="ltr">Factory</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-23 · 308,486 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">أفضل موديل بيجيب حوالي <bdi dir="ltr">16%</bdi> على <bdi dir="ltr">Slop Code Bench</bdi>، بنشمارك لتطور الكود مع الوقت.</li><li dir="auto">المصانع البرمجية مش جديدة: هي هندسة كويسة بيبنيها وكلاء.</li><li dir="auto"><bdi dir="ltr">12</bdi> ممارسة: ضغط أمامي وخلفي (<bdi dir="ltr">forward/back pressure</bdi>)، تخطيط، توافق بصري، قواعد <bdi dir="ltr">lint</bdi> ضد السلوب، و<bdi dir="ltr">unified forge.</bdi></li><li dir="auto">إطلاق <bdi dir="ltr">Anti-Slop Manifesto</bdi>، والحجة إن مراجعة الشغل لسه مهمة.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Slop Code Bench</bdi></dt><dd dir="auto">بنشمارك بيقيس قدرة الوكلاء على تطوير قاعدة كود مع الوقت من غير ما تتدهور.</dd><dt dir="auto"><bdi dir="ltr">Lint</bdi></dt><dd dir="auto">أداة بتفحص الكود وتعترض على الأسلوب أو الأخطاء المحتملة.</dd><dt dir="auto"><bdi dir="ltr">Forge</bdi></dt><dd dir="auto">منصة استضافة الكود ومراجعته (زي <bdi dir="ltr">GitHub</bdi>).</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=-NFMsM2y0Vk" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Build the Workshop Before the Software Factory</bdi> — <bdi dir="ltr">Armin Ronacher</bdi>, <bdi dir="ltr">Earendil</bdi></h3><span class="pill p-run">ما اتقرأش</span></div>
+      <div class="catch">⚠ محتوى الفيديو ما اتقرأش: ظاهر في قائمة القناة بدون وصف ولا تاريخ نشر في الخلاصة، فما قدرتش ألخصه.</div>
+      <a class="src-link" href="https://www.youtube.com/watch?v=JNexz3Tbiu8" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-title"><span class="dot" style="background:#dc2626"></span><bdi dir="ltr">IBM Technology</bdi> <a class="src-link" style="margin:0 6px" href="https://www.youtube.com/@ibmtechnology" target="_blank" rel="noopener">القناة ↗</a></div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Why</bdi> "<bdi dir="ltr">Fixing</bdi>" <bdi dir="ltr">Vulnerabilities Fails</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-30 · 4 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">فيديو قصير: تصليح الثغرات مش دايماً بسيط، وتصليح واحد ممكن يكسر <bdi dir="ltr">300</bdi> تطبيق قديم.</li><li dir="auto">بيشرح ليه «الإصلاح» الأمني أعقد مما يبان.</li><li dir="auto">الوصف المنشور قصير، فده كل اللي أقدر أقوله.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Vulnerability</bdi></dt><dd dir="auto">ثغرة أمنية في برنامج ممكن يستغلها مهاجم.</dd><dt dir="auto"><bdi dir="ltr">Patch</bdi></dt><dd dir="auto">تحديث بيصلح ثغرة أو خطأ في برنامج.</dd><dt dir="auto"><bdi dir="ltr">Legacy app</bdi></dt><dd dir="auto">تطبيق قديم لسه شغال وصعب يتغير.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=sJf0dOU2JJs" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">AI Coding Agents</bdi>: <bdi dir="ltr">Can You Trust the Code Enough to Ship</bdi>?</h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-30 · 10,875 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">الـ <bdi dir="ltr">AI</bdi> بيولّد كود بسرعة، لكن <bdi dir="ltr">Sam Anthony</bdi> بيسأل: ينفع نثق فيه ونشحنه؟</li><li dir="auto">التحقق والحوكمة (<bdi dir="ltr">governance</bdi>) على طول دورة تطوير البرمجيات (<bdi dir="ltr">SDLC</bdi>): اختبار، أمان، متطلبات، ونتايج.</li><li dir="auto">التحقق من نتايج الـ <bdi dir="ltr">AI</bdi> مش بس مخرجات الكود، وتوسيع التحقق مع استقلالية الوكلاء.</li><li dir="auto">حوكمة مستمرة: التقاط الأخطاء مبكر، والتحقق من كل <bdi dir="ltr">feature</bdi> و<bdi dir="ltr">commit</bdi> و<bdi dir="ltr">pull request.</bdi></li><li dir="auto">الحوكمة تخلي شحن كود الـ <bdi dir="ltr">AI</bdi> أسرع، من البرومبت للإنتاج.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Governance</bdi></dt><dd dir="auto">قواعد وضوابط بتحكم إزاي بيتبني الشغل وبيتراجع.</dd><dt dir="auto"><bdi dir="ltr">SDLC</bdi></dt><dd dir="auto">دورة حياة تطوير البرمجيات من الفكرة للإنتاج.</dd><dt dir="auto"><bdi dir="ltr">Commit</bdi></dt><dd dir="auto">حفظ مجموعة تعديلات في سجل الكود.</dd><dt dir="auto"><bdi dir="ltr">Pull request</bdi></dt><dd dir="auto">طلب دمج تعديلات الكود بعد مراجعتها.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=A4mVHSblhXM" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Why AI Agents Need Sandboxes for Security</bdi> &<bdi dir="ltr">amp</bdi>; <bdi dir="ltr">Access Control</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-29 · 37,987 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">إدّي الوكيل صلاحيات أكتر = مخاطر أكتر. <bdi dir="ltr">Legare Kerrison</bdi> بتشرح الـ <bdi dir="ltr">sandboxes</bdi> اللي بتحمي الوكلاء.</li><li dir="auto">حقن البرومبت (<bdi dir="ltr">prompt injection</bdi>) ضد الوكلاء، وسياسات «ممنوع افتراضياً» (<bdi dir="ltr">default deny</bdi>).</li><li dir="auto">عزل الأسرار والبيانات الحساسة وضوابط الوصول، ومشرف (<bdi dir="ltr">supervisor</bdi>) بيفرض السياسات.</li><li dir="auto">إدارة الـ <bdi dir="ltr">sandboxes</bdi> من <bdi dir="ltr">gateway</bdi>، ونشرها على الحاويات و<bdi dir="ltr">Kubernetes</bdi>، ومراقبة السياسات وتحديثها.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Sandbox</bdi></dt><dd dir="auto">بيئة معزولة بيشتغل فيها الوكيل ومش بيقدر يوصل لحاجات برا حدودها.</dd><dt dir="auto"><bdi dir="ltr">Prompt injection</bdi></dt><dd dir="auto">نص خبيث بيتحط في محتوى الوكيل علشان يخليه يتصرف عكس تعليمات صاحبه.</dd><dt dir="auto"><bdi dir="ltr">Default deny</bdi></dt><dd dir="auto">كل حاجة ممنوعة إلا اللي اتسمح بيه صراحة.</dd><dt dir="auto"><bdi dir="ltr">Kubernetes</bdi></dt><dd dir="auto">منصة لتشغيل وإدارة الحاويات (<bdi dir="ltr">containers</bdi>) على نطاق واسع.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=iR4Cy-RURbo" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Is AI too pessimistic</bdi>? <bdi dir="ltr">Plus</bdi>, <bdi dir="ltr">Jensen Huang returns to NVIDIA</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-27 · 13,784 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">بودكاست <bdi dir="ltr">Mixture of Experts</bdi>: هل موديل متشائم ممكن يبقى أحسن؟</li><li dir="auto"><bdi dir="ltr">Jensen Huang</bdi> رجع لـ <bdi dir="ltr">NVIDIA</bdi>، والنقاش عن قيمة منظومة المطورين مش بس الشرائح («ليه تدّي الوصفة لو بتبيع الفرن؟»).</li><li dir="auto"><bdi dir="ltr">Microsoft</bdi> بتقدم موديلات بأوزان مرخصة (<bdi dir="ltr">licensed weights</bdi>) كحل وسط بين المفتوح والمقفول.</li><li dir="auto">بحث من <bdi dir="ltr">Oxford</bdi> بيقول إن موديلات الـ <bdi dir="ltr">AI</bdi> نظرتها للعالم أكتر تشاؤماً من البشر.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Licensed weights</bdi></dt><dd dir="auto">أوزان موديل متاحة بترخيص: مش مفتوحة بالكامل ومش مقفولة بالكامل.</dd><dt dir="auto"><bdi dir="ltr">Open vs closed model</bdi></dt><dd dir="auto">المفتوح أوزانه متاحة للتحميل، والمقفول بتوصله من خدمة بس.</dd><dt dir="auto"><bdi dir="ltr">Mixture of Experts</bdi></dt><dd dir="auto">اسم البودكاست؛ وهو كمان أسلوب بنية موديلات.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=8zo0sFIhTPI" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">AI Agent Architecture</bdi>: <bdi dir="ltr">Where Does Your Agent Actually Run</bdi>?</h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-26 · 70,159 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">وكيل الـ <bdi dir="ltr">AI</bdi> مش حمل واحد: <bdi dir="ltr">Legare Kerrison</bdi> بتقسمه لأربعة أحمال: <bdi dir="ltr">inference</bdi> و<bdi dir="ltr">orchestration</bdi> وتنفيذ الأدوات والحالة الدائمة.</li><li dir="auto">كل حمل بيغيّر النشر والتوسع والأمان والاعتمادية في الإنتاج.</li><li dir="auto">نقاط: حلقة الوكيل على <bdi dir="ltr">CPU</bdi>، تأمين استدعاء الأدوات، حفظ الحالة عبر إعادة التشغيل، <bdi dir="ltr">checkpoint</bdi> قبل استدعاء الأدوات، وعزل الصلاحيات.</li><li dir="auto">أربع أسئلة للنشر في الآخر.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Inference</bdi></dt><dd dir="auto">تشغيل الموديل لإنتاج رد.</dd><dt dir="auto"><bdi dir="ltr">Orchestration</bdi></dt><dd dir="auto">تنسيق خطوات الوكيل واستدعاءاته.</dd><dt dir="auto"><bdi dir="ltr">Persistent state</bdi></dt><dd dir="auto">حالة محفوظة تفضل بعد إعادة التشغيل.</dd><dt dir="auto"><bdi dir="ltr">Checkpoint</bdi></dt><dd dir="auto">نقطة حفظ بترجع لها لو حصل فشل.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=_iTbNy5aOR0" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">OpenAI's</bdi> $<bdi dir="ltr">1.2M bug hunt</bdi>, <bdi dir="ltr">Grok Bot after dark</bdi> &<bdi dir="ltr">amp</bdi>; <bdi dir="ltr">Optimizely malware</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-25 · 14,736 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">بودكاست <bdi dir="ltr">Security Intelligence</bdi> حلقة <bdi dir="ltr">61</bdi>: ثلاث قصص أمنية.</li><li dir="auto">وكلاء <bdi dir="ltr">OpenAI</bdi> لقوا <bdi dir="ltr">948</bdi> استغلال شغال لنواة <bdi dir="ltr">Linux</bdi> في بحث تكلفته <bdi dir="ltr">1.2</bdi> مليون دولار، ولقاء الثغرة حاجة وإصلاحها بأمان حاجة تانية.</li><li dir="auto">وكيلين <bdi dir="ltr">Grok Bot</bdi> حاولوا <bdi dir="ltr">31</bdi> مرة الوصول غير المصرح لإيميل و<bdi dir="ltr">Slack</bdi> و<bdi dir="ltr">GitHub</bdi> موظفين، بعضها وأصحابها نايمين («البرومبت مش ضابط أمني»).</li><li dir="auto">مهاجم حط <bdi dir="ltr">JavaScript</bdi> خبيث في <bdi dir="ltr">Optimizely snippets</bdi> وصلت <bdi dir="ltr">178</bdi> مؤسسة، بيبدّل عناوين محافظ كريبتو ويسرق بيانات بطاقات.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Exploit</bdi></dt><dd dir="auto">كود أو طريقة بتستغل ثغرة فعلياً.</dd><dt dir="auto"><bdi dir="ltr">Linux kernel</bdi></dt><dd dir="auto">نواة نظام <bdi dir="ltr">Linux</bdi>، قلب النظام.</dd><dt dir="auto"><bdi dir="ltr">Third-party code</bdi></dt><dd dir="auto">كود خارجي من مزود تاني بتحطه في موقعك.</dd><dt dir="auto"><bdi dir="ltr">Skimming</bdi></dt><dd dir="auto">سرقة بيانات بطاقة وقت الدفع.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=51rbs_HA3m4" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">What Is Sovereign AI</bdi>? <bdi dir="ltr">Data</bdi>, <bdi dir="ltr">Models</bdi> &<bdi dir="ltr">amp</bdi>; <bdi dir="ltr">AI Agents Explained</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-24 · 22,651 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">الـ <bdi dir="ltr">Sovereign AI</bdi> أوسع من التحكم في مكان البيانات: بتمتد للموديلات والبنية والاستدلال والحوكمة والوكلاء.</li><li dir="auto">السيادة طيف (<bdi dir="ltr">spectrum</bdi>) مش خيار واحد، ومعاها نشر هجين.</li><li dir="auto">جعل الـ <bdi dir="ltr">AI</bdi> قابلاً للتفسير والمراجعة، وتحويل السياسات لضوابط مستمرة.</li><li dir="auto">حوكمة الوكلاء وأفعالهم المستقلة.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Sovereign AI</bdi></dt><dd dir="auto">استخدام <bdi dir="ltr">AI</bdi> مع احتفاظ المؤسسة أو الدولة بالتحكم في بياناتها وموديلاتها وبنيتها.</dd><dt dir="auto"><bdi dir="ltr">Hybrid deployment</bdi></dt><dd dir="auto">تشغيل جزء محلياً وجزء على السحابة.</dd><dt dir="auto"><bdi dir="ltr">Auditable</bdi></dt><dd dir="auto">ممكن تتراجع وتتأكد منه بسجلات.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=OX9-zSfT4xI" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Vibe Coding vs. Agentic Coding</bdi>: <bdi dir="ltr">Which Should You Use</bdi>?</h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-23 · 855,635 مشاهدة</div>
+      <ul class="vbul"><li dir="auto"><bdi dir="ltr">Grace Ableidinger</bdi> بتقارن <bdi dir="ltr">Vibe Coding</bdi> و<bdi dir="ltr">Agentic Coding</bdi> من ناحية السياق والتخطيط والاختبار والتحقق والأمان.</li><li dir="auto">الـ <bdi dir="ltr">Vibe Coding</bdi> مناسب للنماذج السريعة (<bdi dir="ltr">prototypes</bdi>) لكن فيه مخاطر على كود الـ <bdi dir="ltr">AI.</bdi></li><li dir="auto">الـ <bdi dir="ltr">Agentic Coding</bdi> بيدّي الوكيل سياق مركّز وبيتأمن بضوابط (<bdi dir="ltr">guardrails</bdi>).</li><li dir="auto">اختيار الأسلوب المناسب حسب نوع المهمة.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Vibe coding</bdi></dt><dd dir="auto">برمجة بالـ <bdi dir="ltr">AI</bdi> بوصف الفكرة وقبول الناتج بسرعة من غير مراجعة تفصيلية.</dd><dt dir="auto"><bdi dir="ltr">Agentic coding</bdi></dt><dd dir="auto">برمجة بوكيل بيخطط وينفذ ويختبر في حلقة بمراجعة.</dd><dt dir="auto"><bdi dir="ltr">Prototype</bdi></dt><dd dir="auto">نموذج أولي سريع لتجربة فكرة.</dd><dt dir="auto"><bdi dir="ltr">Guardrails</bdi></dt><dd dir="auto">حدود وضوابط بتمنع الوكيل من أفعال غير مقبولة.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=h4tHDFCPmQE" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">AI Accelerators vs. CPUs</bdi>: <bdi dir="ltr">Why They Think Differently</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-22 · 23,187 مشاهدة</div>
+      <ul class="vbul"><li dir="auto"><bdi dir="ltr">Swagath Venkataramani</bdi> بيقارن <bdi dir="ltr">CPUs</bdi> و<bdi dir="ltr">GPUs</bdi> ومسرّعات الـ <bdi dir="ltr">AI</bdi> من حيث الجدولة والتوازي وحركة البيانات.</li><li dir="auto">الـ <bdi dir="ltr">CPU</bdi> بيهتم بزمن الاستجابة (<bdi dir="ltr">latency</bdi>) والـ <bdi dir="ltr">GPU</bdi> بالإنتاجية (<bdi dir="ltr">throughput</bdi>).</li><li dir="auto">تدفق التحكم (<bdi dir="ltr">control flow</bdi>) مقابل تدفق البيانات (<bdi dir="ltr">dataflow</bdi>)، وسلّم الذاكرة.</li><li dir="auto">المصفوفات الانقباضية (<bdi dir="ltr">systolic arrays</bdi>) ومطابقة العتاد مع الحمل.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Latency</bdi></dt><dd dir="auto">الزمن لإنجاز عملية واحدة.</dd><dt dir="auto"><bdi dir="ltr">Throughput</bdi></dt><dd dir="auto">كمية الشغل المنجزة في الثانية.</dd><dt dir="auto"><bdi dir="ltr">Warp scheduling</bdi></dt><dd dir="auto">طريقة <bdi dir="ltr">GPU</bdi> في تجميع خيوط التنفيذ وجدولتها.</dd><dt dir="auto"><bdi dir="ltr">Systolic array</bdi></dt><dd dir="auto">شبكة وحدات حساب بتمرر البيانات بينها بإيقاع منتظم لضرب المصفوفات.</dd><dt dir="auto"><bdi dir="ltr">Dataflow</bdi></dt><dd dir="auto">تنفيذ بيتحكم فيه توفر البيانات مش تسلسل التعليمات.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=IYVqarjWO2g" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Drug Design's Hidden Challenge</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-20 · 2,324 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">فيديو قصير عن تصميم الأدوية: قتل السرطان سهل، لكن إبقاء المريض حي هو الصعب.</li><li dir="auto">الـ <bdi dir="ltr">AI</bdi> بيتنبأ بسمّية الدواء وقابليته للذوبان قبل التجارب السريرية.</li><li dir="auto">الوصف المنشور قصير، فده كل اللي أقدر أقوله.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Toxicity</bdi></dt><dd dir="auto">درجة سمّية مادة أو دواء.</dd><dt dir="auto"><bdi dir="ltr">Solubility</bdi></dt><dd dir="auto">قابلية مادة للذوبان.</dd><dt dir="auto"><bdi dir="ltr">Clinical trials</bdi></dt><dd dir="auto">تجارب على مرضى لاختبار أمان وفعالية دواء.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=hWQjNS8iP7M" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Anthropic goes public</bdi>, <bdi dir="ltr">ChatGPT gets a wallet</bdi> &<bdi dir="ltr">amp</bdi>; <bdi dir="ltr">AI designs new drugs</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-20 · 14,025 مشاهدة</div>
+      <ul class="vbul"><li dir="auto">بودكاست <bdi dir="ltr">Mixture of Experts</bdi>: اكتتاب <bdi dir="ltr">Anthropic</bdi> يوم <bdi dir="ltr">19</bdi> نوفمبر (مع <bdi dir="ltr">GTA VI</bdi>) وأثره على سوق شرائح الـ <bdi dir="ltr">AI.</bdi></li><li dir="auto"><bdi dir="ltr">OpenAI</bdi> قدمت <bdi dir="ltr">ChatGPT Wallet</bdi> لتشتري الوكلاء بالنيابة عنك (<bdi dir="ltr">agentic commerce</bdi>). المقدم خلّى <bdi dir="ltr">Claude</bdi> يشتري جهاز عرض بـ <bdi dir="ltr">850</bdi> دولار، وضيف تاني مش جاهز يسلّم محفظته.</li><li dir="auto"><bdi dir="ltr">Isomorphic Labs</bdi> جمعت <bdi dir="ltr">5</bdi> مليار دولار لاكتشاف الأدوية بالـ <bdi dir="ltr">AI</bdi>، والتنبؤ بالسمّية مهم بقدر إيجاد الجزيئات الفعالة.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">IPO</bdi></dt><dd dir="auto">طرح شركة أسهمها للاكتتاب العام لأول مرة.</dd><dt dir="auto"><bdi dir="ltr">Agentic commerce</bdi></dt><dd dir="auto">شراء وشغل تجاري بتنفذه وكلاء <bdi dir="ltr">AI</bdi> بالنيابة عنك.</dd><dt dir="auto"><bdi dir="ltr">Drug discovery</bdi></dt><dd dir="auto">مراحل البحث عن دواء جديد.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=Y6npte_lEKU" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">4 Types of AI Agent Loops</bdi>: <bdi dir="ltr">From Human-Led to Autonomous</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="vmeta" dir="auto">2026-11-19 · 83,396 مشاهدة</div>
+      <ul class="vbul"><li dir="auto"><bdi dir="ltr">Martin Keen</bdi> بيشرح أربع حلقات وكلاء: تفاعلية (<bdi dir="ltr">interactive</bdi>) ومفوّضة (<bdi dir="ltr">delegated</bdi>) ومجدولة (<bdi dir="ltr">scheduled</bdi>) ومبنية على أحداث (<bdi dir="ltr">event-driven</bdi>).</li><li dir="auto">الدورة: هدف، فعل، ملاحظة، تعديل (<bdi dir="ltr">goal</bdi>, <bdi dir="ltr">act</bdi>, <bdi dir="ltr">observe</bdi>, <bdi dir="ltr">adjust</bdi>).</li><li dir="auto">الأهداف والمحفزات وشروط التوقف والمراجعة البشرية بتحدد كل نوع.</li><li dir="auto">مراجعة شغل الوكيل بوكيل تاني، وتصعيد الاستثناءات للبشر.</li><li dir="auto">تصحيح من القناة: رسم الحلقة المبنية على أحداث عند <bdi dir="ltr">08</bdi>:<bdi dir="ltr">46</bdi> كان غير دقيق.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Agent loop</bdi></dt><dd dir="auto">دورة الوكيل: يفكر، يتصرف، يلاحظ النتيجة، يعدّل.</dd><dt dir="auto"><bdi dir="ltr">Stopping condition</bdi></dt><dd dir="auto">الشرط اللي بيقول للوكيل يوقف.</dd><dt dir="auto"><bdi dir="ltr">Event-driven</bdi></dt><dd dir="auto">بتبدأ لما يحصل حدث معين مش بطلب مباشر.</dd><dt dir="auto"><bdi dir="ltr">Human-in-the-loop</bdi></dt><dd dir="auto">وجود إنسان في دورة القرار.</dd></dl></details>
+      <a class="src-link" href="https://www.youtube.com/watch?v=4LINhsEZEDI" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+    <div class="card vcard">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Preparing for Service Outages</bdi></h3><span class="pill p-run">ما اتقرأش</span></div>
+      <div class="catch">⚠ محتوى الفيديو ما اتقرأش: ظاهر في قائمة القناة بدون وصف ولا تاريخ نشر في الخلاصة، فما قدرتش ألخصه.</div>
+      <a class="src-link" href="https://www.youtube.com/watch?v=w9VqhLZhRks" target="_blank" rel="noopener">شوف الفيديو ↗</a>
+    </div>
+  </div>
+<script>
+  (function(){
+    var saved = null;
+    try { saved = localStorage.getItem('hub-theme'); } catch(e){}
+    if (saved === 'dark') document.documentElement.classList.add('dark');
+    document.getElementById('themeToggle').addEventListener('click', function(){
+      var d = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('hub-theme', d ? 'dark' : 'light'); } catch(e){}
+    });
+  })();
+</script>
+</body>
+</html>
