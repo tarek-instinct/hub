@@ -80,6 +80,7 @@
   .pill { font-size:10px; font-weight:600; border-radius:20px; padding:2px 9px; white-space:nowrap; }
   .p-new  { background:var(--new-bg); color:var(--new-ink); }
   .p-src  { background:var(--brand-soft); color:var(--brand); border:1px solid var(--brand-soft-border); }
+  .p-full { background:var(--new-bg); color:var(--new-ink); }
   .p-run  { background:var(--run-bg); color:var(--run-ink); }
   .p-need { background:var(--need-bg); color:var(--need-ink); }
   .p-live { background:var(--live-bg); color:var(--live-ink); }
@@ -147,8 +148,8 @@
     </div>
   </div>
   <a class="back" href="./">← رجوع للمركز</a>
-  <div class="updated">آخر تحديث · <b>2026-11-30 20:30</b></div>
-  <div class="note" dir="auto">الملخصات مبنية على العنوان والوصف (وفصول الفيديو لو موجودة) اللي القناة نشرته، ومش على نص الفيديو الكامل (الترجمة ما اتقرأتش). أي فيديو ما اتقرأش بيتكتب عليه «ما اتقرأش». شرح المصطلحات تعريفات عامة. الصفحة بتتحدث كل <bdi dir="ltr">3</bdi> ساعات. القنوات: <bdi dir="ltr">AI Engineer</bdi> و<bdi dir="ltr">IBM Technology</bdi> لكل قناة آخر 10 فيديوهات، وبعدها بتتضاف الجديدة بس. القنوات اللي اخترتها لسه ناقصة فيديوهات لحد ما تكمل (<bdi dir="ltr">Andrej Karpathy</bdi> و<bdi dir="ltr">Anthropic</bdi> و<bdi dir="ltr">DeepLearning.AI</bdi> و<bdi dir="ltr">Cole Medin</bdi> و<bdi dir="ltr">Fireship</bdi> و<bdi dir="ltr">Latent Space</bdi>).</div>
+  <div class="updated">آخر تحديث · <b>2026-11-30 21:15</b></div>
+  <div class="note" dir="auto">أغلب الملخصات مبنية على العنوان والوصف (وفصول الفيديو لو موجودة) اللي القناة نشرته، ومش على نص الفيديو. اللي عليه «اتقرا الترانسكريبت كله» اتقرا نصه الكامل من أوله لآخره. الترانسكريبت متاح بدون تسجيل دخول، وبقرا الأحدث الأول. أي فيديو ما اتقرأش بيتكتب عليه «ما اتقرأش». شرح المصطلحات تعريفات عامة. الصفحة بتتحدث كل <bdi dir="ltr">3</bdi> ساعات. القنوات: <bdi dir="ltr">AI Engineer</bdi> و<bdi dir="ltr">IBM Technology</bdi> لكل قناة آخر 10 فيديوهات، وبعدها بتتضاف الجديدة بس. القنوات اللي اخترتها لسه ناقصة فيديوهات لحد ما تكمل (<bdi dir="ltr">Andrej Karpathy</bdi> و<bdi dir="ltr">Anthropic</bdi> و<bdi dir="ltr">DeepLearning.AI</bdi> و<bdi dir="ltr">Cole Medin</bdi> و<bdi dir="ltr">Fireship</bdi> و<bdi dir="ltr">Latent Space</bdi>).</div>
   <details class="flt" id="flt"><summary>فلتر القنوات</summary>
     <div class="chips" id="chips"></div>
     <div class="fcount" id="fcount" dir="auto"></div>
@@ -169,16 +170,9 @@
   <div class="sec">
     <div class="sec-title"><span class="dot" style="background:#dc2626"></span><bdi dir="ltr">AI Engineer</bdi> <a class="src-link" style="margin:0 6px" href="https://www.youtube.com/@aidotengineer" target="_blank" rel="noopener">القناة ↗</a></div>
     <div class="card vcard">
-      <div class="top"><h3 dir="auto"><bdi dir="ltr">Proactive Agent Engineering</bdi> — <bdi dir="ltr">Sydney Runkle</bdi>, <bdi dir="ltr">LangChain</bdi></h3><span class="pill p-src">من الوصف</span></div>
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Proactive Agent Engineering</bdi> — <bdi dir="ltr">Sydney Runkle</bdi>, <bdi dir="ltr">LangChain</bdi></h3><span class="pill p-full">اتقرا الترانسكريبت كله</span></div>
       <div class="vmeta" dir="auto">2026-11-30 · 3,142 مشاهدة</div>
-      <ul class="vbul"><li dir="auto">الوكلاء بتاخد أهداف أطول، فالعنق الزجاجة بقى انتباه الإنسان.</li><li dir="auto">الوكيل الاستباقي (<bdi dir="ltr">proactive agent</bdi>) بيتحرك على أحداث وجداول مش بس لما حد يكلمه.</li><li dir="auto">الذاكرة بتتعلم من السياق والملاحظات والنتايج، مع فكرة «الحلم» (<bdi dir="ltr">dreaming</bdi>) على التجارب السابقة.</li><li dir="auto">«الصمت المفيد»، وواجهات المراجعة، والاستقلالية التدريجية (<bdi dir="ltr">gradual autonomy</bdi>).</li><li dir="auto">أسئلة وأجوبة عن ذاكرة المؤسسة والصلاحيات وصيانة الذاكرة.</li></ul>
-      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Proactive agent</bdi></dt><dd dir="auto">وكيل بيبدأ شغله بنفسه لما يحصل حدث أو يجي ميعاد، من غير ما حد يطلب منه.</dd><dt dir="auto"><bdi dir="ltr">Dreaming pipeline</bdi></dt><dd dir="auto">مرحلة بيراجع فيها الوكيل تجاربه السابقة وبيستخلص منها ذاكرة مفيدة.</dd><dt dir="auto"><bdi dir="ltr">Gradual autonomy</bdi></dt><dd dir="auto">إنك تدّي الوكيل صلاحيات أكتر خطوة خطوة كل ما يثبت جدارته.</dd></dl></details>
-      <a class="src-link" href="https://www.youtube.com/watch?v=cjiIvQqN5eI" target="_blank" rel="noopener">شوف الفيديو ↗</a>
-    </div>
-    <div class="card vcard">
-      <div class="top"><h3 dir="auto"><bdi dir="ltr">The True Cost of AI Coding</bdi> — <bdi dir="ltr">Scott Tolinski</bdi>, <bdi dir="ltr">@syntaxfm</bdi></h3><span class="pill p-src">من الوصف</span></div>
-      <div class="vmeta" dir="auto">2026-11-29 · 43,133 مشاهدة</div>
-      <ul class="vbul"><li dir="auto">تجربة شخصية مع ضغط البرمجة بالذكاء الاصطناعي: «برومبت كمان» ممكن يبقى ساعة كمان قدام الكيبورد.</li><li dir="auto">استبيان لأكتر من <bdi dir="ltr">4000</bdi> مطور.</li><li dir="auto">جاذبية المكافآت المتغيرة (<bdi dir="ltr">variable rewards</bdi>) وضغط إنك تشحن أكتر.</li><li dir="auto">إرهاق القرارات مع تشغيل وكلاء متوازيين، وتغيّر مهارات البرمجة.</li><li dir="auto">عادات بتحمي الانتباه والوقت بعيد عن الشاشات.</li></ul>
+      <ul class="vbul"><li dir="auto">الترانسكريبت اتقرا كله من الأول للآخر (الأسئلة والأجوبة في الآخر كمان).</li><li dir="auto">الفكرة الأساسية: الوكلاء بيتحولوا من «رد على طلب» لـ «استجابة لأحداث وجداول»، ومن مهام منفصلة لأهداف طويلة. يعني الوكيل هو اللي بيدّيك شغل (مراجعة أو موافقة)، فانتباهك بقى المورد النادر.</li><li dir="auto">التوازن صعب: لو الوكيل كتر عليك إشعارات هتتجاهلها كلها. هي بتقول إنها جربت ده فعلاً مع وكيل شغل عندها وبقى مزعج زيادة.</li><li dir="auto">الذاكرة (<bdi dir="ltr">memory</bdi>) بتتبني من تلات حاجات: بيانات موجودة قبل كده (<bdi dir="ltr">memory seed</bdi> زي إيميلاتك القديمة)، وتعديلاتك ورفضك على المسودات، ونتايج الشغل في العالم الحقيقي (جاله رد ولا لأ).</li><li dir="auto">الصمت المفيد (<bdi dir="ltr">useful silence</bdi>): لو ما رديتش على حاجة وماحصلش ضرر، ده إشارة إن الوكيل يفضل ساكت. و«الحلم» (<bdi dir="ltr">dreaming</bdi>) مهمة ليلية بتراجع المحادثات وتكتب التفضيلات في ملف ذاكرة.</li><li dir="auto">الواجهة: مراجعة مسودات كتير مرة واحدة في صندوق مخصص، وباقي الشغل في <bdi dir="ltr">Slack</bdi>. ومقترحها: «كشف الاستقلالية تدريجياً» (<bdi dir="ltr">progressive disclosure of autonomy</bdi>) لحد ما الوكيل يكسب ثقتك.</li><li dir="auto">في الأسئلة: ثلاث أنواع ذاكرة (إجرائية ودلالية وحلقية)، وذاكرة المؤسسة بتتراجع عبر <bdi dir="ltr">PR</bdi> قبل ما تتعمم، والصلاحيات بالأدوار، والمواقف متعددة المستخدمين لسه مش محلولة.</li><li dir="auto">تنبيه: المتكلمة بتشتغل في <bdi dir="ltr">LangChain</bdi> وبتذكر منصتهم في الأسئلة.</li></ul>
       <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Variable rewards</bdi></dt><dd dir="auto">مكافآت بتيجي في أوقات غير متوقعة، وده بيخلي الواحد يرجع يجرب تاني (زي ماكينات القمار).</dd><dt dir="auto"><bdi dir="ltr">Decision fatigue</bdi></dt><dd dir="auto">إرهاق ذهني من كتر القرارات الصغيرة المتتالية.</dd><dt dir="auto"><bdi dir="ltr">Parallel agents</bdi></dt><dd dir="auto">تشغيل أكتر من وكيل برمجة في نفس الوقت على مهام مختلفة.</dd></dl></details>
       <a class="src-link" href="https://www.youtube.com/watch?v=6zJIyE-Wy_8" target="_blank" rel="noopener">شوف الفيديو ↗</a>
     </div>
