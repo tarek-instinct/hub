@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>مقالات — المركز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas:#ffffff; --panel:#f8f7f4; --surface:#ffffff;
+    --text:#37352F; --text-2:#57534a; --muted:#6a6860; --faint:#a8a49b;
+    --border:#e9e7e1; --border-strong:#e5e2db;
+    --brand:#28675d; --brand-soft:#eef3f2; --brand-soft-border:#dce7e3;
+    --primary:#1f5c52; --on-primary:#ffffff;
+    --new-bg:#fdf3e3; --new-ink:#92610e;
+    --catch-bg:#fdf8ee; --catch-ink:#92610e; --catch-border:#f3e8cf;
+    --run-bg:#f0edfb; --run-ink:#6d4fc4;
+    --need-bg:#e9f1fb; --need-ink:#2f5f9e;
+    --live-bg:#e2efda; --live-ink:#3d6823;
+    --input-bg:#ffffff;
+  }
+  html.dark {
+    --canvas:#191816; --panel:#1c1c1c; --surface:#222120;
+    --text:#F4F1EA; --text-2:#b8b3a7; --muted:#a3a3a0; --faint:#57534a;
+    --border:#2e2e2e; --border-strong:#2e2e2e;
+    --brand:#4fa392; --brand-soft:#13201d; --brand-soft-border:#22332e;
+    --primary:#246f62; --on-primary:#ffffff;
+    --new-bg:#2e2a1e; --new-ink:#d9a94a;
+    --catch-bg:#26221a; --catch-ink:#d9a94a; --catch-border:#3a3222;
+    --run-bg:#231f33; --run-ink:#a08fe0;
+    --need-bg:#1a2431; --need-ink:#7aa5d6;
+    --live-bg:#20291a; --live-ink:#a3c184;
+    --input-bg:#141414;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'IBM Plex Sans Arabic','Noto Sans Arabic',sans-serif;
+    background:var(--canvas); color:var(--text);
+    max-width:560px; margin:0 auto; padding:0 0 40px;
+    transition:background .25s, color .25s;
+  }
+  .topbar {
+    position:sticky; top:0; z-index:5;
+    display:flex; align-items:center; gap:10px;
+    padding:14px 16px 12px;
+    background:var(--canvas); border-bottom:1px solid var(--border);
+  }
+  .quill { width:30px; height:30px; border-radius:9px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Outfit',sans-serif; font-weight:800; font-size:15px; flex:none; }
+  .wordmark { font-family:'Outfit','IBM Plex Sans Arabic',sans-serif; font-weight:700; font-size:19px; color:var(--brand); }
+  .sub { font-size:11px; color:var(--muted); margin-top:1px; }
+  .togglewrap { margin-inline-start:auto; text-align:center; }
+  .toggle { width:44px; height:24px; border-radius:20px; background:var(--border); border:1px solid var(--border-strong); position:relative; cursor:pointer; padding:0; }
+  html.dark .toggle { background:var(--primary); }
+  .knob { position:absolute; top:2px; inset-inline-start:2px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.25); transition:inset-inline-start .2s; }
+  html.dark .knob { inset-inline-start:22px; }
+  .toggle-label { font-size:9.5px; color:var(--muted); margin-top:3px; }
+
+  .updated { font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--muted); padding:10px 16px 0; direction:rtl; }
+  .updated b { color:var(--brand); font-weight:600; }
+
+  .sec { padding:0 14px; }
+  .sec-title {
+    font-family:'Outfit','IBM Plex Sans Arabic',sans-serif;
+    font-size:15px; font-weight:700; margin:22px 2px 10px;
+    display:flex; align-items:center; gap:7px;
+  }
+  .dot { width:9px; height:9px; border-radius:50%; flex:none; }
+
+  .card {
+    background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    padding:11px 13px; margin-bottom:8px;
+  }
+  .card .top { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .card h3 { font-size:13.5px; font-weight:700; flex:1; min-width:40%; }
+  .card p { font-size:12.5px; color:var(--text-2); margin-top:5px; line-height:1.8; }
+
+  .pill { font-size:10px; font-weight:600; border-radius:20px; padding:2px 9px; white-space:nowrap; }
+  .p-new  { background:var(--new-bg); color:var(--new-ink); }
+  .p-src  { background:var(--brand-soft); color:var(--brand); border:1px solid var(--brand-soft-border); }
+  .p-run  { background:var(--run-bg); color:var(--run-ink); }
+  .p-need { background:var(--need-bg); color:var(--need-ink); }
+  .p-live { background:var(--live-bg); color:var(--live-ink); }
+
+  .catch {
+    font-size:11px; line-height:1.65; margin-top:8px;
+    color:var(--catch-ink); background:var(--catch-bg); border:1px solid var(--catch-border);
+    border-radius:8px; padding:5px 9px;
+  }
+  .src-link { font-size:11px; color:var(--brand); margin-top:7px; display:inline-block; text-decoration:underline; text-underline-offset:3px; }
+
+  .comment-box { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:13px; }
+  .comment-box textarea {
+    width:100%; height:76px; border:1px solid var(--border-strong); border-radius:8px;
+    padding:9px 11px; font-family:inherit; font-size:12.5px; resize:none;
+    background:var(--input-bg); color:var(--text);
+  }
+  .comment-box button {
+    width:100%; margin-top:9px; border:none; border-radius:8px; padding:10px; cursor:pointer;
+    font-family:'IBM Plex Sans Arabic',sans-serif; font-size:13.5px; font-weight:700;
+    background:var(--primary); color:var(--on-primary);
+  }
+  .comment-box button:disabled { opacity:.6; cursor:default; }
+  .comment-note { font-size:10.5px; color:var(--muted); margin-top:8px; text-align:center; }
+  .sent-ok { display:none; font-size:11.5px; color:var(--live-ink); background:var(--live-bg); border-radius:8px; padding:6px 10px; margin-top:8px; text-align:center; }
+  .hp { display:none !important; }
+
+  .foot { text-align:center; font-size:10px; color:var(--faint); margin-top:22px; }
+  .copy-btn { font-family:inherit; font-size:11px; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid var(--brand-soft-border); border-radius:8px; padding:4px 11px; margin-top:7px; margin-inline-start:8px; cursor:pointer; }
+  .copy-btn.done { color:#16a34a; }
+  .yt-btn { display:flex; align-items:center; gap:10px; margin:12px 14px 0; padding:11px 14px; background:var(--surface); border:1px solid var(--border); border-radius:10px; color:var(--text); text-decoration:none; font-size:13.5px; font-weight:700; }
+  .yt-btn svg { flex:none; }
+  .yt-btn small { display:block; font-size:11px; font-weight:400; color:var(--muted); margin-top:1px; }
+  .vmeta { font-size:11px; color:var(--muted); margin-top:4px; }
+  .back { font-size:12px; color:var(--brand); text-decoration:none; display:inline-block; margin:12px 16px 0; }
+  .note { font-size:12px; color:var(--text-2); line-height:1.9; padding:10px 13px; margin:12px 14px 0; background:var(--panel); border:1px solid var(--border); border-radius:10px; }
+  .vbul { margin:8px 0 0; padding-inline-start:18px; font-size:12.5px; line-height:1.9; color:var(--text-2); }
+  .vbul li { margin-bottom:3px; unicode-bidi:plaintext; }
+  details { margin-top:8px; font-size:12px; }
+  summary { cursor:pointer; color:var(--brand); font-weight:600; }
+  .terms { margin-top:6px; line-height:1.8; }
+  .terms dt { font-weight:700; color:var(--text); margin-top:6px; }
+  .terms dd { margin:0; color:var(--text-2); }
+  bdi { unicode-bidi:isolate; }
+  .tp { font-size:11px; color:var(--muted); margin-inline-end:6px; padding:1px 7px; border:1px dashed var(--border); border-radius:999px; }
+  .fgl { font-size:11px; color:var(--muted); margin-top:9px; }
+  .chb { display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; margin-inline-end:6px; color:var(--text); border:1px solid hsl(var(--h) 55% 45%); background:hsl(var(--h) 70% 50% / .16); unicode-bidi:isolate; }
+  .flt { margin:10px 14px 0; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:8px 13px; }
+  .flt > summary { cursor:pointer; color:var(--brand); font-weight:700; font-size:13px; }
+  .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+  .chip { font:inherit; font-size:12px; font-weight:600; cursor:pointer; padding:4px 11px; border-radius:999px; color:var(--text); background:transparent; border:1.5px solid hsl(var(--h) 55% 45%); unicode-bidi:isolate; }
+  .chip[aria-pressed="true"] { background:hsl(var(--h) 65% 42%); color:#fff; }
+  .fclear { font:inherit; font-size:12px; cursor:pointer; background:none; border:none; color:var(--brand); text-decoration:underline; }
+  .fcount { font-size:11px; color:var(--muted); margin-top:6px; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="quill">م</div>
+    <div>
+      <div class="wordmark">المركز</div>
+      <div class="sub">ملخص مقالات ومصادر موثوقة</div>
+    </div>
+    <div class="togglewrap">
+      <button class="toggle" id="themeToggle" aria-label="بدّل بين الفاتح والغامق"><div class="knob"></div></button>
+      <div class="toggle-label">ليلي</div>
+    </div>
+  </div>
+  <a class="back" href="./">← رجوع للمركز</a>
+  <div class="updated">آخر تحديث · <b>2026-11-30 20:40</b></div>
+  <div class="note" dir="auto">دي اختياراتي أنا من مصادر بتنشر شرح وأبحاث، مش ترتيب «الأفضل». كل مقال فتحته وقريته بنفسي، وبكتب على كل كارت قد إيه قريت منه: ملخصاتي من الجزء المقروء بس. شرح المصطلحات تعريفات عامة. الصفحة بتتحدث كل <bdi dir="ltr">3</bdi> ساعات.</div>
+  <details class="flt" id="flt"><summary>فلتر المصادر والمواضيع</summary>
+    <div class="fgl" dir="auto">المصدر</div><div class="chips" id="chips"></div>
+    <div class="fgl" dir="auto">الموضوع</div><div class="chips" id="tchips"></div>
+    <div class="fcount" id="fcount" dir="auto"></div>
+    <button class="fclear" id="fclear" type="button">مسح الفلتر</button>
+  </details>
+  <div class="sec">
+    <div class="sec-title"><span class="dot" style="background:#0f766e"></span>المصادر اللي اخترتها (اختياري أنا، مش «الأفضل»)</div>
+    <div class="card"><ul class="vbul">
+      <li dir="auto"><b><bdi dir="ltr">Martin Fowler</bdi></b> (هندسة البرمجيات): من أكتر الأصوات احتراماً في تصميم البرمجيات والممارسات الهندسية، ومدونته بتجمّع روابط وأفكار عن هندسة البرمجيات والـ <bdi dir="ltr">AI.</bdi> <a class="src-link" style="margin:0" href="https://martinfowler.com" target="_blank" rel="noopener">المصدر ↗</a></li>
+      <li dir="auto"><b><bdi dir="ltr">Simon Willison</bdi></b> (AI): مدونة شخصية بتجرب النماذج والأدوات عملياً وبتنشر بانتظام، فيها أمثلة بنقدر نتحقق منها. <a class="src-link" style="margin:0" href="https://simonwillison.net" target="_blank" rel="noopener">المصدر ↗</a></li>
+      <li dir="auto"><b><bdi dir="ltr">Lil&#x27;Log (Lilian Weng)</bdi></b> (أبحاث AI): مقالات طويلة بتشرح أوراق بحثية في الـ <bdi dir="ltr">ML</bdi> بالتفصيل مع مراجع. بتنزل نادراً. <a class="src-link" style="margin:0" href="https://lilianweng.github.io" target="_blank" rel="noopener">المصدر ↗</a></li>
+      <li dir="auto"><b><bdi dir="ltr">.NET Blog</bdi></b> (C#): المدونة الرسمية لفريق مايكروسوفت لـ .<bdi dir="ltr">NET</bdi> و<bdi dir="ltr">C#</bdi>: إعلانات مميزات وأمثلة كود. ممكن تحس فيها بنبرة تسويق لمنتجاتهم. <a class="src-link" style="margin:0" href="https://devblogs.microsoft.com/dotnet/" target="_blank" rel="noopener">المصدر ↗</a></li>
+      <li dir="auto"><b><bdi dir="ltr">Cloudflare Learning</bdi></b> (أمن وتشفير): صفحات تعليمية بتشرح أساسيات الإنترنت والأمن زي <bdi dir="ltr">HTTPS</bdi> و<bdi dir="ltr">TLS.</bdi> الشركة بتبيع منتجات أمن، فاقرا الشرح كأساس مش كحكم. <a class="src-link" style="margin:0" href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener">المصدر ↗</a></li>
+      <li dir="auto"><b><bdi dir="ltr">arXiv cs.AI</bdi></b> (أبحاث AI): المكان اللي بتتنشر فيه أوراق الذكاء الاصطناعي كمسودات قبل المراجعة غالباً. مش كل ورقة متراجعة أو صح. <a class="src-link" style="margin:0" href="https://arxiv.org/list/cs.AI/recent" target="_blank" rel="noopener">المصدر ↗</a></li>
+      <li dir="auto"><b><bdi dir="ltr">Works in Progress</bdi></b> (اقتصاد وثقافة): مجلة مقالات طويلة عن الاقتصاد والعلم والثقافة والتاريخ. <a class="src-link" style="margin:0" href="https://worksinprogress.co/" target="_blank" rel="noopener">المصدر ↗</a></li>
+      <li dir="auto"><b><bdi dir="ltr">Claude Code Docs</bdi></b> (AI وبرمجة): التوثيق الرسمي لأداة <bdi dir="ltr">Claude Code.</bdi> توثيق مش مقالات رأي، وفيه ملامح تسويقية من الشركة المنتجة. <a class="src-link" style="margin:0" href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">المصدر ↗</a></li>
+      <li dir="auto"><b><bdi dir="ltr">Schneier on Security</bdi></b> (أمن وتشفير): مدونة براس شنايير في الأمن والتشفير. اخترتها ولسه ما قريتش منها مقال، مجدولة للتحديث الجاي. <a class="src-link" style="margin:0" href="https://www.schneier.com/" target="_blank" rel="noopener">المصدر ↗</a></li>
+      <li dir="auto"><b><bdi dir="ltr">Anthropic Engineering</bdi></b> (AI وبرمجة): مدونة هندسية من <bdi dir="ltr">Anthropic</bdi> عن بناء الوكلاء والأدوات. اخترتها ولسه ما فتحتش منها مقال، مجدولة للتحديث الجاي. <a class="src-link" style="margin:0" href="https://www.anthropic.com/engineering" target="_blank" rel="noopener">المصدر ↗</a></li>
+    </ul></div>
+  </div>
+  <div class="sec" id="arts">
+    <div class="sec-title"><span class="dot" style="background:#2563eb"></span>المقالات</div>
+    <div class="card acard" data-src="Martin Fowler" data-topic="هندسة البرمجيات">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Fragments</bdi>: <bdi dir="ltr">November 20</bdi></h3><span class="pill p-run">اتقرأ جزء منه</span></div>
+      <div class="vmeta" dir="auto"><bdi dir="ltr" class="chb">Martin Fowler</bdi><span class="tp" dir="auto">هندسة البرمجيات</span> · 2026-11-20</div>
+      <div class="catch" dir="auto">قريت أول جزء من المقال (بداية «<bdi dir="ltr">Fragments</bdi>»). باقي الصفحة ما قريتوش.</div>
+      <ul class="vbul"><li dir="auto">تجربة لـ <bdi dir="ltr">Marcus Borg</bdi>: الكود «الصحي» أرخص في مراجعة الوكلاء. الفرق بين طلب دمج صحي وغير صحي بيوصل <bdi dir="ltr">22</bdi> لـ <bdi dir="ltr">35%</bdi> في التكلفة حسب الاقتباس.</li><li dir="auto">التجربة شملت <bdi dir="ltr">3</bdi> نماذج <bdi dir="ltr">LLM</bdi> و<bdi dir="ltr">465</bdi> طلب دمج على <bdi dir="ltr">246</bdi> مستودع مفتوح المصدر، ومقاييس الصحة من <bdi dir="ltr">CodeScene.</bdi></li><li dir="auto">فولر بيعلّق: دليل تاني إن جودة الكود مهمة في الهندسة بالوكلاء.</li><li dir="auto">اقتباس لـ <bdi dir="ltr">Gergely Orosz</bdi> عن استخدام <bdi dir="ltr">AI</bdi> لقراءة شروط خدمة طويلة قبل الموافقة.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Pull request</bdi></dt><dd dir="auto">طلب دمج تغييرات كود في المستودع.</dd><dt dir="auto"><bdi dir="ltr">Code smell</bdi></dt><dd dir="auto">علامة في الكود بتدل على مشكلة تصميم محتملة.</dd><dt dir="auto"><bdi dir="ltr">Agentic engineering</bdi></dt><dd dir="auto">هندسة برمجيات بتستخدم وكلاء <bdi dir="ltr">AI</bdi> بيكتبوا ويراجعوا الكود.</dd></dl></details>
+      <a class="src-link" href="https://martinfowler.com/fragments/2026-11-20.html" target="_blank" rel="noopener">افتح المقال ↗</a>
+    </div>
+    <div class="card acard" data-src="Simon Willison" data-topic="AI">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Code-driven AI illustrations are more useful than images from dedicated image models</bdi></h3><span class="pill p-run">اتقرأ جزء منه</span></div>
+      <div class="vmeta" dir="auto"><bdi dir="ltr" class="chb">Simon Willison</bdi><span class="tp" dir="auto">AI</span> · 2026-11-28</div>
+      <div class="catch" dir="auto">قريت أول جزء من المقال (المقدمة وتجربة الملصق). الباقي ما قريتوش.</div>
+      <ul class="vbul"><li dir="auto">الفكرة: نماذج النص الحديثة بقت أحسن في التفكير البصري والتصميم.</li><li dir="auto">لما تطلب منها رسمة كود (<bdi dir="ltr">SVG</bdi>) تقدر تعدلها بعد كده من غير غرابة نماذج الصور.</li><li dir="auto">جرّب <bdi dir="ltr">Gemini 4 Neon</bdi> في <bdi dir="ltr">AI Studio</bdi> على ملصق عن كائن الكاكابو بأسلوب السبعينات، واحتاج كذا تعديل.</li><li dir="auto">قال إنه راجع الأرقام اللي النموذج لقاها وطلعت صح.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">SVG</bdi></dt><dd dir="auto">صيغة صور متجهية بتتكتب ككود نصي.</dd><dt dir="auto"><bdi dir="ltr">Image model</bdi></dt><dd dir="auto">نموذج مخصص بيطلّع صور مباشرة بدل كود.</dd><dt dir="auto"><bdi dir="ltr">Visual reasoning</bdi></dt><dd dir="auto">قدرة النموذج على فهم وتحليل الأشكال والتصميم.</dd></dl></details>
+      <a class="src-link" href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank" rel="noopener">افتح المقال ↗</a>
+    </div>
+    <div class="card acard" data-src="Lil&#x27;Log (Lilian Weng)" data-topic="أبحاث AI">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Scaling Laws</bdi>, <bdi dir="ltr">Carefully</bdi></h3><span class="pill p-run">اتقرأ جزء منه</span></div>
+      <div class="vmeta" dir="auto"><bdi dir="ltr" class="chb">Lil&#x27;Log (Lilian Weng)</bdi><span class="tp" dir="auto">أبحاث AI</span> · 2026-06-24</div>
+      <div class="catch" dir="auto">قريت العنوان والفهرس والمقدمة وبداية القسم الأول بس (المقال حوالي <bdi dir="ltr">25</bdi> دقيقة قراية).</div>
+      <ul class="vbul"><li dir="auto">قوانين التحجيم: الخسارة بتقل بشكل متوقع لما نكبّر حجم النموذج والبيانات والحساب، وبتظهر خط مستقيم على رسم لوغاريتمي.</li><li dir="auto">الهدف العملي: توزيع الحساب بين حجم النموذج وكمية البيانات بشكل أمثل.</li><li dir="auto">الفهرس بيغطي <bdi dir="ltr">Kaplan</bdi> و<bdi dir="ltr">Chinchilla</bdi> وتوفيق بينهم وليه <bdi dir="ltr">power law</bdi> وحالة البيانات المحدودة، لكن ما قريتش التفاصيل دي.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Scaling law</bdi></dt><dd dir="auto">علاقة رياضية بتتنبأ بأداء النموذج حسب حجمه وبياناته وحسابه.</dd><dt dir="auto"><bdi dir="ltr">Power law</bdi></dt><dd dir="auto">علاقة بتكون خط مستقيم على رسم لوغاريتمي.</dd><dt dir="auto"><bdi dir="ltr">FLOPs</bdi></dt><dd dir="auto">وحدة قياس كمية الحساب.</dd><dt dir="auto"><bdi dir="ltr">Token</bdi></dt><dd dir="auto">وحدة نص صغيرة بيتعامل بها النموذج.</dd></dl></details>
+      <a class="src-link" href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/" target="_blank" rel="noopener">افتح المقال ↗</a>
+    </div>
+    <div class="card acard" data-src=".NET Blog" data-topic="C#">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Introducing DocumentExtractionClient</bdi> (<bdi dir="ltr">preview</bdi>): <bdi dir="ltr">Extract documents in</bdi> .<bdi dir="ltr">NET</bdi></h3><span class="pill p-run">اتقرأ جزء منه</span></div>
+      <div class="vmeta" dir="auto"><bdi dir="ltr" class="chb">.NET Blog</bdi><span class="tp" dir="auto">C#</span> · 2026-11-24</div>
+      <div class="catch" dir="auto">قريت المقدمة وقسم «ما هو استخراج المستندات» بس. الأمثلة والكود ما قريتهمش. المقال إعلان من مايكروسوفت عن منتج في مرحلة <bdi dir="ltr">preview.</bdi></div>
+      <ul class="vbul"><li dir="auto">إعلان نسخة تجريبية من <bdi dir="ltr">DocumentExtractionClient</bdi> في <bdi dir="ltr">Microsoft.Extensions.DocumentExtraction.</bdi></li><li dir="auto">بيحوّل <bdi dir="ltr">PDF</bdi> وصور وملفات <bdi dir="ltr">Office</bdi> لبنية موحدة: عناوين وفقرات وجداول وأشكال ومصادر.</li><li dir="auto">تقدر تبدّل المزود (<bdi dir="ltr">PDF</bdi> محلي، نموذج رؤية، خدمات سحابية) من غير ما تعيد كتابة الكود.</li><li dir="auto">النتايج بتتغذى في <bdi dir="ltr">Microsoft.Extensions.DataIngestion</bdi> لـ <bdi dir="ltr">RAG</bdi> والوكلاء.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Document extraction</bdi></dt><dd dir="auto">تحويل ملف لمحتوى منظم زي عناوين وجداول.</dd><dt dir="auto"><bdi dir="ltr">OCR</bdi></dt><dd dir="auto">التعرف الضوئي على الحروف في الصور المصورة.</dd><dt dir="auto"><bdi dir="ltr">RAG</bdi></dt><dd dir="auto">توليد معزز بالاسترجاع: النموذج بيجيب معلومات من مصادرك قبل ما يرد.</dd><dt dir="auto"><bdi dir="ltr">Preview</bdi></dt><dd dir="auto">نسخة تجريبية ممكن تتغير.</dd></dl></details>
+      <a class="src-link" href="https://devblogs.microsoft.com/dotnet/document-extraction-dotnet-preview/" target="_blank" rel="noopener">افتح المقال ↗</a>
+    </div>
+    <div class="card acard" data-src="Cloudflare Learning" data-topic="أمن وتشفير">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">What is HTTPS</bdi>?</h3><span class="pill p-run">اتقرأ جزء منه</span></div>
+      <div class="vmeta" dir="auto"><bdi dir="ltr" class="chb">Cloudflare Learning</bdi><span class="tp" dir="auto">أمن وتشفير</span></div>
+      <div class="catch" dir="auto">قريت أغلب المقال لحد قسم «ليه <bdi dir="ltr">HTTPS</bdi> مهم». الباقي ما قريتوش.</div>
+      <ul class="vbul"><li dir="auto"><bdi dir="ltr">HTTPS</bdi> هو <bdi dir="ltr">HTTP</bdi> لكن مشفّر بـ <bdi dir="ltr">TLS</bdi>، عشان البيانات بين المتصفح والموقع ما تتشافش.</li><li dir="auto"><bdi dir="ltr">TLS</bdi> (واسمه القديم <bdi dir="ltr">SSL</bdi>) بيستخدم مفتاحين: عام متاح للكل وخاص بيفضل عند صاحب الموقع.</li><li dir="auto">على <bdi dir="ltr">HTTP</bdi> العادي البيانات بتتبعت نص صريح وممكن تتلقط على شبكة واي فاي عامة.</li><li dir="auto">المتصفحات بتعلّم المواقع من غير <bdi dir="ltr">HTTPS</bdi> إنها «غير آمنة».</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">TLS</bdi></dt><dd dir="auto">بروتوكول تشفير للاتصال بين المتصفح والموقع.</dd><dt dir="auto"><bdi dir="ltr">Public key / Private key</bdi></dt><dd dir="auto">مفتاح عام بيشفّر ومفتاح خاص بيفك، فمفيش حد يقدر يفك غير صاحب المفتاح الخاص.</dd><dt dir="auto"><bdi dir="ltr">On-path attack</bdi></dt><dd dir="auto">هجوم بيعترض الاتصال في النص.</dd></dl></details>
+      <a class="src-link" href="https://www.cloudflare.com/learning/ssl/what-is-https/" target="_blank" rel="noopener">افتح المقال ↗</a>
+    </div>
+    <div class="card acard" data-src="arXiv cs.AI" data-topic="أبحاث AI">
+      <div class="top"><h3 dir="auto">قائمة أحدث أبحاث <bdi dir="ltr">cs.AI</bdi> على <bdi dir="ltr">arXiv</bdi> (<bdi dir="ltr">30</bdi> نوفمبر <bdi dir="ltr">2026</bdi>)</h3><span class="pill p-run">اتقرأ جزء منه</span></div>
+      <div class="vmeta" dir="auto"><bdi dir="ltr" class="chb">arXiv cs.AI</bdi><span class="tp" dir="auto">أبحاث AI</span> · 2026-11-30</div>
+      <div class="catch" dir="auto">قريت صفحة القائمة بس (العناوين وأسماء المؤلفين)، ولا ورقة اتفتحت. التلخيص تعريف بالعناوين مش بالنتايج.</div>
+      <ul class="vbul"><li dir="auto">الصفحة بتقول <bdi dir="ltr">410</bdi> مدخل جديد النهاردة، وعرضت أول <bdi dir="ltr">50.</bdi></li><li dir="auto">عناوين من الأول: <bdi dir="ltr">MultiVerse</bdi> (مقياس لاستخدام الأدوات في تفويض المهام الواقعية)، وتخطيط مهام لروبوتات في بيئات غير مؤكدة، و<bdi dir="ltr">Native Position Reindexing for Sparse Attention</bdi>، ووكيل سريري استباقي لمراقبة العناية المركزة.</li><li dir="auto">دي أوراق جديدة، ممكن ما تكونش اتراجعت من محكّمين.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">arXiv</bdi></dt><dd dir="auto">موقع بيتنشر عليه مسودات أبحاث قبل المراجعة غالباً.</dd><dt dir="auto"><bdi dir="ltr">Benchmark</bdi></dt><dd dir="auto">مقياس اختبار موحد لمقارنة النماذج.</dd><dt dir="auto"><bdi dir="ltr">Sparse attention</bdi></dt><dd dir="auto">تقنية بتقلل حساب الانتباه في النماذج.</dd></dl></details>
+      <a class="src-link" href="https://arxiv.org/list/cs.AI/recent" target="_blank" rel="noopener">افتح المقال ↗</a>
+    </div>
+    <div class="card acard" data-src="Works in Progress" data-topic="اقتصاد وثقافة">
+      <div class="top"><h3 dir="auto">الصفحة الرئيسية: «اختراع السوبرماركت» وغيرها</h3><span class="pill p-run">اتقرأ جزء منه</span></div>
+      <div class="vmeta" dir="auto"><bdi dir="ltr" class="chb">Works in Progress</bdi><span class="tp" dir="auto">اقتصاد وثقافة</span> · 2026-11</div>
+      <div class="catch" dir="auto">قريت الصفحة الرئيسية بس (العناوين والوصف المختصر)، ما فتحتش المقالات.</div>
+      <ul class="vbul"><li dir="auto">«اختراع السوبرماركت» (<bdi dir="ltr">Virginia Postrel</bdi>): الوصف بيقول إن أول السوبرماركت كانت باردة وغير شخصية، وده كان ميزتها.</li><li dir="auto">«أعظم معماري ما سمعتش عنه في باكستان» (<bdi dir="ltr">Samuel Hughes</bdi>): مقال مصور عن أعمال <bdi dir="ltr">Kamil Khan Mumtaz.</bdi></li><li dir="auto">«حافة صناديق التحوط في التقنية الحيوية» وغيرها: الوصف بيقول إن معرفة نجاح دواء شبه مستحيلة من غير المعرفة الصح.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Hedge fund</bdi></dt><dd dir="auto">صندوق استثماري بيدار بشكل نشط.</dd><dt dir="auto"><bdi dir="ltr">Biotech</bdi></dt><dd dir="auto">تقنية حيوية.</dd></dl></details>
+      <a class="src-link" href="https://worksinprogress.co/" target="_blank" rel="noopener">افتح المقال ↗</a>
+    </div>
+    <div class="card acard" data-src="Claude Code Docs" data-topic="AI وبرمجة">
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Claude Code overview</bdi></h3><span class="pill p-run">اتقرأ جزء منه</span></div>
+      <div class="vmeta" dir="auto"><bdi dir="ltr" class="chb">Claude Code Docs</bdi><span class="tp" dir="auto">AI وبرمجة</span></div>
+      <div class="catch" dir="auto">قريت أول الصفحة (الوصف وبداية التثبيت). باقي الصفحة ما قريتوش.</div>
+      <ul class="vbul"><li dir="auto"><bdi dir="ltr">Claude Code</bdi> أداة وكيل برمجة بتقرأ الكود وتعدّل الملفات وتشغّل أوامر وتتكامل مع أدوات التطوير.</li><li dir="auto">متاحة في الطرفية وامتدادات <bdi dir="ltr">IDE</bdi> وتطبيق سطح المكتب والمتصفح.</li><li dir="auto">أغلب الواجهات محتاجة اشتراك <bdi dir="ltr">Claude</bdi> أو حساب <bdi dir="ltr">Anthropic Console.</bdi></li><li dir="auto">ده توثيق من الشركة المنتجة نفسها.</li></ul>
+      <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">CLI</bdi></dt><dd dir="auto">واجهة أوامر نصية في الطرفية.</dd><dt dir="auto"><bdi dir="ltr">IDE</bdi></dt><dd dir="auto">بيئة تطوير متكاملة زي <bdi dir="ltr">VS Code.</bdi></dd><dt dir="auto"><bdi dir="ltr">Agentic coding</bdi></dt><dd dir="auto">برمجة بوكيل بياخد قرارات وخطوات بنفسه.</dd></dl></details>
+      <a class="src-link" href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">افتح المقال ↗</a>
+    </div>
+  </div>
+<script>
+  (function(){
+    var saved = null;
+    try { saved = localStorage.getItem('hub-theme'); } catch(e){}
+    if (saved === 'dark') document.documentElement.classList.add('dark');
+    document.getElementById('themeToggle').addEventListener('click', function(){
+      var d = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('hub-theme', d ? 'dark' : 'light'); } catch(e){}
+    });
+  })();
+</script>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.acard')),selS={},selT={},srcs=[],tops=[];
+  cards.forEach(function(c){ if(srcs.indexOf(c.dataset.src)<0)srcs.push(c.dataset.src); if(tops.indexOf(c.dataset.topic)<0)tops.push(c.dataset.topic); });
+  function hue(i){return Math.round((i*137.5+170)%360)}
+  srcs.forEach(function(s,i){ var h=hue(i); cards.forEach(function(c){ if(c.dataset.src===s){ c.style.setProperty('--h',h); } }); });
+  function mk(list,box,sel,ltr){ list.forEach(function(n,i){ var b=document.createElement('button'); b.type='button'; b.className='chip'; b.style.setProperty('--h',ltr?hue(i):200); b.setAttribute('aria-pressed','false'); var e=document.createElement('bdi'); e.dir=ltr?'ltr':'auto'; e.textContent=n; b.appendChild(e); b.addEventListener('click',function(){ if(sel[n])delete sel[n]; else sel[n]=1; b.setAttribute('aria-pressed',sel[n]?'true':'false'); apply(); }); box.appendChild(b); }); }
+  mk(srcs,document.getElementById('chips'),selS,true); mk(tops,document.getElementById('tchips'),selT,false);
+  function apply(){ var a=Object.keys(selS).length,b=Object.keys(selT).length,n=0; cards.forEach(function(c){ var on=(!a||selS[c.dataset.src])&&(!b||selT[c.dataset.topic]); c.style.display=on?'':'none'; if(on)n++; }); document.getElementById('fcount').textContent=(a||b)?('بيعرض '+n+' مقال من '+cards.length):('كل المقالات: '+cards.length); }
+  document.getElementById('fclear').addEventListener('click',function(){ selS={};selT={}; [].forEach.call(document.querySelectorAll('.chip'),function(b){b.setAttribute('aria-pressed','false')}); apply(); });
+  apply();
+})();
+</script>
+</body>
+</html>
