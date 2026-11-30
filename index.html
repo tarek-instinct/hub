@@ -110,6 +110,9 @@
   .foot { text-align:center; font-size:10px; color:var(--faint); margin-top:22px; }
   .copy-btn { font-family:inherit; font-size:11px; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid var(--brand-soft-border); border-radius:8px; padding:4px 11px; margin-top:7px; margin-inline-start:8px; cursor:pointer; }
   .copy-btn.done { color:#16a34a; }
+  .yt-btn { display:flex; align-items:center; gap:10px; margin:12px 14px 0; padding:11px 14px; background:var(--surface); border:1px solid var(--border); border-radius:10px; color:var(--text); text-decoration:none; font-size:13.5px; font-weight:700; }
+  .yt-btn svg { flex:none; }
+  .yt-btn small { display:block; font-size:11px; font-weight:400; color:var(--muted); margin-top:1px; }
 </style>
 </head>
 <body>
@@ -124,7 +127,9 @@
       <div class="toggle-label">ليلي</div>
     </div>
   </div>
-  <div class="updated">آخر تحديث · <b id="lastUpdate">2026-11-30 15:30</b></div>
+  <div class="updated">آخر تحديث · <b id="lastUpdate">2026-11-30 20:30</b></div>
+
+  <a class="yt-btn" href="videos.html"><svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span>ملخص فيديوهات AI Engineer<small>أحدث فيديوهات القناة ملخصة بالعربي</small></span></a>
 
   <div class="sec">
     <div class="sec-title"><span class="dot" style="background:#16a34a"></span>مجاني دلوقتي — نماذج وعروض AI</div>
