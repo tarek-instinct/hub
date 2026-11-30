@@ -148,7 +148,7 @@
     </div>
   </div>
   <a class="back" href="./">← رجوع للمركز</a>
-  <div class="updated">آخر تحديث · <b>2026-11-30 22:45</b></div>
+  <div class="updated">آخر تحديث · <b>2026-11-30 22:50</b></div>
   <div class="note" dir="auto">أغلب الملخصات مبنية على العنوان والوصف (وفصول الفيديو لو موجودة) اللي القناة نشرته، ومش على نص الفيديو. اللي عليه «اتقرا الترانسكريبت كله» اتقرا نصه الكامل من أوله لآخره. الترانسكريبت متاح بدون تسجيل دخول، وبقرا الأحدث الأول. أي فيديو ما اتقرأش بيتكتب عليه «ما اتقرأش». شرح المصطلحات تعريفات عامة. الصفحة بتتحدث كل <bdi dir="ltr">3</bdi> ساعات. القنوات: <bdi dir="ltr">AI Engineer</bdi> و<bdi dir="ltr">IBM Technology</bdi> لكل قناة آخر 10 فيديوهات، وبعدها بتتضاف الجديدة بس. القنوات اللي اخترتها لسه ناقصة فيديوهات لحد ما تكمل (<bdi dir="ltr">Andrej Karpathy</bdi> و<bdi dir="ltr">Anthropic</bdi> و<bdi dir="ltr">DeepLearning.AI</bdi> و<bdi dir="ltr">Cole Medin</bdi> و<bdi dir="ltr">Fireship</bdi> و<bdi dir="ltr">Latent Space</bdi>).</div>
   <details class="flt" id="flt"><summary>فلتر القنوات</summary>
     <div class="chips" id="chips"></div>
@@ -376,9 +376,9 @@
   <div class="sec">
     <div class="sec-title"><span class="dot" style="background:#dc2626"></span><bdi dir="ltr">Cole Medin</bdi> <a class="src-link" style="margin:0 6px" href="https://www.youtube.com/@ColeMedin" target="_blank" rel="noopener">القناة ↗</a></div>
     <div class="card vcard">
-      <div class="top"><h3 dir="auto"><bdi dir="ltr">How Anthropic Actually Uses Claude Code on Their Hardest Problems</bdi> (<bdi dir="ltr">Copy This</bdi>)</h3><span class="pill p-src">من الوصف</span></div>
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">How Anthropic Actually Uses Claude Code on Their Hardest Problems</bdi> (<bdi dir="ltr">Copy This</bdi>)</h3><span class="pill p-full">اتقرا الترانسكريبت كله</span></div>
       <div class="vmeta" dir="auto">2026-11-30 · 362 مشاهدة</div>
-      <ul class="vbul"><li dir="auto">تحليل لمقالة <bdi dir="ltr">Anthropic</bdi> عن ترحيل جزء حرج من بنيتها من <bdi dir="ltr">Python</bdi> لـ <bdi dir="ltr">Rust</bdi> باستخدام <bdi dir="ltr">Claude Code</bdi> و«مصنع برمجيات» بالـ <bdi dir="ltr">AI.</bdi></li><li dir="auto">بيشرح ليه احتاجوا المصنع وإزاي بيشتغل والدروس المستفادة.</li><li dir="auto">في الوصف إعلان لحساب <bdi dir="ltr">Revolut</bdi> ولبرنامج <bdi dir="ltr">Dynamous</bdi> المدفوع.</li></ul>
+      <ul class="vbul"><li dir="auto">الترانسكريبت كله (حوالي 18,300 حرف) اتقرا. <bdi dir="ltr">Cole Medin</bdi> بيشرح مقال لـ <bdi dir="ltr">Anthropic</bdi> (المقال نفسه ما قريتوش، ده شرح Cole له) عن «مصنع برمجيات بالذكاء الاصطناعي» اتبنى لنقل واجهة Messages API من Python إلى Rust. الفيديو فيه إعلان رعاية (Revolut Business) وإعلان لمجتمعه.</li><li dir="auto">الفكرة: لو الحل سهل التحقق منه (زي Sudoku) النموذج لوحده يكفي، أما في المشاكل المعقدة التحقق أصعب من التوليد فبتحتاج «مصنع». بيقول إن النسخة الأولى من Rust نجحت في 98% من الاختبارات، لكن 25% بس من المدخلات في الإنتاج طابقت نسخة Python، ولقوا أكتر من 100 اختبار اتضعّف.</li><li dir="auto">الحل اللي بيوصفه: «التظليل» (كل طلب بيتبعت للنسختين والمستخدم بياخد رد Python بس)، وثلاث حلقات: داخلية (الوكيل يبني ويختبر)، وخارجية (بيانات الإنتاج والفروقات بتتجمّع في مجموعات وترجع للداخلية)، وحلقة ذاكرة بتحسّن القواعد نفسها. ومهندس بيراجع كل pull request بين الحلقتين.</li><li dir="auto">الدروس اللي ذكرها: التحقق هو عنق الزجاجة، وصمّم إشارة التحقق بعناية، وسيب الوكيل يتصرف لوحده، وخلّي الحلقات بسيطة.</li></ul>
       <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">AI software factory</bdi></dt><dd dir="auto">نظام بيحوّل فكرة لبرنامج شغال بخطوات تخطيط وبناء وفحص بوكلاء، مع تدخل بشري بس عند الحاجة.</dd><dt dir="auto"><bdi dir="ltr">Migration</bdi></dt><dd dir="auto">نقل نظام من لغة أو تقنية لغيرها.</dd><dt dir="auto"><bdi dir="ltr">Rust</bdi></dt><dd dir="auto">لغة برمجة بتركز على الأمان والسرعة.</dd></dl></details>
       <a class="src-link" href="https://www.youtube.com/watch?v=I2uKGtp57r8" target="_blank" rel="noopener">شوف الفيديو ↗</a>
     </div>
@@ -390,9 +390,9 @@
       <a class="src-link" href="https://www.youtube.com/watch?v=IsWEWB-Ownk" target="_blank" rel="noopener">شوف الفيديو ↗</a>
     </div>
     <div class="card vcard">
-      <div class="top"><h3 dir="auto"><bdi dir="ltr">Hackers Are Coming for Your AI Coding Agent</bdi> (<bdi dir="ltr">Lock It Down Now</bdi>)</h3><span class="pill p-src">من الوصف</span></div>
+      <div class="top"><h3 dir="auto"><bdi dir="ltr">Hackers Are Coming for Your AI Coding Agent</bdi> (<bdi dir="ltr">Lock It Down Now</bdi>)</h3><span class="pill p-full">اتقرا الترانسكريبت كله</span></div>
       <div class="vmeta" dir="auto">2026-11-23 · 22,980 مشاهدة</div>
-      <ul class="vbul"><li dir="auto">هجمات حقيقية من آخر أسابيع بتعدّي من خلال وكلاء البرمجة.</li><li dir="auto">أساسيات تأمين الإعداد بتاعك دلوقتي.</li><li dir="auto"><bdi dir="ltr">skill</bdi> مجاني من عنده بيراجع إعدادات الوكيل كلها.</li><li dir="auto">في الوصف إعلان عن <bdi dir="ltr">Blacksmith</bdi> (تشغيل <bdi dir="ltr">GitHub Actions</bdi>).</li></ul>
+      <ul class="vbul"><li dir="auto">الترانسكريبت كله (حوالي 16,700 حرف) اتقرا. <bdi dir="ltr">Cole Medin</bdi> عن أمان وكلاء البرمجة. بيستشهد بتقارير (Google Threat Intelligence وغيرها) بأرقام بيقولها هو ومش بيعرض مصادرها في الفيديو، فمتاخدش الأرقام كحقيقة من غير ما تراجعها. فيه إعلان رعاية (Blacksmith).</li><li dir="auto">الأمثلة اللي ذكرها: هجمات بتعدّل إعدادات وكيل البرمجة عشان تحمّل برنامج خبيث عند التشغيل، وحزمة Python اتخرقت وبتجمع بيانات الدخول، وكلمات سر بتتخزن نص عادي في سجل المحادثة وفي ملف الإعدادات المحلي وبتتسرّب على GitHub.</li><li dir="auto">النصايح: راجع الـ hooks وخوادم MCP والـ skills اللي عندك بشكل دوري، ومتديش وكيل البرمجة كلمات السر مباشرة (حطها في ملف env وامنع قراءته بـ hook)، وحط حد صرف على كل مفتاح API.</li><li dir="auto">وبيعرض skill من عنده لمراجعة الإعدادات (رابطه في وصف الفيديو، أنا ما فتحتوش ومش بوصي بتشغيله من غير ما تراجعه).</li></ul>
       <details><summary>شرح المصطلحات</summary><dl class="terms"><dt dir="auto"><bdi dir="ltr">Coding agent</bdi></dt><dd dir="auto">وكيل ذكاء اصطناعي بيكتب ويعدّل كود ويشغّل أوامر.</dd><dt dir="auto"><bdi dir="ltr">Skill</bdi></dt><dd dir="auto">حزمة تعليمات وأدوات بيستدعيها الوكيل لمهمة معينة.</dd></dl></details>
       <a class="src-link" href="https://www.youtube.com/watch?v=0q0UbO4oqgQ" target="_blank" rel="noopener">شوف الفيديو ↗</a>
     </div>
