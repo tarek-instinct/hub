@@ -1,13 +1,14 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="ar">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
 <title>المركز — طارق × Instinct</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
   :root {
     --canvas:#ffffff; --panel:#f8f7f4; --surface:#ffffff;
@@ -116,157 +117,133 @@
 </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="quill">م</div>
-    <div>
-      <div class="wordmark">المركز</div>
-      <div class="sub">الأخبار والشغل بينك وبين Instinct</div>
-    </div>
-    <div class="togglewrap">
-      <button class="toggle" id="themeToggle" aria-label="بدّل بين الفاتح والغامق"><div class="knob"></div></button>
-      <div class="toggle-label">ليلي</div>
-    </div>
-  </div>
-  <div class="updated">آخر تحديث · <b id="lastUpdate">2026-12-01 09:34</b></div>
-
-  <a class="yt-btn" href="videos.html"><svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span>ملخص فيديوهات قنوات AI<small dir="auto">AI Engineer وIBM Technology، ملخصة بالعربي</small></span></a>
-  <a class="yt-btn" href="articles.html"><svg width="28" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>مقالات ومصادر موثوقة<small dir="auto">AI وهندسة البرمجيات وC# والأمن والاقتصاد</small></span></a>
-
-  <div class="sec">
-    <div class="sec-title"><span class="dot" style="background:#16a34a"></span>مجاني دلوقتي — نماذج وعروض AI</div>
-
-    <div class="card">
-      <div class="top"><h3>Munito AI — طبقة مجانية</h3><span class="pill p-new">جديد</span><span class="pill p-src">Munito AI</span></div>
-      <p>سحابة استدلال في أوروبا للموديلات المفتوحة، وAPI متوافق مع OpenAI وAnthropic. الطبقة المجانية: DeepSeek-V4.1-Flash وGLM-5.3-Flash وDeepSeek-V4-Flash بحد 2 مليون توكن/يوم لكل موديل، وباقي موديلات الشات 4 مليون/يوم لكل واحد، بتتصفر 00:00 UTC، و256 ألف توكن للطلب الواحد، من غير الاحتفاظ بالبيانات.</p>
-      <div class="catch">⚠ لازم تتحقق برقم تليفون. المجانية على السعة الفاضية، أولوية أقل، ومفيش حصة مضمونة.</div>
-      <a class="src-link" href="https://ryr.sh/posts/munito-ai-eu-inference-20261130" target="_blank" rel="noopener">المصدر ↗</a>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>CCode — خطة مجانية</h3><span class="pill p-new">جديد</span><span class="pill p-src">CCode</span></div>
-      <p>وكيل برمجة في الترمنال، رصيد 10 دولار في الشهر على 7 موديلات مفتوحة، والتسجيل بحساب GitHub من غير بطاقة.</p>
-      <div class="catch">⚠ الرصيد بيتجدد بـ 2 دولار كل 5 ساعات و5 دولار كل أسبوع. غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
-      <a class="src-link" href="https://freetokens.custats.info/" target="_blank" rel="noopener">المصدر (تجميع) ↗</a>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>Kimi K3.1 Pro (مجاني)</h3><span class="pill p-new">جديد</span><span class="pill p-src">NVIDIA Build</span></div>
-      <p>endpoint مجاني للموديل على NVIDIA Build من خلال برنامج المطورين.</p>
-      <div class="catch">⚠ للتجربة والنماذج الأولية بس حسب شروط البرنامج، مش للإنتاج. غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
-      <a class="src-link" href="https://freetokens.custats.info/" target="_blank" rel="noopener">المصدر (تجميع) ↗</a>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>packet.ai Token Factory</h3><span class="pill p-new">جديد</span><span class="pill p-src">packet.ai</span></div>
-      <p>شهر مجاني، متوافق مع OpenAI، وفيه DeepSeek V4.1 Flash NVFP4 وMiniMax M3.1 Flash (سياق مليون توكن)، من غير بطاقة.</p>
-      <div class="catch">⚠ بعد الشهر بيتحاسب. غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
-      <a class="src-link" href="https://freetokens.custats.info/" target="_blank" rel="noopener">المصدر (تجميع) ↗</a>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>BlockRun</h3><span class="pill p-new">جديد</span><span class="pill p-src">BlockRun</span></div>
-      <p>API مجاني من غير مفتاح، 8 موديلات مفتوحة.</p>
-      <div class="catch">⚠ best-effort، وممكن يبدّل الموديل من غير ما يقولك. غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
-      <a class="src-link" href="https://freetokens.custats.info/" target="_blank" rel="noopener">المصدر (تجميع) ↗</a>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>Devin SWE-2.1</h3><span class="pill p-new">جديد</span><span class="pill p-src">Devin</span></div>
-      <p>مجاني لحد 8 ديسمبر 2026 بعد التسجيل.</p>
-      <div class="catch">⚠ الحدود مش معلنة. غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
-      <a class="src-link" href="https://freetokens.custats.info/" target="_blank" rel="noopener">المصدر (تجميع) ↗</a>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>Merkium API</h3><span class="pill p-new">جديد</span><span class="pill p-src">Merkium</span></div>
-      <p>موديلات مجانية، 30 طلب/دقيقة، من غير بطاقة.</p>
-      <div class="catch">⚠ المزود غير معروف وجودة الموديلات لسه ما اتأكدتش. غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
-      <a class="src-link" href="https://freetokens.custats.info/" target="_blank" rel="noopener">المصدر (تجميع) ↗</a>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>Baidu Qianfan</h3><span class="pill p-new">جديد</span><span class="pill p-src">Baidu</span></div>
-      <p>مليون توكن مجاني على كل موديل من 17 موديل للمستخدمين الجداد، لمدة 3 شهور.</p>
-      <div class="catch">⚠ منصة صينية وممكن تطلب رقم تليفون. غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
-      <a class="src-link" href="https://freetokens.custats.info/" target="_blank" rel="noopener">المصدر (تجميع) ↗</a>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>OpenAI Data Sharing</h3><span class="pill p-new">جديد</span><span class="pill p-src">OpenAI</span></div>
-      <p>لحد 250 ألف/مليون توكن في اليوم على الموديلات الكبيرة.</p>
-      <div class="catch">⚠ لازم توافق على مشاركة بياناتك، ومش بيشمل استخدام الأدوات (tools). غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
-      <a class="src-link" href="https://freetokens.custats.info/" target="_blank" rel="noopener">المصدر (تجميع) ↗</a>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>Seaglass Alpha Free</h3><span class="pill p-src">OpenCode Zen</span></div>
-      <p>موديل reasoning جديد ( stealth )، سياق مليون توكن، مجاني بالكامل على OpenCode Zen من ٢٥ نوفمبر.</p>
-      <div class="catch">⚠ لفترة محدودة (تاريخ الانتهاء مجهول) والبيانات المرسلة وقت المجانية بتتحفظ وتتستعمل لتحسين الموديل.</div>
-      <a class="src-link" href="https://blog.gravitywell.xyz/opencode-zen-swaps-free-stealth-models-seaglass-alpha-free-in-tidepool-alpha-free-out/" target="_blank" rel="noopener">المصدر ↗</a>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>Qwen4 Max Free</h3><span class="pill p-src">OpenCode Zen</span></div>
-      <p>النسخة الكاملة من Qwen4 Max مجاناً (سعرها الطبيعي $1.50/$4.50)، سياق مليون توكن، multimodal، من ٢٣ نوفمبر.</p>
-      <div class="catch">⚠ مفيش تاريخ انتهاء معلن — ممكن تتوقف في أي وقت.</div>
-      <a class="src-link" href="https://blog.gravitywell.xyz/qwen4-max-free-added-to-opencode-zen-opencode-2-4-0-released/" target="_blank" rel="noopener">المصدر ↗</a>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>OpenRouter — موديلات :free</h3><span class="pill p-src">OpenRouter</span></div>
-      <p>ERNIE 5.5 Flash وParticle-1 وNemotron 3 Ultra وGemma 4 — مفتاح واحد لكل الموديلات، وفيه openrouter/free بيوجّه تلقائياً لأنسب موديل مجاني.</p>
-      <div class="catch">⚠ حد 20 طلب/دقيقة و50 طلب/يوم (1000/يوم لو شحنت $10 رصيد). بعض المزودين بيدربوا على المحتوى.</div>
-      <a class="src-link" href="https://openrouter.ai/collections/free-models" target="_blank" rel="noopener">المصدر ↗</a>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>Groq — gpt-oss-120b</h3><span class="pill p-src">Groq</span></div>
-      <p>سريع جداً ومن غير بطاقة: gpt-oss-120b وQwen 3.8 27B وWhisper، حوالي 30 طلب/دقيقة و1000 طلب/يوم لكل موديل.</p>
-      <div class="catch">⚠ Qwen 3.8 نسخة تقييم ممكن تتسحب فجأة.</div>
-      <a class="src-link" href="https://console.groq.com/docs/rate-limits" target="_blank" rel="noopener">المصدر ↗</a>
-    </div>
-
-    <div class="sec-title"><span class="dot" style="background:#6d4fc4"></span>شغل جاري</div>
-
-    <div class="card">
-      <div class="top"><h3>مفتاح NVIDIA المجاني → OpenCode</h3><span class="pill p-live">خلص</span></div>
-      <p>المفتاح اتعمل واتحفظ في الخزنة واتركب في OpenCode.</p>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>مراقبة النماذج المجانية</h3><span class="pill p-live">شغالة</span></div>
-      <p>فحص كل 6 ساعات على OpenRouter وOpenCode وOpenAI وغيرهم، وأي جديد بيتنشر هنا فوراً.</p>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>مشروع مهامي</h3><span class="pill p-live">خلص</span></div>
-      <p>إعادة بناء مهامي خلصت. الكود على <a class="src-link" style="margin:0" href="https://github.com/tarek-instinct/mahami" target="_blank" rel="noopener">github.com/tarek-instinct/mahami ↗</a></p>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>مشروع ميزان</h3><span class="pill p-run">جاري التنفيذ</span></div>
-      <p>التنفيذ لسه جزئي: تصدير JSON اتراجع واترفع، والاستيراد وإصلاح التراجع اتعمل عليهم شغل، لكن التدقيق اليدوي لقى تعديل وحذف التصنيفات وتحسينات الإتاحة وحالات الفراغ والواجهة النهائية لسه ناقصة. آخر إصلاح اتراجع واترفع والاختبارات 233/233، لكن التدقيق القوي والتصويت وتسوية سجلات تدوينة لسه مفتوحين. حسب تقرير 1 ديسمبر 07:24 بتوقيت الرياض. الكود على <a class="src-link" style="margin:0" href="https://github.com/tarek-instinct/mizan" target="_blank" rel="noopener">github.com/tarek-instinct/mizan ↗</a></p>
-    </div>
-
-    <div class="card">
-      <div class="top"><h3>صفحة المركز</h3><span class="pill p-live">شغالة</span></div>
-      <p>الصفحة دي منشورة ومتاحة بالرابط، والتعليقات بتوصل لـ Instinct.</p>
-    </div>
-
-    <div class="sec-title"><span class="dot" style="background:#2f5f9e"></span>سيب تعليق لـ Instinct</div>
-    <div class="comment-box">
-      <form id="commentForm">
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
-        <textarea id="commentText" name="التعليق" placeholder="اكتب هنا أي ملاحظة أو طلب أو تعديل على اللي فوق..." required></textarea>
-        <button type="submit" id="sendBtn">أرسل</button>
-      </form>
-      <div class="sent-ok" id="sentOk">وصل ✅ — Instinct هيشوفه خلال دقايق ويرد عليك على واتساب.</div>
-      <div class="comment-note">تعليقك بيوصل لـ Instinct فوراً، والرد بييجيك على واتساب.</div>
-    </div>
-  </div>
-
-  <div class="foot">صفحة خاصة · غير مدرجة في محركات البحث · اتعملت بـ <b>تدوينة</b></div>
-
+<div class="topbar">
+<div class="quill">م</div>
+<div>
+<a aria-label="المركز، الصفحة الرئيسية" class="wordmark" href="./" style="text-decoration:none">المركز</a>
+<div class="sub">الأخبار والشغل بينك وبين Instinct</div>
+</div>
+<div class="togglewrap">
+<button aria-label="بدّل بين الفاتح والغامق" class="toggle" id="themeToggle"><div class="knob"></div></button>
+<div class="toggle-label">ليلي</div>
+</div>
+</div>
+<div class="updated">آخر تحديث · <b id="lastUpdate">2026-12-01 09:52</b></div>
+<a class="yt-btn" href="videos.html"><svg aria-hidden="true" height="20" viewbox="0 0 28 20" width="28"><rect fill="#FF0000" height="20" rx="5" width="28"></rect><path d="M11 5.5v9l8-4.5z" fill="#fff"></path></svg><span>ملخص فيديوهات قنوات AI<small dir="auto">AI Engineer وIBM Technology، ملخصة بالعربي</small></span></a>
+<a class="yt-btn" href="articles.html"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="28"><path d="M5 3h11l3 3v15H5z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg><span>مقالات ومصادر موثوقة<small dir="auto">AI وهندسة البرمجيات وC# والأمن والاقتصاد</small></span></a>
+<div class="sec">
+<div class="sec-title"><span class="dot" style="background:#16a34a"></span>مجاني دلوقتي — نماذج وعروض AI</div>
+<div class="card"><div class="top"><h3 dir="auto"><bdi dir="ltr">Ternary Bonsai 27B · Together AI</bdi></h3><span class="pill p-new">API مجاني حاليًا</span></div><p dir="auto">سعر الإدخال والإخراج المعلن حاليًا صفر، وسياق 262K توكن. محتاج حساب Together ومفتاح API.</p><div class="catch" dir="auto">السعر الحالي مش ضمان إنه يفضل مجاني؛ ما اختبرتش استدعاء فعلي. رقم الاحتفاظ بـ95% من الجودة ادعاء المزود، مش تقييم مستقل.</div><a class="src-link" href="https://www.together.ai/models/prism-ml-ternary-bonsai-27b" rel="noopener" target="_blank">المصدر ↗</a></div><div class="card"><div class="top"><h3 dir="auto"><bdi dir="ltr">mash · مطوّر ومراجع</bdi></h3><span class="pill p-new">مفتوح المصدر</span></div><p dir="auto">بيسلّم المهمة لزوج وكلاء: واحد ينفذ وواحد يراجع، ويتبادلوا الشغل لحد موافقة المراجع. بيشتغل بأدوات واشتراكات البرمجة الموجودة عندك.</p><div class="catch" dir="auto">مشروع جديد ولسه مش مُثبت عمليًا عندنا. البرنامج MIT ومجاني، لكن استهلاك النماذج ممكن يكلف اشتراك أو رصيد API.</div><a class="src-link" href="https://github.com/diffen/mash-harness" rel="noopener" target="_blank">المصدر ↗</a></div><div class="card"><div class="top"><h3 dir="auto"><bdi dir="ltr">Superharness</bdi></h3><span class="pill p-new">Alpha</span></div><p dir="auto">بيجمع جلسات أدوات برمجة زي Claude Code وCodex وAntigravity في واجهة واحدة، مع متابعة جلسات عن بُعد وتطبيق iPhone مرافق.</p><div class="catch" dir="auto">نسخة Alpha بتغييرات محتملة ومن غير ضمان استقرار. تعليمات iPhone بناء من المصدر في Xcode؛ وجوده في App Store مش مؤكد. البرنامج MIT، مش معناه تشغيل النماذج مجاني.</div><a class="src-link" href="https://github.com/lxe/superharness" rel="noopener" target="_blank">المصدر ↗</a></div><div class="card"><div class="top"><h3 dir="auto"><bdi dir="ltr">Pydantic Pax</bdi></h3><span class="pill p-new">Beta</span></div><p dir="auto">مساعد برمجة في الطرفية مبني على إضافات Python، ومعاه Harness SDK لبناء وتخصيص سلوك الوكيل.</p><div class="catch" dir="auto">لسه Beta. مجانية وإتاحة كود الأداة لا تعني إن اشتراك النموذج أو استهلاك API مجاني.</div><a class="src-link" href="https://pydantic.dev/articles/pax-harness-beta" rel="noopener" target="_blank">المصدر ↗</a></div><div class="card">
+<div class="top"><h3>Munito AI — طبقة مجانية</h3><span class="pill p-new">جديد</span><span class="pill p-src">Munito AI</span></div>
+<p>سحابة استدلال في أوروبا للموديلات المفتوحة، وAPI متوافق مع OpenAI وAnthropic. الطبقة المجانية: DeepSeek-V4.1-Flash وGLM-5.3-Flash وDeepSeek-V4-Flash بحد 2 مليون توكن/يوم لكل موديل، وباقي موديلات الشات 4 مليون/يوم لكل واحد، بتتصفر 00:00 UTC، و256 ألف توكن للطلب الواحد، من غير الاحتفاظ بالبيانات.</p>
+<div class="catch">⚠ لازم تتحقق برقم تليفون. المجانية على السعة الفاضية، أولوية أقل، ومفيش حصة مضمونة.</div>
+<a class="src-link" href="https://ryr.sh/posts/munito-ai-eu-inference-20261130" rel="noopener" target="_blank">المصدر ↗</a>
+</div>
+<div class="card">
+<div class="top"><h3>CCode — خطة مجانية</h3><span class="pill p-new">جديد</span><span class="pill p-src">CCode</span></div>
+<p>وكيل برمجة في الترمنال، رصيد 10 دولار في الشهر على 7 موديلات مفتوحة، والتسجيل بحساب GitHub من غير بطاقة.</p>
+<div class="catch">⚠ الرصيد بيتجدد بـ 2 دولار كل 5 ساعات و5 دولار كل أسبوع. غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
+<a class="src-link" href="https://freetokens.custats.info/" rel="noopener" target="_blank">المصدر (تجميع) ↗</a>
+</div>
+<div class="card">
+<div class="top"><h3>Kimi K3.1 Pro (مجاني)</h3><span class="pill p-new">جديد</span><span class="pill p-src">NVIDIA Build</span></div>
+<p>endpoint مجاني للموديل على NVIDIA Build من خلال برنامج المطورين.</p>
+<div class="catch">⚠ للتجربة والنماذج الأولية بس حسب شروط البرنامج، مش للإنتاج. غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
+<a class="src-link" href="https://freetokens.custats.info/" rel="noopener" target="_blank">المصدر (تجميع) ↗</a>
+</div>
+<div class="card">
+<div class="top"><h3>packet.ai Token Factory</h3><span class="pill p-new">جديد</span><span class="pill p-src">packet.ai</span></div>
+<p>شهر مجاني، متوافق مع OpenAI، وفيه DeepSeek V4.1 Flash NVFP4 وMiniMax M3.1 Flash (سياق مليون توكن)، من غير بطاقة.</p>
+<div class="catch">⚠ بعد الشهر بيتحاسب. غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
+<a class="src-link" href="https://freetokens.custats.info/" rel="noopener" target="_blank">المصدر (تجميع) ↗</a>
+</div>
+<div class="card">
+<div class="top"><h3>BlockRun</h3><span class="pill p-new">جديد</span><span class="pill p-src">BlockRun</span></div>
+<p>API مجاني من غير مفتاح، 8 موديلات مفتوحة.</p>
+<div class="catch">⚠ best-effort، وممكن يبدّل الموديل من غير ما يقولك. غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
+<a class="src-link" href="https://freetokens.custats.info/" rel="noopener" target="_blank">المصدر (تجميع) ↗</a>
+</div>
+<div class="card">
+<div class="top"><h3>Devin SWE-2.1</h3><span class="pill p-new">جديد</span><span class="pill p-src">Devin</span></div>
+<p>مجاني لحد 8 ديسمبر 2026 بعد التسجيل.</p>
+<div class="catch">⚠ الحدود مش معلنة. غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
+<a class="src-link" href="https://freetokens.custats.info/" rel="noopener" target="_blank">المصدر (تجميع) ↗</a>
+</div>
+<div class="card">
+<div class="top"><h3>Merkium API</h3><span class="pill p-new">غير مؤكد</span><span class="pill p-src">Merkium</span></div>
+<p>تصحيح 1 ديسمبر: العرض اتشال من متتبع العروض، فالمجانية بقت غير مؤكدة.</p>
+<div class="catch">ده مش دليل إن الخدمة قفلت، لكن ما نعتمدش عليه كعرض مجاني مضمون. ما عنديش تأكيد من المزود.</div>
+<a class="src-link" href="https://freetokens.custats.info/" rel="noopener" target="_blank">المصدر (تجميع) ↗</a>
+</div>
+<div class="card">
+<div class="top"><h3>Baidu Qianfan</h3><span class="pill p-new">جديد</span><span class="pill p-src">Baidu</span></div>
+<p>مليون توكن مجاني على كل موديل من 17 موديل للمستخدمين الجداد، لمدة 3 شهور.</p>
+<div class="catch">⚠ منصة صينية وممكن تطلب رقم تليفون. غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
+<a class="src-link" href="https://freetokens.custats.info/" rel="noopener" target="_blank">المصدر (تجميع) ↗</a>
+</div>
+<div class="card">
+<div class="top"><h3>OpenAI Data Sharing</h3><span class="pill p-new">جديد</span><span class="pill p-src">OpenAI</span></div>
+<p>لحد 250 ألف/مليون توكن في اليوم على الموديلات الكبيرة.</p>
+<div class="catch">⚠ لازم توافق على مشاركة بياناتك، ومش بيشمل استخدام الأدوات (tools). غير متأكد منه من المصدر الأصلي (تجميع من موقع واحد).</div>
+<a class="src-link" href="https://freetokens.custats.info/" rel="noopener" target="_blank">المصدر (تجميع) ↗</a>
+</div>
+<div class="card">
+<div class="top"><h3>Seaglass Alpha Free</h3><span class="pill p-src">OpenCode Zen</span></div>
+<p>موديل reasoning جديد ( stealth )، سياق مليون توكن، مجاني بالكامل على OpenCode Zen من ٢٥ نوفمبر.</p>
+<div class="catch">⚠ لفترة محدودة (تاريخ الانتهاء مجهول) والبيانات المرسلة وقت المجانية بتتحفظ وتتستعمل لتحسين الموديل.</div>
+<a class="src-link" href="https://blog.gravitywell.xyz/opencode-zen-swaps-free-stealth-models-seaglass-alpha-free-in-tidepool-alpha-free-out/" rel="noopener" target="_blank">المصدر ↗</a>
+</div>
+<div class="card">
+<div class="top"><h3>Qwen4 Max Free</h3><span class="pill p-src">OpenCode Zen</span></div>
+<p>النسخة الكاملة من Qwen4 Max مجاناً (سعرها الطبيعي $1.50/$4.50)، سياق مليون توكن، multimodal، من ٢٣ نوفمبر.</p>
+<div class="catch">⚠ مفيش تاريخ انتهاء معلن — ممكن تتوقف في أي وقت.</div>
+<a class="src-link" href="https://blog.gravitywell.xyz/qwen4-max-free-added-to-opencode-zen-opencode-2-4-0-released/" rel="noopener" target="_blank">المصدر ↗</a>
+</div>
+<div class="card">
+<div class="top"><h3>OpenRouter — موديلات :free</h3><span class="pill p-src">OpenRouter</span></div>
+<p>ERNIE 5.5 Flash وParticle-1 وNemotron 3 Ultra وGemma 4 — مفتاح واحد لكل الموديلات، وفيه openrouter/free بيوجّه تلقائياً لأنسب موديل مجاني.</p>
+<div class="catch">⚠ حد 20 طلب/دقيقة و50 طلب/يوم (1000/يوم لو شحنت $10 رصيد). بعض المزودين بيدربوا على المحتوى.</div>
+<a class="src-link" href="https://openrouter.ai/collections/free-models" rel="noopener" target="_blank">المصدر ↗</a>
+</div>
+<div class="card">
+<div class="top"><h3>Groq — gpt-oss-120b</h3><span class="pill p-src">Groq</span></div>
+<p>سريع جداً ومن غير بطاقة: gpt-oss-120b وQwen 3.8 27B وWhisper، حوالي 30 طلب/دقيقة و1000 طلب/يوم لكل موديل.</p>
+<div class="catch">⚠ Qwen 3.8 نسخة تقييم ممكن تتسحب فجأة.</div>
+<a class="src-link" href="https://console.groq.com/docs/rate-limits" rel="noopener" target="_blank">المصدر ↗</a>
+</div>
+<div class="sec-title"><span class="dot" style="background:#6d4fc4"></span>شغل جاري</div>
+<div class="card">
+<div class="top"><h3>مفتاح NVIDIA المجاني → OpenCode</h3><span class="pill p-live">خلص</span></div>
+<p>المفتاح اتعمل واتحفظ في الخزنة واتركب في OpenCode.</p>
+</div>
+<div class="card">
+<div class="top"><h3>مراقبة النماذج المجانية</h3><span class="pill p-live">شغالة</span></div>
+<p>فحص كل 6 ساعات على OpenRouter وOpenCode وOpenAI وغيرهم، وأي جديد بيتنشر هنا فوراً.</p>
+</div>
+<div class="card">
+<div class="top"><h3>مشروع مهامي</h3><span class="pill p-live">خلص</span></div>
+<p>إعادة بناء مهامي خلصت. الكود على <a class="src-link" href="https://github.com/tarek-instinct/mahami" rel="noopener" style="margin:0" target="_blank">github.com/tarek-instinct/mahami ↗</a></p>
+</div>
+<div class="card">
+<div class="top"><h3>مشروع ميزان</h3><span class="pill p-run">جاري التنفيذ</span></div>
+<p>تعديل وحذف التصنيفات بأمان اتنفذ واتراجع واترفع، والاختبارات 253/253. مراجعة الإتاحة وحالات الفراغ والواجهة النهائية لسه مفتوحة، وكمان تسوية السجلات والتحقق النهائي من قواعد التصنيف. المشروع لسه مش مقفول. حسب تقرير 1 ديسمبر 09:46 بتوقيت الرياض. الكود على <a class="src-link" href="https://github.com/tarek-instinct/mizan" rel="noopener" style="margin:0" target="_blank">github.com/tarek-instinct/mizan ↗</a></p>
+</div>
+<div class="card">
+<div class="top"><h3>صفحة المركز</h3><span class="pill p-live">شغالة</span></div>
+<p>الصفحة دي منشورة ومتاحة بالرابط، والتعليقات بتوصل لـ Instinct.</p>
+</div>
+<div class="sec-title"><span class="dot" style="background:#2f5f9e"></span>سيب تعليق لـ Instinct</div>
+<div class="comment-box">
+<form id="commentForm">
+<input autocomplete="off" class="hp" name="_honey" tabindex="-1" type="text"/>
+<textarea id="commentText" name="التعليق" placeholder="اكتب هنا أي ملاحظة أو طلب أو تعديل على اللي فوق..." required=""></textarea>
+<button id="sendBtn" type="submit">أرسل</button>
+</form>
+<div class="sent-ok" id="sentOk">وصل ✅ — Instinct هيشوفه خلال دقايق ويرد عليك على واتساب.</div>
+<div class="comment-note">تعليقك بيوصل لـ Instinct فوراً، والرد بييجيك على واتساب.</div>
+</div>
+</div>
+<div class="foot">صفحة خاصة · غير مدرجة في محركات البحث · اتعملت بـ <b>تدوينة</b></div>
 <script>
   // الوضع الليلي: فاتح افتراضياً، والاختيار محفوظ
   (function(){
