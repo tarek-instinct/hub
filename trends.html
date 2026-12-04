@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>تريندز — المركز</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --canvas:#ffffff; --panel:#f8f7f4; --surface:#ffffff;
+    --text:#37352F; --text-2:#57534a; --muted:#6a6860; --faint:#a8a49b;
+    --border:#e9e7e1; --border-strong:#e5e2db;
+    --brand:#28675d; --brand-soft:#eef3f2; --brand-soft-border:#dce7e3;
+    --primary:#1f5c52; --on-primary:#ffffff;
+    --new-bg:#fdf3e3; --new-ink:#92610e;
+    --catch-bg:#fdf8ee; --catch-ink:#92610e; --catch-border:#f3e8cf;
+    --run-bg:#f0edfb; --run-ink:#6d4fc4;
+    --need-bg:#e9f1fb; --need-ink:#2f5f9e;
+    --live-bg:#e2efda; --live-ink:#3d6823;
+    --input-bg:#ffffff;
+  }
+  html.dark {
+    --canvas:#191816; --panel:#1c1c1c; --surface:#222120;
+    --text:#F4F1EA; --text-2:#b8b3a7; --muted:#a3a3a0; --faint:#57534a;
+    --border:#2e2e2e; --border-strong:#2e2e2e;
+    --brand:#4fa392; --brand-soft:#13201d; --brand-soft-border:#22332e;
+    --primary:#246f62; --on-primary:#ffffff;
+    --new-bg:#2e2a1e; --new-ink:#d9a94a;
+    --catch-bg:#26221a; --catch-ink:#d9a94a; --catch-border:#3a3222;
+    --run-bg:#231f33; --run-ink:#a08fe0;
+    --need-bg:#1a2431; --need-ink:#7aa5d6;
+    --live-bg:#20291a; --live-ink:#a3c184;
+    --input-bg:#141414;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'IBM Plex Sans Arabic','Noto Sans Arabic',sans-serif;
+    background:var(--canvas); color:var(--text);
+    max-width:560px; margin:0 auto; padding:0 0 40px;
+    transition:background .25s, color .25s;
+  }
+  .topbar {
+    position:sticky; top:0; z-index:5;
+    display:flex; align-items:center; gap:10px;
+    padding:14px 16px 12px;
+    background:var(--canvas); border-bottom:1px solid var(--border);
+  }
+  .quill { width:30px; height:30px; border-radius:9px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Outfit',sans-serif; font-weight:800; font-size:15px; flex:none; }
+  .wordmark { font-family:'Outfit','IBM Plex Sans Arabic',sans-serif; font-weight:700; font-size:19px; color:var(--brand); }
+  .sub { font-size:11px; color:var(--muted); margin-top:1px; }
+  .togglewrap { margin-inline-start:auto; text-align:center; }
+  .toggle { width:44px; height:24px; border-radius:20px; background:var(--border); border:1px solid var(--border-strong); position:relative; cursor:pointer; padding:0; }
+  html.dark .toggle { background:var(--primary); }
+  .knob { position:absolute; top:2px; inset-inline-start:2px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.25); transition:inset-inline-start .2s; }
+  html.dark .knob { inset-inline-start:22px; }
+  .toggle-label { font-size:9.5px; color:var(--muted); margin-top:3px; }
+
+  .updated { font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--muted); padding:10px 16px 0; direction:rtl; }
+  .updated b { color:var(--brand); font-weight:600; }
+
+  .sec { padding:0 14px; }
+  .sec-title {
+    font-family:'Outfit','IBM Plex Sans Arabic',sans-serif;
+    font-size:15px; font-weight:700; margin:22px 2px 10px;
+    display:flex; align-items:center; gap:7px;
+  }
+  .dot { width:9px; height:9px; border-radius:50%; flex:none; }
+
+  .card {
+    background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    padding:11px 13px; margin-bottom:8px;
+  }
+  .card .top { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .card h3 { font-size:13.5px; font-weight:700; flex:1; min-width:40%; }
+  .card p { font-size:12.5px; color:var(--text-2); margin-top:5px; line-height:1.8; }
+
+  .pill { font-size:10px; font-weight:600; border-radius:20px; padding:2px 9px; white-space:nowrap; }
+  .p-new  { background:var(--new-bg); color:var(--new-ink); }
+  .p-src  { background:var(--brand-soft); color:var(--brand); border:1px solid var(--brand-soft-border); }
+  .p-run  { background:var(--run-bg); color:var(--run-ink); }
+  .p-need { background:var(--need-bg); color:var(--need-ink); }
+  .p-live { background:var(--live-bg); color:var(--live-ink); }
+
+  .catch {
+    font-size:11px; line-height:1.65; margin-top:8px;
+    color:var(--catch-ink); background:var(--catch-bg); border:1px solid var(--catch-border);
+    border-radius:8px; padding:5px 9px;
+  }
+  .src-link { font-size:11px; color:var(--brand); margin-top:7px; display:inline-block; text-decoration:underline; text-underline-offset:3px; }
+
+  .comment-box { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:13px; }
+  .comment-box textarea {
+    width:100%; height:76px; border:1px solid var(--border-strong); border-radius:8px;
+    padding:9px 11px; font-family:inherit; font-size:12.5px; resize:none;
+    background:var(--input-bg); color:var(--text);
+  }
+  .comment-box button {
+    width:100%; margin-top:9px; border:none; border-radius:8px; padding:10px; cursor:pointer;
+    font-family:'IBM Plex Sans Arabic',sans-serif; font-size:13.5px; font-weight:700;
+    background:var(--primary); color:var(--on-primary);
+  }
+  .comment-box button:disabled { opacity:.6; cursor:default; }
+  .comment-note { font-size:10.5px; color:var(--muted); margin-top:8px; text-align:center; }
+  .sent-ok { display:none; font-size:11.5px; color:var(--live-ink); background:var(--live-bg); border-radius:8px; padding:6px 10px; margin-top:8px; text-align:center; }
+  .hp { display:none !important; }
+
+  .foot { text-align:center; font-size:10px; color:var(--faint); margin-top:22px; }
+  .copy-btn { font-family:inherit; font-size:11px; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid var(--brand-soft-border); border-radius:8px; padding:4px 11px; margin-top:7px; margin-inline-start:8px; cursor:pointer; }
+  .copy-btn.done { color:#16a34a; }
+  .yt-btn { display:flex; align-items:center; gap:10px; margin:12px 14px 0; padding:11px 14px; background:var(--surface); border:1px solid var(--border); border-radius:10px; color:var(--text); text-decoration:none; font-size:13.5px; font-weight:700; }
+  .yt-btn svg { flex:none; }
+  .yt-btn small { display:block; font-size:11px; font-weight:400; color:var(--muted); margin-top:1px; }
+  .vmeta { font-size:11px; color:var(--muted); margin-top:4px; }
+  .back { font-size:12px; color:var(--brand); text-decoration:none; display:inline-block; margin:12px 16px 0; }
+  .note { font-size:12px; color:var(--text-2); line-height:1.9; padding:10px 13px; margin:12px 14px 0; background:var(--panel); border:1px solid var(--border); border-radius:10px; }
+  .vbul { margin:8px 0 0; padding-inline-start:18px; font-size:12.5px; line-height:1.9; color:var(--text-2); }
+  .vbul li { margin-bottom:3px; unicode-bidi:plaintext; }
+  details { margin-top:8px; font-size:12px; }
+  summary { cursor:pointer; color:var(--brand); font-weight:600; }
+  .terms { margin-top:6px; line-height:1.8; }
+  .terms dt { font-weight:700; color:var(--text); margin-top:6px; }
+  .terms dd { margin:0; color:var(--text-2); }
+  bdi { unicode-bidi:isolate; }
+  .tp { font-size:11px; color:var(--muted); margin-inline-end:6px; padding:1px 7px; border:1px dashed var(--border); border-radius:999px; }
+  .fgl { font-size:11px; color:var(--muted); margin-top:9px; }
+  .chb { display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; margin-inline-end:6px; color:var(--text); border:1px solid hsl(var(--h) 55% 45%); background:hsl(var(--h) 70% 50% / .16); unicode-bidi:isolate; }
+  .flt { margin:10px 14px 0; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:8px 13px; }
+  .flt > summary { cursor:pointer; color:var(--brand); font-weight:700; font-size:13px; }
+  .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+  .chip { font:inherit; font-size:12px; font-weight:600; cursor:pointer; padding:4px 11px; border-radius:999px; color:var(--text); background:transparent; border:1.5px solid hsl(var(--h) 55% 45%); unicode-bidi:isolate; }
+  .chip[aria-pressed="true"] { background:hsl(var(--h) 65% 42%); color:#fff; }
+  .fclear { font:inherit; font-size:12px; cursor:pointer; background:none; border:none; color:var(--brand); text-decoration:underline; }
+  .fcount { font-size:11px; color:var(--muted); margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+<div class="quill">م</div>
+<div>
+<a aria-label="المركز، الصفحة الرئيسية" class="wordmark" href="./" style="text-decoration:none">المركز</a>
+<div class="sub">تريندز</div>
+</div>
+<div class="togglewrap">
+<button aria-label="بدّل بين الفاتح والغامق" class="toggle" id="themeToggle"><div class="knob"></div></button>
+<div class="toggle-label">ليلي</div>
+</div>
+</div>
+<a class="back" href="./">← رجوع للمركز</a>
+<div class="updated">آخر تحديث · <b>2026-12-04 05:30</b></div>
+<details class="flt" id="flt" open><summary>فلتر التريند</summary>
+<div class="fgl" dir="auto">التريند</div><div class="chips" id="chips"></div>
+<div class="fgl" dir="auto">نوع المعلومة</div><div class="chips" id="kchips"></div>
+<div class="fcount" dir="auto" id="fcount"></div>
+<button class="fclear" id="fclear" type="button">مسح الفلتر</button>
+</details>
+<div class="sec">
+<div class="sec-title"><span class="dot" style="background:#dc2626"></span>RSA وتشفير ما بعد الكم</div>
+<div class="catch" dir="auto" style="margin-bottom:10px">أول تريند. ملخص قصة Cloudflare وNSA وAnthropic. كل بند متعلّم: «مؤكد» (مصدر موثوق)، «رأي خبير»، «إشاعة · غير متحقق»، «شرح». المصادر اتقرت بمعرفة وكلاء بحث، وبعضها مقتطفات بس، وده مكتوب تحت كل بند. فيه متابعة كل 3 ساعات.</div>
+<div class="card tcard" data-trend="RSA وتشفير ما بعد الكم" data-kind="مؤكد"><div class="top"><h3 dir="auto">بيان <bdi dir="ltr">NSA</bdi> و<bdi dir="ltr">CISA</bdi> و<bdi dir="ltr">ONCD</bdi>: شركات <bdi dir="ltr">AI</bdi> كشفت اكتشافات تأثر على أمان تشفير</h3><span class="pill p-live">مؤكد</span></div><div class="vmeta" dir="auto"><bdi class="chb" dir="auto">RSA وتشفير ما بعد الكم</bdi> · 2026-12-02 إلى 03</div><div class="catch" dir="auto">المصادر دي وصلتني من بحث، وقريت <bdi dir="ltr">Axios</bdi> كاملة؛ رويترز و<bdi dir="ltr">Cybersecurity Dive</bdi> من مقتطفات البحث.</div><ul class="vbul"><li dir="auto">وكالات أمريكية (<bdi dir="ltr">NSA</bdi> و<bdi dir="ltr">CISA</bdi> و<bdi dir="ltr">ONCD</bdi>) قالت في بيان مشترك إن شركات ذكاء اصطناعي أمريكية «كشفت اكتشافات تؤثر على أمان بعض أنواع التشفير»، وطلبت تسريع الانتقال لتشفير ما بعد الكم.</li><li dir="auto">رويترز بتقول إن <bdi dir="ltr">OpenAI</bdi> و<bdi dir="ltr">Anthropic</bdi> و<bdi dir="ltr">Cloudflare</bdi> و<bdi dir="ltr">Google</bdi> بعتوا رسائل متقاربة جدًا بنفس الطلب.</li><li dir="auto">الوكالات ما سمّتش خوارزمية أو اكتشاف بعينه، فتفاصيل الاكتشافات دي مش معروفة للعامة.</li></ul><a class="src-link" href="https://www.reuters.com/5f374b32b07b/business/retail-consumer/us-tech-companies-tell-organizations-migrate-advanced-encryption-as-soon-2026-12-03/" rel="noopener" target="_blank">رويترز ↗</a> <a class="src-link" href="https://www.cybersecuritydive.com/news/ai-encryption-quantum-nsa-cisa-oncd-cryptography-warnings/876273/" rel="noopener" target="_blank">Cybersecurity Dive ↗</a> <a class="src-link" href="https://www.axios.com/2026/12/02/nsa-ai-encryption-upgrade-warning" rel="noopener" target="_blank">Axios ↗</a></div>
+<div class="card tcard" data-trend="RSA وتشفير ما بعد الكم" data-kind="مؤكد"><div class="top"><h3 dir="auto">رئيس <bdi dir="ltr">Cloudflare</bdi>: «اتبلّغنا بحاجة كبيرة» و<bdi dir="ltr">Cloudflare</bdi> بتقدّم موعد التشفير الجديد لـ 2027</h3><span class="pill p-live">مؤكد</span></div><div class="vmeta" dir="auto"><bdi class="chb" dir="auto">RSA وتشفير ما بعد الكم</bdi> · 2026-12-03</div><div class="catch" dir="auto">اتقرا مقتطفات البحث بس، مش الصفحات كاملة. موعد 2027 جاي من موقع صغير بينقل عن <bdi dir="ltr">Cloudflare</bdi>، فراجع مدونة <bdi dir="ltr">Cloudflare</bdi> الأصلية قبل ما تعتمد عليه.</div><ul class="vbul"><li dir="auto">ماثيو برينس كتب على <bdi dir="ltr">X</bdi> إن <bdi dir="ltr">Cloudflare</bdi> اتبلّغت بحاجة مهمة ومش قادر يدّي كل التفاصيل، وإن لازم ننقل الأنظمة لتشفير ما بعد الكم («ما بعد الـ <bdi dir="ltr">AI</bdi>» يمكن أنسب). لما حد سأله عن <bdi dir="ltr">RSA-2048</bdi> رد إن «فيه حاجات أسوأ»، ولما اتسأل إيه اللي يتأثر قال: افترض أي حاجة بتستخدم <bdi dir="ltr">RSA</bdi> أو التشفير بالمنحنيات الإهليلجية.</li><li dir="auto">في مقابلة مع <bdi dir="ltr">Fortune</bdi> قال إن نتائج الرياضيات بالـ <bdi dir="ltr">AI</bdi> اللي اتعلنت لحد دلوقتي «غايبة» عنها أي حاجة بتكسر التشفير، لكن عنده إحساس إن «الموضوع لسه ما خلصش».</li><li dir="auto"><bdi dir="ltr">Cloudflare</bdi> أعلنت (حسب ملخص ثانوي) إنها هتنقل كل نظام بيعتمد على <bdi dir="ltr">RSA</bdi> أو المنحنيات الإهليلجية لتشفير ما بعد الكم بنهاية 2027 بدل 2029، مع ذكر «أبحاث متسارعة بالـ <bdi dir="ltr">AI</bdi>»، من غير ما تقول إن <bdi dir="ltr">RSA</bdi> اتكسر.</li><li dir="auto">تقارير ثانوية (<bdi dir="ltr">TokenPost</bdi> و<bdi dir="ltr">Gizmodo</bdi> عن طريق مدونة) بتقول إنه مسح رد واحد وخفّف التحذير. ده منقول عن مصادر ثانوية ومش اتأكد من الأصل.</li></ul><a class="src-link" href="https://www.fortune.com/2026/12/03/cloudflare-ceo-matthew-prince-ai-encryption-threat/" rel="noopener" target="_blank">Fortune ↗</a> <a class="src-link" href="https://ar.beincrypto.com/crypto-crashing-cloudflare-ceo-ai-encryption-warning/" rel="noopener" target="_blank">BeInCrypto (عربي) ↗</a> <a class="src-link" href="https://www.xataka.com/seguridad/hay-cosas-peores-que-romper-rsa-2048-que-ceo-cloudflare-pide-acelerar-cifrado-avisos-nsa-ia" rel="noopener" target="_blank">Xataka ↗</a> <a class="src-link" href="https://vibemathlab.com/guide/is-rsa-2048-broken" rel="noopener" target="_blank">موعد 2027 (vibemathlab) ↗</a> <a class="src-link" href="https://www.tokenpost.com/news/technology/67903" rel="noopener" target="_blank">TokenPost ↗</a></div>
+<div class="card tcard" data-trend="RSA وتشفير ما بعد الكم" data-kind="مؤكد"><div class="top"><h3 dir="auto">نتيجة <bdi dir="ltr">Anthropic</bdi>: خوارزمية كمّية جديدة ضد مسائل الـ <bdi dir="ltr">lattice</bdi>، لقتها نماذج <bdi dir="ltr">Claude</bdi> غير منشورة</h3><span class="pill p-live">مؤكد</span></div><div class="vmeta" dir="auto"><bdi class="chb" dir="auto">RSA وتشفير ما بعد الكم</bdi> · 2026-12-01</div><div class="catch" dir="auto">اتقرا كامل: <bdi dir="ltr">Science</bdi> و<bdi dir="ltr">Axios</bdi> و<bdi dir="ltr">CSMonitor</bdi>. بيان <bdi dir="ltr">CIRG</bdi> من مقتطفات البحث.</div><ul class="vbul"><li dir="auto">حسب مجلة <bdi dir="ltr">Science</bdi>، نماذج <bdi dir="ltr">Claude</bdi> غير منشورة اكتشفت هجومًا خوارزميًا جديدًا: هجوم كمّي بزمن شبه كثير الحدود (<bdi dir="ltr">quasi-polynomial</bdi>) على مسائل الـ <bdi dir="ltr">module-lattice</bdi>، وهي أساس <bdi dir="ltr">ML-KEM</bdi> و<bdi dir="ltr">ML-DSA</bdi>.</li><li dir="auto">ده رياضيات جديدة مش قوة حوسبة: ولا مصدر واحد قريته بيفسّرها على إنها تجريب مفاتيح بقوة <bdi dir="ltr">GPU</bdi>.</li><li dir="auto">لكن الهجوم محتاج حاسوب كمّي ضخم جدًا: تقدير مجموعة <bdi dir="ltr">CIRG</bdi> المتحفظ حوالي 2^1000 كيوبت، وزمن أطول من عمر الكون. يعني قوة الحوسبة هنا هي سبب إنه مش خطر عملي النهارده.</li><li dir="auto"><bdi dir="ltr">Axios</bdi> بتعرّف «المرونة التشفيرية» إنها القدرة على تبديل الخوارزميات لو الـ <bdi dir="ltr">AI</bdi> لقى «اختصارات رياضية جديدة».</li></ul><a class="src-link" href="https://www.science.org/content/article/does-ai-threaten-cryptography-here-s-what-you-need-know" rel="noopener" target="_blank">Science ↗</a> <a class="src-link" href="https://cirg.org/statements/1/" rel="noopener" target="_blank">بيان CIRG ↗</a> <a class="src-link" href="https://www.axios.com/2026/12/02/nsa-ai-encryption-upgrade-warning" rel="noopener" target="_blank">Axios ↗</a> <a class="src-link" href="https://www.csmonitor.com/Business/2026/1203/encryption-ai-nsa-math-security" rel="noopener" target="_blank">CSMonitor ↗</a></div>
+<div class="card tcard" data-trend="RSA وتشفير ما بعد الكم" data-kind="مؤكد"><div class="top"><h3 dir="auto">لحد 3 ديسمبر: مفيش كسر علني لـ <bdi dir="ltr">RSA-2048</bdi></h3><span class="pill p-live">مؤكد</span></div><div class="vmeta" dir="auto"><bdi class="chb" dir="auto">RSA وتشفير ما بعد الكم</bdi> · 2026-12-03</div><div class="catch" dir="auto">غياب الإثبات العلني مش معناه إن مفيش اكتشافات غير معلنة، والوكالات بتقول إن فيه اكتشافات ما اتكشفتش تفاصيلها.</div><ul class="vbul"><li dir="auto">محدش نشر علنًا مفتاح 2048 بت متفكك ولا ورقة ولا كود يكسر <bdi dir="ltr">RSA-2048</bdi>، حسب موقع <bdi dir="ltr">vibemathlab</bdi> (موقع صغير، تحديث 3 ديسمبر).</li><li dir="auto"><bdi dir="ltr">Cybersecurity Dive</bdi> بتنقل عن خبراء إنه مفيش دليل إن الـ <bdi dir="ltr">AI</bdi> كسر التشفير الحديث. وبرينس نفسه في <bdi dir="ltr">Fortune</bdi> قال إن النتائج المعلنة مفيهاش حاجة بتكسره.</li></ul><a class="src-link" href="https://vibemathlab.com/guide/is-rsa-2048-broken" rel="noopener" target="_blank">vibemathlab ↗</a> <a class="src-link" href="https://www.cybersecuritydive.com/news/ai-encryption-quantum-nsa-cisa-oncd-cryptography-warnings/876273/" rel="noopener" target="_blank">Cybersecurity Dive ↗</a></div>
+<div class="card tcard" data-trend="RSA وتشفير ما بعد الكم" data-kind="رأي خبير"><div class="top"><h3 dir="auto">أصوات الخبراء: رياضيات حقيقية وخطر عملي صفر النهارده</h3><span class="pill p-run">رأي خبير</span></div><div class="vmeta" dir="auto"><bdi class="chb" dir="auto">RSA وتشفير ما بعد الكم</bdi> · 2026-12-01 إلى 03</div><div class="catch" dir="auto"><bdi dir="ltr">Thaler</bdi> و<bdi dir="ltr">Kun</bdi> و<bdi dir="ltr">Smart</bdi> و<bdi dir="ltr">Lobsters</bdi> اتقروا كاملين. <bdi dir="ltr">HN</bdi> اتقرا جزء من الصفحة. <bdi dir="ltr">Kalai</bdi> و<bdi dir="ltr">Aaronson</bdi> و<bdi dir="ltr">Schneier</bdi> من مقتطفات بحث بس.</div><ul class="vbul"><li dir="auto"><bdi dir="ltr">Justin Thaler</bdi> (<bdi dir="ltr">a16z</bdi>، باحث <bdi dir="ltr">lattice</bdi>): «تقدم تقاربي كبير» لكنه «مجري» (<bdi dir="ltr">galactic</bdi>) على المعاملات الحقيقية، فتقديرات أمان <bdi dir="ltr">ML-KEM</bdi> و<bdi dir="ltr">ML-DSA</bdi> ما اتغيرتش. و<bdi dir="ltr">Anthropic</bdi> ما لقتش هجوم كلاسيكي أفضل، وقدمت اختزالات أقوى لمسائل <bdi dir="ltr">LWE/SIS</bdi> غير المهيكلة.</li><li dir="auto"><bdi dir="ltr">Jeremy Kun</bdi>: نفس التوصيف، والخوارزمية محتاجة مساحة فلكية. بيحذر إنها بتستهدف البنية الدورية بأس اثنين اللي بيستخدمها تشفير <bdi dir="ltr">CKKS</bdi> المتماثل، وشايفه «جاهز للهجوم». وبيقول إنه مش خبير <bdi dir="ltr">ML-KEM</bdi>.</li><li dir="auto"><bdi dir="ltr">Nigel Smart</bdi>: الحجج التقاربية حلوة لكن المهم تقديرات الأمان الفعلية لمعاملات حقيقية.</li><li dir="auto"><bdi dir="ltr">david_chisnall</bdi> على <bdi dir="ltr">Lobsters: 2^1000</bdi> كيوبت مش هتتحط في الكون، ومين يقدر يبنيها كان فك أي مفتاح <bdi dir="ltr">AES-256</bdi> مؤقت بالقوة الغاشمة الأول.</li><li dir="auto">تعليق أعلى على <bdi dir="ltr">HN</bdi> (<bdi dir="ltr">BoppreH</bdi>، بيقول إنه مهندس تشفير في بنك): الهجوم مش قابل للتنفيذ، بس خطر «اجمع دلوقتي وفك بعدين» حقيقي. بينصح بجرد التشفير والمرونة التشفيرية والتشفير الهجين، ومفيش داعي يسيبوا <bdi dir="ltr">ML-KEM</bdi> لسه. مجهول الهوية.</li><li dir="auto"><bdi dir="ltr">Yael Kalai</bdi> (<bdi dir="ltr">Nature</bdi>): الخوارزمية «في أرض النظرية». <bdi dir="ltr">Scott Aaronson</bdi>: الـ <bdi dir="ltr">AI</bdi> بيقوّي ويضعف الحوسبة الكمية في نفس الوقت ومش واضح مين يكسب. <bdi dir="ltr">Bruce Schneier</bdi> (مدونته قبل النشر): خوارزميات <bdi dir="ltr">lattice</bdi> أسهل استهدافًا من <bdi dir="ltr">RSA</bdi> لأنها أصغر عمرًا.</li></ul><a class="src-link" href="https://a16zfrontier.com/posts/article/anthropic-quantum-lattice-jolt/" rel="noopener" target="_blank">Thaler (a16z) ↗</a> <a class="src-link" href="https://mathstodon.xyz/@j2kun/117708169208257648" rel="noopener" target="_blank">Jeremy Kun ↗</a> <a class="src-link" href="https://bsky.app/profile/smartcryptology.bsky.social/post/3n3lpydeda22y" rel="noopener" target="_blank">Nigel Smart ↗</a> <a class="src-link" href="https://lobste.rs/s/zoulel/initial_assessment_anthropic_s_findings" rel="noopener" target="_blank">Lobsters ↗</a> <a class="src-link" href="https://news.ycombinator.com/item?id=50707834" rel="noopener" target="_blank">Hacker News ↗</a> <a class="src-link" href="https://scottaaronson.blog/?p=10405" rel="noopener" target="_blank">Aaronson ↗</a> <a class="src-link" href="https://www.nature.com/articles/d41586-026-03913-3" rel="noopener" target="_blank">Nature ↗</a></div>
+<div class="card tcard" data-trend="RSA وتشفير ما بعد الكم" data-kind="رأي خبير"><div class="top"><h3 dir="auto">بين «اتحرك بسرعة» و«النبرة كانت غير مسؤولة»</h3><span class="pill p-run">رأي خبير</span></div><div class="vmeta" dir="auto"><bdi class="chb" dir="auto">RSA وتشفير ما بعد الكم</bdi> · 2026-12-03</div><div class="catch" dir="auto">كلها من مقتطفات البحث، مش من الصفحات كاملة.</div><ul class="vbul"><li dir="auto">رويترز: الخبراء بيقولوا اسمعوا التحذيرات وسرّعوا الترقية بس متفزعوش.</li><li dir="auto"><bdi dir="ltr">Ciaran Martin</bdi> (رئيس <bdi dir="ltr">NCSC</bdi> البريطاني سابقًا) وصف منشور برينس بأنه «غير مسؤول بشكل فادح»، حسب <bdi dir="ltr">Computing</bdi>.</li><li dir="auto"><bdi dir="ltr">Pete Membrey</bdi> (<bdi dir="ltr">ExpressVPN</bdi>) لـ <bdi dir="ltr">USA Today</bdi>: الوكالات «ما قالتش حاجة» جديدة، بس إن الانتقال المخطط من زمان بقى أهم، ومفيش خطر وشيك على الناس العاديين.</li><li dir="auto"><bdi dir="ltr">Charlie Eriksen</bdi> (<bdi dir="ltr">Aikido Security</bdi>) لـ <bdi dir="ltr">Fortune</bdi>: الكلام اللي اتقال قبل كده كان «فوضى غير مسؤولة»، لكن الإرشاد الرسمي «معقول جدًا».</li><li dir="auto"><bdi dir="ltr">Diane Coyle</bdi> (كامبريدج) في <bdi dir="ltr">Nature</bdi>: الناس العاديين مش محتاجين يعملوا حاجة دلوقتي غير تحديث البرامج، والعبء على مشغّلي البنية التحتية.</li><li dir="auto"><bdi dir="ltr">Cloud Security Alliance</bdi>: استعجال <bdi dir="ltr">NSA</bdi> مبني على نتائج غير معلنة، فالعامة مش قادرة تقيّمها.</li></ul><a class="src-link" href="https://www.investing.com/news/stock-market-news/dont-panic-cryptography-experts-urge-action-not-alarm-over-ai-warnings-5064249" rel="noopener" target="_blank">رويترز عن «متفزعوش» ↗</a> <a class="src-link" href="https://www.computing.co.uk/news-analysis/2026/the-post-quantum-warning-is-real-the-panic-does-not-need-to-be" rel="noopener" target="_blank">Computing ↗</a> <a class="src-link" href="https://www.usatoday.com/story/tech/2026/12/03/post-quantum-cryptography-nsa-advisory/93067008007/" rel="noopener" target="_blank">USA Today ↗</a> <a class="src-link" href="https://fortune.com/2026/12/03/big-tech-nsa-post-quantum-encryption-warning-ai-anthropic-cloudflare/" rel="noopener" target="_blank">Fortune ↗</a> <a class="src-link" href="https://www.nature.com/articles/d41586-026-03971-7" rel="noopener" target="_blank">Nature (Coyle) ↗</a> <a class="src-link" href="https://labs.cloudsecurityalliance.org/research/csa-research-note-nsa-immediate-pqc-directive-private-disclo/" rel="noopener" target="_blank">Cloud Security Alliance ↗</a></div>
+<div class="card tcard" data-trend="RSA وتشفير ما بعد الكم" data-kind="إشاعة · غير متحقق"><div class="top"><h3 dir="auto">إشاعات وتكهنات: هجوم على <bdi dir="ltr">ECC</bdi>، وطلب إيقاف أبحاث، وربط الهبوط في السوق</h3><span class="pill p-new">إشاعة · غير متحقق</span></div><div class="vmeta" dir="auto"><bdi class="chb" dir="auto">RSA وتشفير ما بعد الكم</bdi> · 2026-12-03</div><div class="catch" dir="auto">غير متحقق منه. ما تعتمدش على أي بند هنا كحقيقة.</div><ul class="vbul"><li dir="auto"><bdi dir="ltr">Science: NSA</bdi> ما ادّتش تفاصيل، لكن خبراء «بيشكّوا» إن مختبر لقى ضعف في التشفير بالمنحنيات الإهليلجية (<bdi dir="ltr">ECC</bdi>)، يمكن من غير حاسوب كمّي. ده شك مش مؤكد، و<bdi dir="ltr">NSA</bdi> ما سمّتش خوارزمية.</li><li dir="auto"><bdi dir="ltr">CSMonitor</bdi> (ناقلة عن <bdi dir="ltr">NYT</bdi> و<bdi dir="ltr">The Information</bdi>، وما اتأكدتش منها): <bdi dir="ltr">NSA</bdi> طلبت من <bdi dir="ltr">OpenAI</bdi> و<bdi dir="ltr">Anthropic</bdi> إيقاف أبحاث التشفير أو حصرها في فرق صغيرة، و<bdi dir="ltr">OpenAI</bdi> عزلت شغلها في التشفير.</li><li dir="auto">منشورات تيليغرام ومجمّعات بتقول إن الموضوع اتفسّر كتأكيد ضمني إن <bdi dir="ltr">RSA</bdi> و<bdi dir="ltr">ECC</bdi> اتكسروا، مع إشاعة هجوم على <bdi dir="ltr">ECC</bdi> بـ 256 بت. مفيش مصدر.</li><li dir="auto">السوق: البيتكوين نزل تحت حوالي 51 ألف دولار وتصفيات حوالي 748 مليون دولار، والإعلام بيربطها بكلام برينس، لكن السببية مش مثبتة. ناس تانية بتسمّيها سردية نهاية العالم في سوق هابط.</li></ul><a class="src-link" href="https://www.science.org/content/article/does-ai-threaten-cryptography-here-s-what-you-need-know" rel="noopener" target="_blank">Science ↗</a> <a class="src-link" href="https://www.csmonitor.com/Business/2026/1203/encryption-ai-nsa-math-security" rel="noopener" target="_blank">CSMonitor ↗</a> <a class="src-link" href="https://cointicker.com/bitcoin-slides-below-51k-as-u-s-agencies-and-tech-giants-push-urgent-quantum-encryption-shift/" rel="noopener" target="_blank">CoinTicker ↗</a> <a class="src-link" href="https://agihunt.info/en/e/1a23b1ad0e55a18792995202bc2" rel="noopener" target="_blank">AGI Hunt ↗</a></div>
+<div class="card tcard" data-trend="RSA وتشفير ما بعد الكم" data-kind="شرح"><div class="top"><h3 dir="auto">إيه الاختصارات: <bdi dir="ltr">ML-KEM</bdi> و<bdi dir="ltr">ML-DSA</bdi> و<bdi dir="ltr">SLH-DSA</bdi></h3><span class="pill p-src">شرح</span></div><div class="vmeta" dir="auto"><bdi class="chb" dir="auto">RSA وتشفير ما بعد الكم</bdi> · شرح مبسّط</div><div class="catch" dir="auto">الشرح ده مبسّط ومن عندي، مش من المصادر اللي فوق.</div><ul class="vbul"><li dir="auto"><bdi dir="ltr">ML-KEM</bdi>: آلية لتبادل مفتاح سري بين طرفين، بديل <bdi dir="ltr">Diffie-Hellman</bdi> و<bdi dir="ltr">RSA</bdi> في تبادل المفاتيح. كان اسمها <bdi dir="ltr">CRYSTALS-Kyber</bdi>، ومعيار <bdi dir="ltr">NIST</bdi> رقم <bdi dir="ltr">FIPS 203</bdi>. مش <bdi dir="ltr">machine learning</bdi>.</li><li dir="auto"><bdi dir="ltr">ML-DSA</bdi>: توقيع رقمي، كان <bdi dir="ltr">CRYSTALS-Dilithium</bdi>، ومعيار <bdi dir="ltr">FIPS 204</bdi>.</li><li dir="auto"><bdi dir="ltr">SLH-DSA</bdi>: توقيع رقمي بيعتمد على دوال الـ <bdi dir="ltr">hash</bdi> مش الـ <bdi dir="ltr">lattice</bdi>، كان <bdi dir="ltr">SPHINCS</bdi>+، ومعيار <bdi dir="ltr">FIPS 205</bdi>. مفيد كاحتياطي لو الـ <bdi dir="ltr">lattice</bdi> اتضعفت.</li><li dir="auto">ما بعد الكم (<bdi dir="ltr">PQC</bdi>) معناها تشفير المفروض الحاسوب الكمّي الكبير ما يكسرهوش، عكس <bdi dir="ltr">RSA</bdi> و<bdi dir="ltr">ECC</bdi>.</li></ul></div>
+</div>
+<script>
+  (function(){
+    var saved = null;
+    try { saved = localStorage.getItem('hub-theme'); } catch(e){}
+    if (saved === 'dark') document.documentElement.classList.add('dark');
+    document.getElementById('themeToggle').addEventListener('click', function(){
+      var d = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('hub-theme', d ? 'dark' : 'light'); } catch(e){}
+    });
+  })();
+</script>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.tcard')),selT={},selK={},tr=[],kd=[];
+  cards.forEach(function(c){ if(tr.indexOf(c.dataset.trend)<0)tr.push(c.dataset.trend); if(kd.indexOf(c.dataset.kind)<0)kd.push(c.dataset.kind); });
+  function mk(list,box,sel,h){ list.forEach(function(n){ var b=document.createElement('button'); b.type='button'; b.className='chip'; b.style.setProperty('--h',h); b.setAttribute('aria-pressed','false'); var e=document.createElement('bdi'); e.dir='auto'; e.textContent=n; b.appendChild(e); b.addEventListener('click',function(){ if(sel[n])delete sel[n]; else sel[n]=1; b.setAttribute('aria-pressed',sel[n]?'true':'false'); apply(); }); box.appendChild(b); }); }
+  mk(tr,document.getElementById('chips'),selT,0); mk(kd,document.getElementById('kchips'),selK,200);
+  function apply(){ var a=Object.keys(selT).length,b=Object.keys(selK).length,n=0; cards.forEach(function(c){ var on=(!a||selT[c.dataset.trend])&&(!b||selK[c.dataset.kind]); c.style.display=on?'':'none'; if(on)n++; }); document.getElementById('fcount').textContent=(a||b)?('بيعرض '+n+' من '+cards.length):('كل البنود: '+cards.length); }
+  document.getElementById('fclear').addEventListener('click',function(){ selT={};selK={}; [].forEach.call(document.querySelectorAll('.chip'),function(b){b.setAttribute('aria-pressed','false')}); apply(); });
+  apply();
+})();
+</script>
+</body>
+</html>
