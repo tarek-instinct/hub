@@ -1,1 +1,158 @@
-{"updated_at":"2026-12-04T12:45:00+03:00","tweets":[]}
+{
+ "updated_at": "2026-12-04T12:50:00+03:00",
+ "tweets": [
+  {
+   "id": "2128664030894334395",
+   "url": "https://x.com/hashbreaker/status/2128664030894334395",
+   "author_handle": "hashbreaker",
+   "author_name": "Daniel J. Bernstein",
+   "author_type": "researcher",
+   "posted_at": "2026-12-04T01:33:48Z",
+   "added_at": "2026-12-04T12:50:00+03:00",
+   "lang": "en",
+   "text_original": "https://eprint.iacr.org/2026/3129 (third author is one of the world's top public cryptanalysts; also credits ChatGPT) sounds at first glance like the quantum part of Anthropic's recent lattice paper. Preprint server says uploaded 20261130:152803; I guess UTC, before Anthropic's posting?",
+   "text_ar": "برنشتاين: ورقة eprint.iacr.org/2026/3129 (المؤلف التالت من أكبر محللي التشفير العلنيين في العالم، وبتذكر ChatGPT برضه) شكلها من أول نظرة هي جزء الكم في ورقة أنثروبيك الأخيرة عن الـ lattice. موقع الأوراق بيقول إنها اترفعت 20261130:152803، وبخمّن إنه بتوقيت UTC، يعني قبل نشر أنثروبيك؟",
+   "screenshot": "tweets/img/2128664030894334395.png",
+   "tags": [
+    "pqc",
+    "lattice",
+    "quantum",
+    "ai-labs",
+    "security"
+   ],
+   "evidence_level": "opinion",
+   "claim_type": "opinion",
+   "cites": [
+    "https://eprint.iacr.org/2026/3129"
+   ],
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "دانيال برنشتاين باحث تشفير معروف. بيلاحظ إن ورقة منشورة على eprint قبل نشر أنثروبيك ممكن تكون بتغطي جزء الكم من ورقتها. ده تخمين منه في صيغة سؤال، مش حقيقة مثبتة."
+  },
+  {
+   "id": "2128489246545867062",
+   "url": "https://x.com/eastdakota/status/2128489246545867062",
+   "author_handle": "eastdakota",
+   "author_name": "Matthew Prince",
+   "author_type": "company",
+   "posted_at": "2026-12-03T13:59:16Z",
+   "added_at": "2026-12-04T12:50:00+03:00",
+   "lang": "en",
+   "text_original": "Cloudflare invested early to move to post quantum encryption, but we still have work to do. Our previous deadline for getting it done was 2029. Based on new information, we’re moving that up to 2027 with the goal of most critical systems by the end of Q1.",
+   "text_ar": "كلودفلير استثمرت بدري في الانتقال لتشفير ما بعد الكم، بس لسه عندنا شغل. الموعد القديم كان 2029. بناءً على معلومات جديدة، بنقدمه لـ 2027 وهدفنا أهم الأنظمة تخلص بنهاية الربع الأول.",
+   "screenshot": "tweets/img/2128489246545867062.png",
+   "tags": [
+    "cloudflare",
+    "pqc",
+    "quantum",
+    "security"
+   ],
+   "evidence_level": "primary-source",
+   "claim_type": "verified",
+   "cites": [
+    "https://blog.cloudflare.com/project-quantum-leap/"
+   ],
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "الرئيس التنفيذي لكلودفلير بيعلن قرار شركته هو. القرار نفسه مؤكد من مصدره، لكن «المعلومات الجديدة» اللي بنى عليها ما اتوضحتش."
+  },
+  {
+   "id": "2128465067951665343",
+   "url": "https://x.com/Cloudflare/status/2128465067951665343",
+   "author_handle": "Cloudflare",
+   "author_name": "Cloudflare",
+   "author_type": "company",
+   "posted_at": "2026-12-03T12:23:11Z",
+   "added_at": "2026-12-04T12:50:00+03:00",
+   "lang": "en",
+   "text_original": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even more urgent we’ve moved our deadline to be fully post-quantum from 2029 to 2027.",
+   "text_ar": "كلودفلير قضت حوالي عشر سنين بتساعد في دفع الصناعة ناحية التشفير ما بعد الكم. دلوقتي بعد ما الأبحاث المتسارعة بالـ AI خلّت الانتقال أكتر استعجالًا، قدمنا موعدنا عشان نبقى ما بعد الكم بالكامل من 2029 لـ 2027.",
+   "screenshot": "tweets/img/2128465067951665343.png",
+   "tags": [
+    "cloudflare",
+    "pqc",
+    "quantum",
+    "ai-labs"
+   ],
+   "evidence_level": "primary-source",
+   "claim_type": "verified",
+   "cites": [
+    "https://blog.cloudflare.com/project-quantum-leap/"
+   ],
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "الحساب الرسمي لكلودفلير بيأكد تقديم الموعد من 2029 لـ 2027 وبيذكر «الأبحاث المتسارعة بالـ AI» كسبب، من غير ما يقول إن RSA اتكسر."
+  },
+  {
+   "id": "2128464250406670600",
+   "url": "https://x.com/bwesterb/status/2128464250406670600",
+   "author_handle": "bwesterb",
+   "author_name": "Bas Westerbaan",
+   "author_type": "researcher",
+   "posted_at": "2026-12-03T12:19:56Z",
+   "added_at": "2026-12-04T12:50:00+03:00",
+   "lang": "en",
+   "text_original": "",
+   "text_ar": "",
+   "screenshot": "tweets/img/2128464250406670600.png",
+   "tags": [
+    "cloudflare",
+    "pqc",
+    "quantum"
+   ],
+   "evidence_level": "cited",
+   "claim_type": "verified",
+   "cites": [
+    "https://blog.cloudflare.com/project-quantum-leap/"
+   ],
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "رد من باس ويسترباان بيحمل بس كارت مدونة كلودفلير «Project Quantum Leap»، من غير نص خاص بيه. محطوط عشان يبين إن الباحثين شاركوا خبر الموعد."
+  },
+  {
+   "id": "2128431559397023830",
+   "url": "https://x.com/NCSC/status/2128431559397023830",
+   "author_handle": "NCSC",
+   "author_name": "NCSC UK",
+   "author_type": "official",
+   "posted_at": "2026-12-03T10:10:02Z",
+   "added_at": "2026-12-04T12:50:00+03:00",
+   "lang": "en",
+   "text_original": "The cryptographic world is changing, and building agility helps organisations to keep pace.\n\nThe PQC migration process is a key opportunity to consider the long-term security and use of cryptographic systems.\n\nRead our new blog for next steps\n\nncsc.gov.uk/blogs/cryptogr… (الرابط ظاهر مقطوع في التغريدة)",
+   "text_ar": "عالم التشفير بيتغير، وبناء المرونة التشفيرية بيساعد المؤسسات تواكب. عملية الانتقال لتشفير ما بعد الكم فرصة مهمة نفكر فيها في الأمان بعيد المدى واستخدام الأنظمة التشفيرية. اقرأوا مدونتنا الجديدة للخطوات الجاية.",
+   "screenshot": "tweets/img/2128431559397023830.png",
+   "tags": [
+    "pqc",
+    "security",
+    "policy"
+   ],
+   "evidence_level": "primary-source",
+   "claim_type": "verified",
+   "cites": [
+    "https://www.ncsc.gov.uk/blogs/cryptographic-agility-part-of-your-pqc-migration"
+   ],
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "حساب المركز الوطني للأمن السيبراني في بريطانيا (NCSC) ينشر رابط مدونة رسمية عن المرونة التشفيرية. رابط المدونة اتبنى من الرابط المقطوع في التغريدة ومحتاج تأكيد."
+  },
+  {
+   "id": "2128381823898337691",
+   "url": "https://x.com/eastdakota/status/2128381823898337691",
+   "author_handle": "eastdakota",
+   "author_name": "Matthew Prince",
+   "author_type": "company",
+   "posted_at": "2026-12-03T06:52:24Z",
+   "added_at": "2026-12-04T12:50:00+03:00",
+   "lang": "en",
+   "text_original": "The best advice right now is to follow the NSA guidelines and move to post-quantum cryptographic algorithms. We're not doomed, the researchers have been responsible and we have time before any potential techniques are released, but this is no longer a drill.",
+   "text_ar": "أحسن نصيحة دلوقتي هي إننا نتبع إرشادات NSA وننتقل لخوارزميات تشفير ما بعد الكم. إحنا مش هالكين، الباحثين كانوا مسؤولين وعندنا وقت قبل ما أي تقنيات محتملة تتنشر، لكن ده مبقاش تدريب.",
+   "screenshot": "tweets/img/2128381823898337691.png",
+   "tags": [
+    "nsa",
+    "pqc",
+    "cloudflare",
+    "security"
+   ],
+   "evidence_level": "opinion",
+   "claim_type": "opinion",
+   "cites": [],
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "نصيحة وتقدير شخصي من رئيس كلودفلير، مش بيان رسمي ولا دليل على كسر تشفير."
+  }
+ ]
+}
