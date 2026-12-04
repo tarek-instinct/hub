@@ -144,6 +144,8 @@
 .tw-img{max-width:100%;border-radius:8px;border:1px solid var(--border);margin-top:8px;display:block}
 .tw-meta{font-size:11.5px;color:var(--muted);line-height:1.8}
 .tw-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tw-replies{margin:0 14px 14px;padding-inline-start:12px;border-inline-start:3px solid var(--border)}
+.tw-replies .card{margin-inline:0}
 .tw-empty{margin:18px 14px;color:var(--muted);font-size:13px}
 
 </style>
@@ -190,7 +192,7 @@
   var EL={'primary-source':'مصدر أولي',cited:'مستشهد بمصدر',opinion:'رأي',unverified:'غير متحقق'};
   function lab(g,v){return g==='claim_type'?(CL[v]||v):g==='author_type'?(AL[v]||v):g==='evidence_level'?(EL[v]||v):v;}
   var CL={verified:'مؤكد',rumor:'إشاعة',opinion:'رأي'};
-  var items=[],selTags={},q='',au='';
+  var items=[],RN='',selTags={},q='',au='';
   var list=document.getElementById('list');
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function tagsOf(t){var r=[];
@@ -247,6 +249,7 @@
     var ip=imgPath(t.screenshot);
     if(ip){var im=document.createElement('img');im.className='tw-img';im.loading='lazy';im.src=ip;im.alt='لقطة شاشة للتغريدة '+(t.id||'');c.appendChild(im);}
     if(t.explain_ar){var dt=document.createElement('details');var sm=el('summary',null,'شرح مختصر');dt.appendChild(sm);var ep=el('p',null,t.explain_ar);ep.dir='auto';dt.appendChild(ep);c.appendChild(dt);}
+    if(t.note_ar){var nn=el('div','tw-meta',t.note_ar);nn.dir='auto';c.appendChild(nn);}
     if(t.cites&&t.cites.length){var cd=el('div','tw-meta','المصادر اللي التغريدة بتعتمد عليها: ');t.cites.forEach(function(cu,i){var cs=safeUrl(cu);if(!cs)return;var ca=el('a','src-link','مصدر '+(i+1)+' ↗');ca.href=cs;ca.target='_blank';ca.rel='noopener';cd.appendChild(ca);cd.appendChild(document.createTextNode(' '));});c.appendChild(cd);}
     var tg=el('div','tw-tags');
     tagsOf(t).forEach(function(x){var key=x.g+':'+x.v;var b=el('button','chip',lab(x.g,x.v));b.type='button';b.style.setProperty('--h',200);b.setAttribute('aria-pressed',selTags[key]?'true':'false');b.addEventListener('click',function(){if(selTags[key])delete selTags[key];else selTags[key]=1;render();});tg.appendChild(b);});
@@ -262,8 +265,23 @@
   function render(){
     writeHash();
     list.textContent='';
+    var tops=items.filter(function(t){return t.kind!=='reply';});
+    var reps=items.filter(function(t){return t.kind==='reply';});
     var shown=items.filter(ok);
-    shown.forEach(function(t){list.appendChild(card(t));});
+    var f0=Object.keys(selTags).length||q||au;
+    tops.forEach(function(t){
+      var rs=reps.filter(function(r){return r.reply_to===t.id;});
+      var rsOk=f0?rs.filter(ok):rs;
+      if(f0&&!ok(t)&&!rsOk.length)return;
+      list.appendChild(card(t));
+      if(rsOk.length){
+        var box=el('div','tw-replies');
+        var hd=el('div','tw-meta','ردود على التغريدة دي ('+rsOk.length+')');hd.dir='auto';box.appendChild(hd);
+        if(RN){var nt=el('div','catch',RN);nt.dir='auto';box.appendChild(nt);}
+        rsOk.forEach(function(r){box.appendChild(card(r));});
+        list.appendChild(box);}
+    });
+    reps.filter(function(r){return !tops.some(function(t){return t.id===r.reply_to;})&&(!f0||ok(r));}).forEach(function(r){list.appendChild(card(r));});
     document.querySelectorAll('#tagbox .chip').forEach(function(b){b.setAttribute('aria-pressed',selTags[b.dataset.key]?'true':'false');});
     var f=Object.keys(selTags).length||q||au;
     document.getElementById('fcount').textContent=f?('بيعرض '+shown.length+' من '+items.length):('كل التغريدات: '+items.length);
@@ -274,7 +292,7 @@
   document.getElementById('fclear').addEventListener('click',function(){selTags={};q='';au='';document.getElementById('q').value='';document.getElementById('au').value='';render();});
   window.addEventListener('hashchange',function(){readHash();render();});
   fetch('tweets.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){
-    items=(d&&d.tweets)||(Array.isArray(d)?d:[]);
+    items=(d&&d.tweets)||(Array.isArray(d)?d:[]);RN=(d&&d.replies_note_ar)||'';
     items.sort(function(a,b){return String(b.posted_at||'').localeCompare(String(a.posted_at||''));});
     var ub=document.getElementById('upd');ub.textContent=(d&&d.updated_at)?fmt(d.updated_at):'—';ub.dir='ltr';
     readHash();buildFilters();render();
