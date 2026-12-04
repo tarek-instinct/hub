@@ -242,7 +242,7 @@
     c.appendChild(top);
     var m=el('div','tw-meta');m.dir='auto';
     [['نُشرت',t.posted_at],['أُضيفت للمركز',t.added_at]].forEach(function(p){var ln=el('div',null,p[0]+' · ');var bd=el('bdi',null,fmt(p[1]));bd.dir='ltr';ln.appendChild(bd);m.appendChild(ln);});c.appendChild(m);
-    var o=el('div','tw-orig');var ol=el('span','tw-lbl','النص الأصلي كما نُشر');o.appendChild(ol);var ot=el('div',null,t.text_original||'');ot.dir='auto';if(t.lang)ot.lang=t.lang;o.appendChild(ot);c.appendChild(o);
+    var o=el('div','tw-orig');var ol=el('span','tw-lbl','النص الأصلي كما نُشر');o.appendChild(ol);var ot=el('div',null,t.text_original||'(مفيش نص في التغريدة: رد بيحمل كارت أو صورة بس)');ot.dir='auto';if(t.lang)ot.lang=t.lang;o.appendChild(ot);c.appendChild(o);
     if(t.text_ar){var r=el('div','tw-tr');var rl=el('span','tw-lbl','ترجمة آلية للعربي (ممكن تغلط)');r.appendChild(rl);var rt=el('div',null,t.text_ar);rt.dir='auto';r.appendChild(rt);c.appendChild(r);}
     var ip=imgPath(t.screenshot);
     if(ip){var im=document.createElement('img');im.className='tw-img';im.loading='lazy';im.src=ip;im.alt='لقطة شاشة للتغريدة '+(t.id||'');c.appendChild(im);}
