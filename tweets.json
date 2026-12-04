@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T12:55:00+03:00",
+ "updated_at": "2026-12-04T14:04:00+03:00",
  "tweets": [
   {
    "id": "2128664030894334395",
@@ -153,6 +153,186 @@
    "cites": [],
    "story": "rsa-pqc-2026-12",
    "explain_ar": "نصيحة وتقدير شخصي من رئيس كلودفلير، مش بيان رسمي ولا دليل على كسر تشفير."
+  },
+  {
+   "id": "2128388747620216979",
+   "url": "https://x.com/LefterisJP/status/2128388747620216979",
+   "author_handle": "LefterisJP",
+   "author_name": "Lefteris Karapetsas",
+   "kind": "reply",
+   "reply_to": "2128381823898337691",
+   "posted_at": "2026-12-03T07:19:55Z",
+   "added_at": "2026-12-04T14:04:00+03:00",
+   "lang": "en",
+   "text_original": "The NSA said:\nOur current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography.\n\nYou said:\nAssume anything that uses RSA or Elliptic Curve cryptography.\n\nDo you see the problem?",
+   "text_ar": "تقييم NSA قال: «تقييمنا الحالي، بالتشاور مع شركات التقنية دي، إن التطورات الأخيرة في الذكاء الاصطناعي ما بتمثلش تهديد فوري وواسع الانتشار على التشفير ده». وانت قلت: «افترض أي حاجة بتستخدم RSA أو التشفير بالمنحنيات الإهليلجية». شايف المشكلة؟",
+   "screenshot": "tweets/img/1-2128388747620216979.png",
+   "tags": [
+    "reply",
+    "rsa",
+    "pqc",
+    "ai-cryptography",
+    "nsa"
+   ],
+   "evidence_level": "opinion",
+   "claim_type": "opinion",
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "رد لـ Lefteris Karapetsas بيستشهد بنص بيان NSA (زي ما نقله هو، ما اتتحققش منه هنا) ضد جملة برينس «افترض أي حاجة بتستخدم RSA أو ECC». رأي مش دليل."
+  },
+  {
+   "id": "2128382843281916179",
+   "url": "https://x.com/itsLIRAN/status/2128382843281916179",
+   "author_handle": "itsLIRAN",
+   "author_name": "Liran Cohen (CTV + CSFS)",
+   "kind": "reply",
+   "reply_to": "2128381823898337691",
+   "posted_at": "2026-12-03T06:56:27Z",
+   "added_at": "2026-12-04T14:04:00+03:00",
+   "lang": "en",
+   "text_original": "I'm a bit perplexed by your earlier statement... If both ECC and RSA have been classically broken with the assistance of AI, why do we have so much confidence in much newer algorithms?\n\nUnless we think there was a breakthrough in CRQC construction.",
+   "text_ar": "مستغرب شوية من كلامك اللي فات... لو RSA وECC الاتنين اتكسروا بالطريقة الكلاسيكية بمساعدة الـ AI، ليه عندنا ثقة كبيرة في الخوارزميات الأحدث؟ إلا لو شايفين إن فيه اختراق في بناء حاسوب كمّي قادر على كسر التشفير (CRQC).",
+   "screenshot": "tweets/img/2-2128382843281916179.png",
+   "tags": [
+    "reply",
+    "rsa",
+    "pqc",
+    "ai-cryptography",
+    "nsa"
+   ],
+   "evidence_level": "opinion",
+   "claim_type": "opinion",
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "سؤال تقني: لو RSA وECC اتكسروا فعلًا، ليه نثق في الخوارزميات الأحدث؟ من غير اختراق في بناء الحاسوب الكمّي. سؤال مش ادعاء مثبت."
+  },
+  {
+   "id": "2128409268986744924",
+   "url": "https://x.com/LoewMartin/status/2128409268986744924",
+   "author_handle": "LoewMartin",
+   "author_name": "Martin Löw",
+   "kind": "reply",
+   "reply_to": "2128381823898337691",
+   "posted_at": "2026-12-03T08:41:28Z",
+   "added_at": "2026-12-04T14:04:00+03:00",
+   "lang": "en",
+   "text_original": "No. Possibility of EC and RSA broken in few years still compromises saved encrypted traffic from today.",
+   "text_ar": "لأ. احتمال إن EC وRSA يتكسروا بعد كام سنة لسه بيعرّض للخطر الترافيك المشفّر اللي اتحفظ من النهارده.",
+   "screenshot": "tweets/img/6-2128409268986744924.png",
+   "tags": [
+    "reply",
+    "rsa",
+    "pqc",
+    "ai-cryptography",
+    "nsa"
+   ],
+   "evidence_level": "opinion",
+   "claim_type": "opinion",
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "حساب موثق. نقطة «احصد دلوقتي وفُك التشفير بعدين»: كسر مستقبلي لـ EC/RSA بيعرّض ترافيك اتحفظ النهارده."
+  },
+  {
+   "id": "2128407199621746972",
+   "url": "https://x.com/CipherLaw/status/2128407199621746972",
+   "author_handle": "CipherLaw",
+   "author_name": "CipherLaw",
+   "kind": "reply",
+   "reply_to": "2128381823898337691",
+   "posted_at": "2026-12-03T08:33:14Z",
+   "added_at": "2026-12-04T14:04:00+03:00",
+   "lang": "en",
+   "text_original": "NSA's public advisory still allows P-384 and RSA-3072+ (CNSA 1.0) as an interim fallback, and names them as the base for new roots of trust. Anything RSA or EC would go further. \nhttps://x.com/eastdakota/status/2128333858798186982\n… If that reflects the briefing, the public guidance needs to catch up now.",
+   "text_ar": "إرشادات NSA العلنية لسه بتسمح بـ P-384 وRSA-3072 وأكبر (CNSA 1.0) كحل مؤقت، وبتسميهم أساس للجذور الجديدة للثقة. أي حاجة RSA أو EC هتبقى خطوة أبعد. [رابط لتغريدة تانية لـ Prince] ... لو ده بيعكس الإحاطة، الإرشادات العلنية لازم تلحق دلوقتي.",
+   "screenshot": null,
+   "tags": [
+    "reply",
+    "rsa",
+    "pqc",
+    "ai-cryptography",
+    "nsa"
+   ],
+   "evidence_level": "opinion",
+   "claim_type": "opinion",
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "رد بيستشهد بإرشادات NSA العلنية (CNSA 1.0) ويربط بتغريدة تانية لبرينس. رابط التغريدة التانية كان مقسوم في نص الصفحة واتركّب، فاتأكد منه قبل الاعتماد.",
+   "note_ar": "مفيش لقطة شاشة للرد ده: الصفحة ما اتعرضتش للتصوير. النص منسوخ من نتيجة بحث على X.",
+   "cites": [
+    "https://x.com/eastdakota/status/2128333858798186982"
+   ]
+  },
+  {
+   "id": "2128392091151597870",
+   "url": "https://x.com/Excellion/status/2128392091151597870",
+   "author_handle": "Excellion",
+   "author_name": "Samson Mow",
+   "kind": "reply",
+   "reply_to": "2128381823898337691",
+   "posted_at": "2026-12-03T07:33:12Z",
+   "added_at": "2026-12-04T14:04:00+03:00",
+   "lang": "en",
+   "text_original": "Maybe next time talk to some cryptographers before you fearmonger.",
+   "text_ar": "يمكن المرة الجاية تتكلم مع شوية متخصصين في التشفير قبل ما تعمل تخويف.",
+   "screenshot": "tweets/img/4-2128392091151597870.png",
+   "tags": [
+    "reply",
+    "rsa",
+    "pqc",
+    "ai-cryptography",
+    "nsa"
+   ],
+   "evidence_level": "opinion",
+   "claim_type": "opinion",
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "حساب موثق لـ Samson Mow. انتقاد من غير أي دليل متذكر."
+  },
+  {
+   "id": "2128433746353230099",
+   "url": "https://x.com/peter_szilagyi/status/2128433746353230099",
+   "author_handle": "peter_szilagyi",
+   "author_name": "Péter Szilágyi",
+   "kind": "reply",
+   "reply_to": "2128381823898337691",
+   "posted_at": "2026-12-03T10:18:44Z",
+   "added_at": "2026-12-04T14:04:00+03:00",
+   "lang": "en",
+   "text_original": "Cloudflare has been one of the main drivers in post-quantum adoption / algorithms and they've been doing it for like 2-3 years now. Nobody gave a shit.\n\nI'm guessing they've decided that \"stay calm and patch away\" will not get people moving.",
+   "text_ar": "Cloudflare من أكبر الدافعين لاعتماد خوارزميات ما بعد الكم بقالها 2-3 سنين، ومحدش اهتم. بخمّن إنهم قرروا إن «اهدا وركّب التحديثات» مش هيحرّك الناس.",
+   "screenshot": "tweets/img/5-2128433746353230099.png",
+   "tags": [
+    "reply",
+    "rsa",
+    "pqc",
+    "ai-cryptography",
+    "nsa"
+   ],
+   "evidence_level": "opinion",
+   "claim_type": "opinion",
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "حساب موثق، وحسب الـ bio كان قائد Go Ethereum. تخمين شخصي عن سبب نبرة التحذير، مش دليل."
+  },
+  {
+   "id": "2128436878437388368",
+   "url": "https://x.com/giacogiacos/status/2128436878437388368",
+   "author_handle": "giacogiacos",
+   "author_name": "Giacomo",
+   "kind": "reply",
+   "reply_to": "2128381823898337691",
+   "posted_at": "2026-12-03T10:31:10Z",
+   "added_at": "2026-12-04T14:04:00+03:00",
+   "lang": "en",
+   "text_original": "RSA is not broken yet. Or, at least, 2048-bit. But we need to read and understand the message: change now, not for the present, but for the future. It takes time to make a huge switch like this, globally. Just remember: we are still using IPv4!",
+   "text_ar": "RSA لسه ما اتكسرش، أو على الأقل بمفتاح 2048 بت. لكن لازم نقرأ الرسالة ونفهمها: غيّر دلوقتي، مش عشان الحاضر لكن عشان المستقبل. التحويل الضخم ده عالميًا بياخد وقت. افتكروا بس: لسه بنستخدم IPv4!",
+   "screenshot": "tweets/img/3-2128436878437388368.png",
+   "tags": [
+    "reply",
+    "rsa",
+    "pqc",
+    "ai-cryptography",
+    "nsa"
+   ],
+   "evidence_level": "opinion",
+   "claim_type": "opinion",
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "بيقدّم نفسه في الـ bio إنه CISO ودكتوراه أمن سيبراني (ما اتأكدش). بيقول RSA-2048 لسه ما اتكسرش لكن الانتقال محتاج وقت."
   }
- ]
+ ],
+ "replies_note_ar": "الردود لقطة بتاريخ 2026-12-04 14:00 (+03). أغلبها رأي بدليل ضعيف: قريتها كنقاش حواليه مش كمصدر للتحقق."
 }
