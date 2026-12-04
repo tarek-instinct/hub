@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T14:04:00+03:00",
+ "updated_at": "2026-12-04T15:36:00+03:00",
  "tweets": [
   {
    "id": "2128664030894334395",
@@ -332,6 +332,55 @@
    "claim_type": "opinion",
    "story": "rsa-pqc-2026-12",
    "explain_ar": "بيقدّم نفسه في الـ bio إنه CISO ودكتوراه أمن سيبراني (ما اتأكدش). بيقول RSA-2048 لسه ما اتكسرش لكن الانتقال محتاج وقت."
+  },
+  {
+   "id": "2128333858798186982",
+   "url": "https://x.com/eastdakota/status/2128333858798186982",
+   "author_handle": "eastdakota",
+   "author_name": "Matthew Prince",
+   "kind": "tweet",
+   "posted_at": "2026-12-03T03:41:49Z",
+   "added_at": "2026-12-04T15:36:00+03:00",
+   "lang": "en",
+   "text_original": "Assume anything that uses RSA or Elliptic Curve cryptography.",
+   "text_ar": "افترض أي حاجة بتستخدم RSA أو التشفير بالمنحنيات الإهليلجية.",
+   "screenshot": "tweets/img/2-2128333858798186982.png",
+   "tags": [
+    "rsa",
+    "pqc",
+    "nsa",
+    "cloudflare",
+    "community-note"
+   ],
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "تغريدة Matthew Prince (رئيس Cloudflare) اللي بقت محور الجدل. رأي وتحذير منه، مش دليل على كسر. تحت التغريدة «ملاحظة المجتمع» (Community Note) من X بتقول إن الوكالات الأمريكية شايفة إن مفيش تهديد فوري وواسع الانتشار، وإن الإرشادات بتعلّم أغلب المنحنيات الإهليلجية لكن RSA بمفتاح 3072 بت ومنحنى P-384 لسه ينفع يتستخدموا دلوقتي. الملاحظة دي من مستخدمي X ومش تقييم رسمي.",
+   "evidence_level": "opinion",
+   "claim_type": "opinion",
+   "author_type": "company"
+  },
+  {
+   "id": "2128337212819357795",
+   "url": "https://x.com/OpenAI/status/2128337212819357795",
+   "author_handle": "OpenAI",
+   "author_name": "OpenAI",
+   "kind": "tweet",
+   "posted_at": "2026-12-03T03:55:08Z",
+   "added_at": "2026-12-04T15:36:00+03:00",
+   "lang": "en",
+   "text_original": "Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography:\n\nWe strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet.",
+   "text_ar": "بيان مشترك من Amazon وAnthropic وApple وCloudflare وGoogle وMicrosoft وOpenAI وOracle عن الانتقال لتشفير ما بعد الكم: بندعم بقوة إرشادات الحكومة الأمريكية اللي بتحث المؤسسات على الانتقال لخوارزميات معايير NIST لتشفير ما بعد الكم وتسريع الهجرة في أسرع وقت. بنشتغل على دعم المؤسسات والحكومات في تنفيذ التغيير ده على الإنترنت.",
+   "screenshot": "tweets/img/1-2128337212819357795.png",
+   "tags": [
+    "pqc",
+    "nist",
+    "joint-statement",
+    "rsa"
+   ],
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "بيان رسمي من حساب OpenAI الموثق باسم 8 شركات. بيدعم التوجيه الأمريكي للانتقال لمعايير NIST. ملاحظة على لقطة الشاشة: ظهرت دايرة تحميل مكان كارت الوسائط تحت النص، فالكارت نفسه مش ظاهر في اللقطة.",
+   "evidence_level": "primary-source",
+   "claim_type": "verified",
+   "author_type": "company"
   }
  ],
  "replies_note_ar": "الردود لقطة بتاريخ 2026-12-04 14:00 (+03). أغلبها رأي بدليل ضعيف: قريتها كنقاش حواليه مش كمصدر للتحقق."
