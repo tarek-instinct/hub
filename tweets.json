@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T15:36:00+03:00",
+ "updated_at": "2026-12-04T16:36:00+03:00",
  "tweets": [
   {
    "id": "2128664030894334395",
@@ -369,7 +369,7 @@
    "lang": "en",
    "text_original": "Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography:\n\nWe strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet.",
    "text_ar": "بيان مشترك من Amazon وAnthropic وApple وCloudflare وGoogle وMicrosoft وOpenAI وOracle عن الانتقال لتشفير ما بعد الكم: بندعم بقوة إرشادات الحكومة الأمريكية اللي بتحث المؤسسات على الانتقال لخوارزميات معايير NIST لتشفير ما بعد الكم وتسريع الهجرة في أسرع وقت. بنشتغل على دعم المؤسسات والحكومات في تنفيذ التغيير ده على الإنترنت.",
-   "screenshot": "tweets/img/1-2128337212819357795.png",
+   "screenshot": "tweets/img/2-2128337212819357795b.png",
    "tags": [
     "pqc",
     "nist",
@@ -377,10 +377,103 @@
     "rsa"
    ],
    "story": "rsa-pqc-2026-12",
-   "explain_ar": "بيان رسمي من حساب OpenAI الموثق باسم 8 شركات. بيدعم التوجيه الأمريكي للانتقال لمعايير NIST. ملاحظة على لقطة الشاشة: ظهرت دايرة تحميل مكان كارت الوسائط تحت النص، فالكارت نفسه مش ظاهر في اللقطة.",
+   "explain_ar": "بيان رسمي من حساب OpenAI الموثق باسم 8 شركات. بيدعم التوجيه الأمريكي للانتقال لمعايير NIST. اللقطة اتعادت وكارت الوسائط ظاهر دلوقتي (اللقطة الأولى كان فيها دايرة تحميل مكان الكارت).",
    "evidence_level": "primary-source",
    "claim_type": "verified",
    "author_type": "company"
+  },
+  {
+   "id": "2128329678633287903",
+   "url": "https://x.com/eastdakota/status/2128333858798186982#2128329678633287903",
+   "author_handle": "eastdakota",
+   "author_name": "Matthew Prince",
+   "kind": "tweet",
+   "posted_at": "2026-12-03T03:25:00Z",
+   "added_at": "2026-12-04T16:36:00+03:00",
+   "lang": "en",
+   "text_original": "Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it's a big deal. No, we can't give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.",
+   "text_ar": "متتجاهلش ده. متقللش من أهميته. أيوه، اتبلّغنا بحاجة. أيوه، دي حاجة كبيرة. لأ، مش قادرين نديك كل التفاصيل لسه. لكن مستعجل ننقل الأنظمة المشفّرة لمعايير ما بعد الكم (يمكن الأنسب نسميها «ما بعد الـ AI»).",
+   "screenshot": "tweets/img/1-2128329678633287903.png",
+   "tags": [
+    "rsa",
+    "pqc",
+    "cloudflare",
+    "joint-statement",
+    "nsa"
+   ],
+   "evidence_level": "primary-source",
+   "claim_type": "opinion",
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "بيان Matthew Prince (رئيس Cloudflare) بنفسه، وده نصه. محتواه (إنه اتبلّغ بحاجة كبيرة) كلام منه ومش متأكد من مصدر مستقل. التغريدة اقتباس لبيان Cloudflare المشترك. ملاحظة بدون استنتاج: كارت Cloudflare المقتبس بيذكر SpaceX ضمن الموقّعين، ونسخة OpenAI من البيان بتذكر Oracle من غير SpaceX، وX بيعرض «فيه نسخة جديدة من البوست». ما اتحققتش من أي نسخة هي الصح.",
+   "note_ar": "الرابط تقريبي: صفحة التغريدة المستقلة ما اتحمّلتش، فالرابط من صفحة الخيط (التغريدة 2128333858798186982 مع المرجع #2128329678633287903).",
+   "author_type": "company"
+  },
+  {
+   "id": "2128338835927097619",
+   "url": "https://x.com/bwesterb/status/2128338835927097619",
+   "author_handle": "bwesterb",
+   "author_name": "Bas Westerbaan",
+   "kind": "tweet",
+   "posted_at": "2026-12-03T04:01:00Z",
+   "added_at": "2026-12-04T16:36:00+03:00",
+   "lang": "en",
+   "text_original": "The statement is pretty clear about it. No one coined a good replacement for \"post quantum\" yet.",
+   "text_ar": "البيان واضح في الموضوع ده. لسه محدش ابتكر بديل كويس لتسمية «ما بعد الكم».",
+   "screenshot": "tweets/img/3-2128338835927097619.png",
+   "tags": [
+    "pqc",
+    "cloudflare",
+    "naming"
+   ],
+   "evidence_level": "opinion",
+   "claim_type": "opinion",
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "رد ساخر خفيف على اقتراح برينس تسمية «ما بعد الـ AI». رأي، مش معلومة."
+  },
+  {
+   "id": "2128460867242967319",
+   "url": "https://x.com/adam3us/status/2128460867242967319",
+   "author_handle": "adam3us",
+   "author_name": "Adam Back",
+   "kind": "tweet",
+   "posted_at": "2026-12-03T12:06:00Z",
+   "added_at": "2026-12-04T16:36:00+03:00",
+   "lang": "en",
+   "text_original": "Nah. Read the CISA from yesterday \"Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to [currently in use] cryptography.\" from",
+   "text_ar": "لأ. اقرأ بيان CISA بتاع امبارح: «تقييمنا الحالي، بالتشاور مع شركات التقنية دي، إن التطورات الأخيرة في الذكاء الاصطناعي ما بتمثلش تهديد فوري وواسع الانتشار على التشفير [المستخدم حاليًا]». من",
+   "screenshot": "tweets/img/4-2128460867242967319.png",
+   "tags": [
+    "rsa",
+    "pqc",
+    "nsa",
+    "cisa"
+   ],
+   "evidence_level": "opinion",
+   "claim_type": "opinion",
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "رأي من Adam Back بيستشهد بنص بيان CISA المشترك (مصدر أولي، رابطه في بطاقة التغريدة: «Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities» على cisa.gov). نص البيان زي ما كتبه هو ومش متحقق منه هنا."
+  },
+  {
+   "id": "2128363361717076376",
+   "url": "https://x.com/tomkarren/status/2128363361717076376",
+   "author_handle": "tomkarren",
+   "author_name": "Tom Karren (Post Quantum)",
+   "kind": "tweet",
+   "posted_at": "2026-12-03T05:39:00Z",
+   "added_at": "2026-12-04T16:36:00+03:00",
+   "lang": "en",
+   "text_original": "RSA and elliptic curve is:\nHTTPS\nSSH\nVPNs\nSoftware updates\nEvery Bitcoin and Ethereum wallet\n\nSo, everything.\n\n@CarsonKarren29 @austinkdev",
+   "text_ar": "RSA والمنحنيات الإهليلجية هي: HTTPS وSSH وVPN وتحديثات البرامج وكل محفظة Bitcoin وEthereum. يعني كل حاجة.",
+   "screenshot": "tweets/img/5-2128363361717076376.png",
+   "tags": [
+    "rsa",
+    "pqc",
+    "ecc"
+   ],
+   "evidence_level": "opinion",
+   "claim_type": "opinion",
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "رأي من حساب «Post Quantum» الموثق. تعميم عن اتساع استخدام RSA وECC، مش دليل على كسر."
   }
  ],
  "replies_note_ar": "الردود لقطة بتاريخ 2026-12-04 14:00 (+03). أغلبها رأي بدليل ضعيف: قريتها كنقاش حواليه مش كمصدر للتحقق."
