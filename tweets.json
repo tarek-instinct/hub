@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T13:49:00+03:00",
+ "updated_at": "2026-12-05T14:49:00+03:00",
  "tweets": [
   {
    "id": "2128837189995737581",
@@ -761,6 +761,117 @@
    "claim_type": "opinion",
    "story": "rsa-pqc-2026-12",
    "explain_ar": "رأي من حساب «Post Quantum» الموثق. تعميم عن اتساع استخدام RSA وECC، مش دليل على كسر."
+  },
+  {
+   "id": "2123850407634206916",
+   "url": "https://x.com/martinfowler/status/2123850407634206916",
+   "author_handle": "martinfowler",
+   "author_name": "Martin Fowler",
+   "author_type": "researcher",
+   "kind": "tweet",
+   "posted_at": "2026-11-20T18:46:11Z",
+   "added_at": "2026-12-05T14:49:00+03:00",
+   "lang": "en",
+   "text_original": "Fragments: healthy code is cheaper to review, why the Huang saga is important, slow down with software factories, the future of SaaS, corrigibility for agents, Meta's AI agent sues Meta",
+   "text_ar": "فاولر: Fragments: الكود السليم أرخص في المراجعة، ولماذا قصة Huang مهمة، تمهّل مع «مصانع البرمجيات»، مستقبل الـ SaaS، قابلية التصحيح (corrigibility) للوكلاء، ووكيل الذكاء الاصطناعي بتاع Meta بيقاضي Meta.",
+   "screenshot": "tweets/img/1-2123850407634206916.png",
+   "tags": [
+    "software engineering",
+    "fragments",
+    "ai-agents",
+    "saas"
+   ],
+   "evidence_level": "primary-source",
+   "cites": [],
+   "explain_ar": "تغريدة فاولر الخاصة بتعلن عن مقال «Fragments: November 20» على موقعه (بطاقة بترتبط بـ martinfowler.com). التغريدة مجرد عناوين المواضيع، والمقال نفسه ما اتفتحش في الخطوة دي. (تغريدته الخاصة، مش كلام حد عنه.)"
+  },
+  {
+   "id": "2123054880298238251",
+   "url": "https://x.com/martinfowler/status/2123054880298238251",
+   "author_handle": "martinfowler",
+   "author_name": "Martin Fowler",
+   "author_type": "researcher",
+   "kind": "tweet",
+   "posted_at": "2026-11-18T14:05:02Z",
+   "added_at": "2026-12-05T14:49:00+03:00",
+   "lang": "en",
+   "text_original": "Data contracts define details of datasets. Simon Harrer and Arif Wider describe in detail how they work, and their value in defining robust data products for humans and agents.",
+   "text_ar": "فاولر: عقود البيانات (data contracts) بتحدد تفاصيل مجموعات البيانات. Simon Harrer وArif Wider بيشرحوا بالتفصيل إزاي بتشتغل، وقيمتها في تعريف منتجات بيانات متينة للبشر وللوكلاء.",
+   "screenshot": "tweets/img/2-2123054880298238251.png",
+   "tags": [
+    "software engineering",
+    "data-contracts",
+    "data-products"
+   ],
+   "evidence_level": "primary-source",
+   "cites": [],
+   "explain_ar": "تغريدة فاولر بتقدّم مقال Simon Harrer وArif Wider عن عقود البيانات (بطاقة بترتبط بـ martinfowler.com). المقال ما اتفتحش في الخطوة دي. (تغريدته الخاصة، مش كلام حد عنه.)"
+  },
+  {
+   "id": "2122703421161820598",
+   "url": "https://x.com/martinfowler/status/2122703421161820598",
+   "author_handle": "martinfowler",
+   "author_name": "Martin Fowler",
+   "author_type": "researcher",
+   "kind": "tweet",
+   "posted_at": "2026-11-17T14:48:28Z",
+   "added_at": "2026-12-05T14:49:00+03:00",
+   "lang": "en",
+   "text_original": "Distributed systems are hard to test due to inherent non-determinism in their execution traces. Unmesh Joshi describes how deterministic simulation allows reproducible execution.",
+   "text_ar": "فاولر: الأنظمة الموزّعة صعبة الاختبار بسبب عدم الحتمية المتأصل في مسارات تنفيذها. Unmesh Joshi بيشرح إزاي المحاكاة الحتمية بتسمح بتنفيذ قابل للتكرار.",
+   "screenshot": "tweets/img/3-2122703421161820598.png",
+   "tags": [
+    "software engineering",
+    "testing",
+    "distributed-systems"
+   ],
+   "evidence_level": "primary-source",
+   "cites": [],
+   "explain_ar": "تغريدة فاولر بتقدّم مقال Unmesh Joshi «Deterministic Simulation Testing» (بطاقة بترتبط بـ martinfowler.com). المقال ما اتفتحش في الخطوة دي. (تغريدته الخاصة، مش كلام حد عنه.)"
+  },
+  {
+   "id": "2120884699794911385",
+   "url": "https://x.com/martinfowler/status/2120884699794911385",
+   "author_handle": "martinfowler",
+   "author_name": "Martin Fowler",
+   "author_type": "researcher",
+   "kind": "tweet",
+   "posted_at": "2026-11-12T14:21:31Z",
+   "added_at": "2026-12-05T14:49:00+03:00",
+   "lang": "en",
+   "text_original": "A specialized domain has many terms that won't be in LLMs' training set. A technique to mitigate this is to have an LLM generate a glossary to include in context for other LLMs to use.",
+   "text_ar": "فاولر: أي مجال متخصص فيه مصطلحات كتير مش في بيانات تدريب النماذج اللغوية. تقنية لتخفيف ده إن نموذج لغوي يولّد قاموسًا يتحط في السياق عشان نماذج تانية تستخدمه.",
+   "screenshot": "tweets/img/4-2120884699794911385.png",
+   "tags": [
+    "software engineering",
+    "llm",
+    "glossary"
+   ],
+   "evidence_level": "primary-source",
+   "cites": [],
+   "explain_ar": "تغريدة فاولر بتقدّم صفحة «bliki: Generated Glossary» (بطاقة بترتبط بـ martinfowler.com). نفس الموضوع اتترجم قبل كده في قسم المقالات. (تغريدته الخاصة، مش كلام حد عنه.)"
+  },
+  {
+   "id": "2120538201551200467",
+   "url": "https://x.com/martinfowler/status/2120538201551200467",
+   "author_handle": "martinfowler",
+   "author_name": "Martin Fowler",
+   "author_type": "researcher",
+   "kind": "tweet",
+   "posted_at": "2026-11-11T15:24:39Z",
+   "added_at": "2026-12-05T14:49:00+03:00",
+   "lang": "en",
+   "text_original": "Matteo Vaccari claims that with agentic engineering  we need to re-orient our testing strategy with broader-scope tests represented as data rather than code.",
+   "text_ar": "فاولر: Matteo Vaccari بيقول إننا مع الهندسة بالوكلاء (agentic engineering) محتاجين نعيد توجيه استراتيجية الاختبار بتاعتنا باختبارات أوسع نطاقًا ممثّلة كبيانات مش ككود.",
+   "screenshot": "tweets/img/5-2120538201551200467.png",
+   "tags": [
+    "software engineering",
+    "testing",
+    "agentic-engineering"
+   ],
+   "evidence_level": "primary-source",
+   "cites": [],
+   "explain_ar": "تغريدة فاولر بتقدّم مقال Matteo Vaccari «Tests as data» (بطاقة بترتبط بـ martinfowler.com). ده ادعاء Vaccari، والمقال ما اتفتحش في الخطوة دي. (تغريدته الخاصة، مش كلام حد عنه.)"
   }
  ],
  "replies_note_ar": "الردود لقطة بتاريخ 2026-12-04 14:00 (+03). أغلبها رأي بدليل ضعيف: قريتها كنقاش حواليه مش كمصدر للتحقق."
