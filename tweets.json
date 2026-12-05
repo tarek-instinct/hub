@@ -1,6 +1,31 @@
 {
- "updated_at": "2026-12-05T13:07:00+03:00",
+ "updated_at": "2026-12-05T13:49:00+03:00",
  "tweets": [
+  {
+   "id": "2128837189995737581",
+   "url": "https://x.com/trailofbits/status/2128837189995737581",
+   "author_handle": "trailofbits",
+   "author_name": "Trail of Bits",
+   "author_type": "company",
+   "kind": "tweet",
+   "posted_at": "2026-12-04T13:01:52Z",
+   "added_at": "2026-12-05T13:49:00+03:00",
+   "lang": "en",
+   "text_original": "Our take on the NSA's PQC warning, and why Anthropic's lattice results don't break post-quantum standards.\n\nPlus wallet signing after Binance, electronic voting cryptography, nine tool updates, and more.\n\nNovember Tribune:",
+   "text_ar": "Trail of Bits: رأينا في تحذير NSA بخصوص تشفير ما بعد الكم، ولماذا نتائج Anthropic على الـ lattice ما بتكسرش معايير ما بعد الكم. وكمان: توقيع المحافظ بعد Binance، وتشفير التصويت الإلكتروني، وتسع تحديثات لأدوات، وغيره. نشرة نوفمبر:",
+   "screenshot": "tweets/img/1-2128837189995737581.png",
+   "tags": [
+    "pqc",
+    "nsa",
+    "lattice",
+    "ai-cryptography"
+   ],
+   "evidence_level": "opinion",
+   "claim_type": "opinion",
+   "cites": [],
+   "story": "rsa-pqc-2026-12",
+   "explain_ar": "تغريدة الشركة الأمنية Trail of Bits (حساب موثّق) بتروّج لنشرتها الشهرية «Trail of Bits Tribune: November 2026» (بطاقة بترتبط بـ mailchi.mp). بتقول فيها إن رأيها في تحذير NSA، وإن نتائج Anthropic على الـ lattice ما بتكسرش معايير ما بعد الكم. ده ادعاءهم هم، والنشرة نفسها ما اتفتحتش عندنا. مجرد تغريدة تعريفية، مش تحليل متحقق منه."
+  },
   {
    "id": "2128928568864616480",
    "url": "https://x.com/hashbreaker/status/2128928568864616480",
