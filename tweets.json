@@ -1,6 +1,29 @@
 {
-  "updated_at": "2026-12-05T18:08:00+03:00",
+  "updated_at": "2026-12-06T16:40:00+03:00",
   "tweets": [
+    {
+      "id": "2129520044862210477",
+      "url": "https://x.com/NCSC/status/2129520044862210477",
+      "author_handle": "NCSC",
+      "author_name": "NCSC UK",
+      "author_type": "official",
+      "posted_at": "2026-12-06T10:15:00Z",
+      "added_at": "2026-12-06T16:40:00+03:00",
+      "lang": "en",
+      "text_original": "From AI and encryption, to steps we all can take to stay safe online.\n\nNCSC CEO Richard Horne joined @bbclaurak this morning to discuss the cyber threats facing us and the steps individuals and businesses can take to protect themselves.\n\nWatch below.\nbbc.co.uk/iplayer/episod… (الرابط ظاهر مقطوع في التغريدة)",
+      "text_ar": "من الذكاء الاصطناعي والتشفير، لخطوات نقدر كلنا ناخدها عشان نفضل آمنين على الإنترنت. ريتشارد هورن، الرئيس التنفيذي لـ NCSC، كان ضيف @bbclaurak الصبح عشان يتكلم عن التهديدات السيبرانية اللي بتواجهنا والخطوات اللي الأفراد والشركات يقدروا ياخدوها لحماية نفسهم. شاهد الفيديو تحت.",
+      "screenshot": "tweets/img/1-2129520044862210477.png",
+      "tags": [
+        "security",
+        "policy",
+        "ai-cryptography",
+        "ncsc"
+      ],
+      "evidence_level": "primary-source",
+      "claim_type": "verified",
+      "cites": [],
+      "explain_ar": "حساب المركز الوطني للأمن السيبراني في بريطانيا (NCSC، حساب رسمي) بينشر إن رئيسه التنفيذي Richard Horne ظهر الصبح في برنامج Sunday with Laura Kuenssberg على BBC عشان يتكلم عن التهديدات السيبرانية وخطوات حماية الأفراد والشركات، وإن «الذكاء الاصطناعي والتشفير» جزء من الكلام. التغريدة تعريفية: الفيديو على BBC iPlayer (الرابط ظاهر مقطوع في التغريدة) وما اتفتحش ولا اتشاف عندنا، فمحتوى الكلام نفسه ما اتحققش. ده إعلان رسمي من الحساب نفسه إن المقابلة حصلت، مش خبر تقني عن كسر تشفير، ومالوش ربط معلن بالإفصاحات الأخيرة. تاريخ التغريدة 2026-12-06 10:15 UTC (13:15 بتوقيت +03)."
+    },
     {
       "id": "2128837189995737581",
       "url": "https://x.com/trailofbits/status/2128837189995737581",
