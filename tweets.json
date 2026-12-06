@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T16:40:00+03:00",
+  "updated_at": "2026-12-07T00:50:00+03:00",
   "tweets": [
     {
       "id": "2129520044862210477",
@@ -917,6 +917,58 @@
       "evidence_level": "primary-source",
       "cites": [],
       "explain_ar": "تغريدة فاولر بتقدّم مقال Matteo Vaccari «Tests as data» (بطاقة بترتبط بـ martinfowler.com). ده ادعاء Vaccari، والمقال ما اتفتحش في الخطوة دي. (تغريدته الخاصة، مش كلام حد عنه.)"
+    },
+    {
+      "id": "2129613638214324517",
+      "url": "https://x.com/kaepora/status/2129613638214324517",
+      "author_handle": "kaepora",
+      "author_name": "Nadim Kobeissi",
+      "author_type": "researcher",
+      "kind": "tweet",
+      "posted_at": "2026-12-06T16:27:00Z",
+      "added_at": "2026-12-07T00:45:00+03:00",
+      "lang": "en",
+      "text_original": "This is a much bigger story than is publicly known, and more details will come out in the next few weeks.\n\n[اقتباس لتغريدة Axios: «Exclusive: The NSA's secret scramble to slow down AI» (axios.com/2026/12/06/ai-…)]",
+      "text_ar": "كوبيسي: دي قصة أكبر بكتير مما هو معروف علنًا، وتفاصيل أكتر هتظهر في الأسابيع الجاية. (اقتباس لتغريدة Axios: «حصري: سباق NSA السري لإبطاء الذكاء الاصطناعي».)",
+      "screenshot": "tweets/img/1-2129613638214324517.png",
+      "tags": [
+        "nsa",
+        "ai-cryptography",
+        "policy"
+      ],
+      "evidence_level": "opinion",
+      "claim_type": "opinion",
+      "cites": [
+        "https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models"
+      ],
+      "story": "rsa-pqc-2026-12",
+      "explain_ar": "رأي Nadim Kobeissi (مشفّر تطبيقي): بيقول إن القصة أكبر من المعروف علنًا وإن التفاصيل جاية. ادعاء منه من غير مصدر. التغريدة بتقتبس مقال Axios «Exclusive: The NSA's secret scramble to slow down AI» (مقال Axios اتقرا كامل بنفسنا، وبيعتمد على مصادر داخلية من غير أسماء). تاريخ التغريدة 2026-12-06 16:27 UTC (19:27 بتوقيت +03)."
+    },
+    {
+      "id": "2129671708080796064",
+      "url": "https://x.com/kaepora/status/2129671708080796064",
+      "author_handle": "kaepora",
+      "author_name": "Nadim Kobeissi",
+      "author_type": "researcher",
+      "kind": "tweet",
+      "posted_at": "2026-12-06T20:17:00Z",
+      "added_at": "2026-12-07T00:45:00+03:00",
+      "lang": "en",
+      "text_original": "Details are out now:\n\n[بطاقة رابط من reuters.com بعنوان: «EXCLUSIVE: US NSA weighing restrictions on AI-powered cryptography work»]",
+      "text_ar": "كوبيسي: التفاصيل خرجت دلوقتي: (بطاقة رابط من رويترز بعنوان «حصري: NSA الأمريكية بتدرس قيود على أعمال التشفير المدعومة بالذكاء الاصطناعي».)",
+      "screenshot": "tweets/img/2-2129671708080796064.png",
+      "tags": [
+        "nsa",
+        "ai-cryptography",
+        "policy"
+      ],
+      "evidence_level": "cited",
+      "claim_type": "verified",
+      "cites": [
+        "https://www.investing.com/news/stock-market-news/exclusiveus-nsa-weighing-restrictions-on-aipowered-cryptography-work-5069735"
+      ],
+      "story": "rsa-pqc-2026-12",
+      "explain_ar": "Nadim Kobeissi بينشر رابط تقرير رويترز الحصري. المتحقق منه: إنه نشر التغريدة وإن البطاقة بتعرض العنوان ده. مقال رويترز اتقرا كامل من نسخة مجمّعة على investing.com (مش reuters.com نفسه)، وبيعتمد على مصدرين مطّلعين من غير أسماء، فمحتواه إشاعة/تقرير بمصادر مجهولة مش تأكيد رسمي. تاريخ التغريدة 2026-12-06 20:17 UTC (23:17 بتوقيت +03)."
     }
   ],
   "replies_note_ar": "الردود لقطة بتاريخ 2026-12-04 14:00 (+03). أغلبها رأي بدليل ضعيف: قريتها كنقاش حواليه مش كمصدر للتحقق."
