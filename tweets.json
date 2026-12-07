@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T03:40:00+03:00",
+  "updated_at": "2026-12-07T15:50:00+03:00",
   "tweets": [
     {
       "id": "2129520044862210477",
@@ -1019,6 +1019,30 @@
       "claim_type": "opinion",
       "cites": [],
       "explain_ar": "Kent Beck (من مؤسسي XP) بيوضّح إن فكرته «احتياجات البشر أهم من احتياجات الجني» ضاعت. بيقترح بديلين لاستخدام أدوات البرمجة بالـAI: تحسين استخدام الأداة الجاهزة (زي Claude Code)، أو بناء أداة جديدة من الصفر على قيم ومبادئ مختلفة، وهو بيرجّح التاني. ده رأي منه، والمتحقق إنه بوست بتاعه (غير متحقق من أي ادعاء تقني). تاريخ البوست 2026-12-06 22:30 UTC (01:30 +03 يوم 7 ديسمبر)، والبوست متعدّل (Last edited 1:30 AM)."
+    },
+    {
+      "id": "2129889095442715044",
+      "url": "https://x.com/NCSC/status/2129889095442715044",
+      "author_handle": "NCSC",
+      "author_name": "NCSC UK",
+      "author_type": "official",
+      "kind": "tweet",
+      "posted_at": "2026-12-07T10:41:00Z",
+      "added_at": "2026-12-07T15:50:00+03:00",
+      "lang": "en",
+      "text_original": "This weekend, our CEO Dr Richard Horne spoke with Laura Kuenssberg (@bbclaurak). He highlighted the NCSC's message that it is urgent that organisations take action in line with NCSC timelines for migration to post-quantum cryptography.\n\n[اقتباس تغريدة BBC Politics (6 ديسمبر): «There is not an immediate widespread threat to encryption» - Cyber Security Centre CEO Richard Horne says we need \"more urgency\" when it comes to moving internet services on to more secure systems but that some work is already happening...]",
+      "text_ar": "في عطلة الأسبوع، رئيسنا التنفيذي د. ريتشارد هورن اتكلم مع لورا كوينسبرغ (@bbclaurak). وأكد على رسالة NCSC إن من العاجل إن المؤسسات تتحرك حسب جداول NCSC للانتقال لتشفير ما بعد الكم.\n\n(اقتباس تغريدة BBC Politics بتاريخ 6 ديسمبر: «مفيش تهديد فوري واسع الانتشار للتشفير». رئيس المركز الوطني للأمن السيبراني ريتشارد هورن بيقول إننا محتاجين «استعجال أكتر» في نقل خدمات الإنترنت لأنظمة أكثر أمانًا، لكن فيه شغل بالفعل شغّال...)",
+      "screenshot": "tweets/img/1-2129889095442715044.png",
+      "tags": [
+        "ncsc",
+        "pqc",
+        "policy",
+        "uk"
+      ],
+      "evidence_level": "primary-source",
+      "claim_type": "verified",
+      "cites": [],
+      "explain_ar": "حساب NCSC البريطاني (رسمي) بينشر إن رئيسه التنفيذي Richard Horne اتكلم مع Laura Kuenssberg على BBC في عطلة الأسبوع، وإن رسالتهم إن المؤسسات لازم تتحرك حسب جداول NCSC للانتقال لتشفير ما بعد الكم. التغريدة بتقتبس تغريدة BBC Politics (6 ديسمبر) اللي فيها «مفيش تهديد فوري واسع الانتشار للتشفير» وإن فيه حاجة لـ«استعجال أكتر». المتحقق: إنه بوست الحساب الرسمي نفسه. فيديو BBC ما اتفتحش عندنا، فمحتوى كلام هورن نفسه ما اتحققش من الأصل. تاريخ التغريدة 2026-12-07 10:41 UTC (13:41 بتوقيت +03)."
     }
   ],
   "replies_note_ar": "الردود لقطة بتاريخ 2026-12-04 14:00 (+03). أغلبها رأي بدليل ضعيف: قريتها كنقاش حواليه مش كمصدر للتحقق."
