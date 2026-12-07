@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T00:50:00+03:00",
+  "updated_at": "2026-12-07T03:40:00+03:00",
   "tweets": [
     {
       "id": "2129520044862210477",
@@ -969,6 +969,56 @@
       ],
       "story": "rsa-pqc-2026-12",
       "explain_ar": "Nadim Kobeissi بينشر رابط تقرير رويترز الحصري. المتحقق منه: إنه نشر التغريدة وإن البطاقة بتعرض العنوان ده. مقال رويترز اتقرا كامل من نسخة مجمّعة على investing.com (مش reuters.com نفسه)، وبيعتمد على مصدرين مطّلعين من غير أسماء، فمحتواه إشاعة/تقرير بمصادر مجهولة مش تأكيد رسمي. تاريخ التغريدة 2026-12-06 20:17 UTC (23:17 بتوقيت +03)."
+    },
+    {
+      "id": "2129705090709967029",
+      "url": "https://x.com/kaepora/status/2129705090709967029",
+      "author_handle": "kaepora",
+      "author_name": "Nadim Kobeissi",
+      "author_type": "researcher",
+      "kind": "tweet",
+      "posted_at": "2026-12-06T22:30:00Z",
+      "added_at": "2026-12-07T03:40:00+03:00",
+      "lang": "en",
+      "text_original": "Cryptographers should unite in opposing the restrictions the NSA is reportedly considering on AI-assisted cryptographic research.\n\nReuters reports proposals for security clearances for sensitive work in the AI industry, restrictions on commercial AI users investigating cryptographic weaknesses, and an NSA first look at significant findings. The scope and enforcement remain unclear. We should speak while these decisions are still being shaped.\n\nOur field depends on independent scrutiny. We look for weaknesses, reproduce attacks and challenge each other’s assumptions because that is how we establish which systems deserve trust. If AI makes that work more effective, restricting legitimate researchers’ access risks depriving defenders of the knowledge they need to protect people. Adversaries would still have every incentive to find the same weaknesses.\n\nThere are serious responsibilities here. A discovery affecting deployed systems may require careful coordination and time for affected parties to respond. Those arrangements should address specific risks, have clear limits and provide a path to publication. They cannot justify placing independent cryptographic research under continuing intelligence supervision.\n\nWe should ask the IACR, university departments and industry research groups to state that position together. Any proposed restrictions should be made public, with their justification open to challenge. Researchers affected by them should have the support of their institutions and colleagues.\n\nBring this to your research group. Help draft a public statement. Ask your institution to join it. Senior researchers should make it easier for junior colleagues to participate without bearing the burden alone.\n\nPeople entrust their communications, savings and safety to the systems we study. Defending their security includes defending the freedom to find out when our systems fail. That is a responsibility our field should meet together.\n\n[بطاقة رابط من reuters.com بعنوان: «EXCLUSIVE: US NSA weighing restrictions on AI-powered cryptography work»]",
+      "text_ar": "كوبيسي: على المشفّرين إنهم يتّحدوا ضد القيود اللي بيُقال إن NSA بتدرسها على أبحاث التشفير المدعومة بالذكاء الاصطناعي.\n\nرويترز بتقول فيه مقترحات لتصاريح أمنية للشغل الحساس في صناعة الـAI، وقيود على مستخدمي الـAI التجاريين اللي بيدوّروا على نقاط ضعف تشفيرية، ونظرة أولى لـNSA على أي اكتشاف مهم. النطاق وطريقة التنفيذ لسه مش واضحين. لازم نتكلم والقرارات لسه بتتشكّل.\n\nمجالنا بيعتمد على الفحص المستقل. بندوّر على نقاط الضعف ونعيد الهجمات ونتحدّى افتراضات بعض، لأن كده بنعرف أنهي أنظمة تستاهل الثقة. لو الـAI خلّى الشغل ده أكفأ، فتقييد وصول الباحثين الشرعيين ممكن يحرم المدافعين من المعرفة اللي محتاجينها. والمهاجمين هيفضل عندهم كل الدافع يلاقوا نفس نقاط الضعف.\n\nفيه مسؤوليات جدية هنا. الاكتشاف اللي بيأثر على أنظمة شغّالة ممكن يحتاج تنسيق ووقت للأطراف المتأثرة. الترتيبات دي لازم تعالج مخاطر محددة، وليها حدود واضحة، وتوفّر طريق للنشر. ومينفعش تبرّر وضع البحث التشفيري المستقل تحت إشراف استخباراتي مستمر.\n\nلازم نطلب من IACR وأقسام الجامعات ومجموعات البحث في الصناعة إنهم يعلنوا الموقف ده سوا. أي قيود مقترحة تتنشر علنًا وتبريرها يكون مفتوح للطعن. والباحثين المتأثرين يلاقوا دعم من مؤسساتهم وزمايلهم.\n\nاعرض الموضوع على مجموعتك البحثية. ساعد في صياغة بيان علني. اطلب من مؤسستك تنضم. الباحثين الكبار لازم يسهّلوا على زمايلهم الأصغر المشاركة من غير ما يشيلوا العبء لوحدهم.\n\nالناس بتأتمن الأنظمة اللي بندرسها على اتصالاتها ومدخراتها وسلامتها. الدفاع عن أمنها يشمل الدفاع عن حرية اكتشاف إمتى أنظمتنا بتفشل. ودي مسؤولية مجالنا يتحملها سوا.\n\n(مع بطاقة رابط رويترز.)",
+      "screenshot": "tweets/img/1-2129705090709967029.png",
+      "tags": [
+        "nsa",
+        "ai-cryptography",
+        "policy",
+        "iacr"
+      ],
+      "evidence_level": "opinion",
+      "claim_type": "opinion",
+      "cites": [
+        "https://www.investing.com/news/stock-market-news/exclusiveus-nsa-weighing-restrictions-on-aipowered-cryptography-work-5069735"
+      ],
+      "story": "rsa-pqc-2026-12",
+      "explain_ar": "Nadim Kobeissi بيدعو المشفّرين لموقف موحّد ضد القيود اللي NSA بتدرسها حسب رويترز، وبيطلب من IACR والجامعات ومجموعات البحث بيان علني مشترك. ده رأي ودعوة للتحرك منه، مش خبر. الوقائع (مقترحات تصاريح أمنية وقيود ونظرة أولى لـNSA) جاية من تقرير رويترز المبني على مصادر مجهولة، واللي اتقرا من نسخة على investing.com. هو نفسه بيقول إن النطاق والتنفيذ مش واضحين. تاريخ التغريدة 2026-12-06 22:30 UTC (01:30 بتوقيت +03 يوم 7 ديسمبر)."
+    },
+    {
+      "id": "2129705111207416082",
+      "url": "https://x.com/KentBeck/status/2129705111207416082",
+      "author_handle": "KentBeck",
+      "author_name": "Kent Beck",
+      "author_type": "researcher",
+      "kind": "tweet",
+      "posted_at": "2026-12-06T22:30:00Z",
+      "added_at": "2026-12-07T03:40:00+03:00",
+      "lang": "en",
+      "text_original": "Shocking, I know, but my point about human needs >> genie needs got a bit lost. If you want to make better use of coding genies (that's an if) then could either:\n\n* Take what you're given by e.g. Claude Code & try to use it better or\n* Write a new one from scratch around a different set of values and principles.\n\nI'm suggesting we at least try the latter.",
+      "text_ar": "بيك: (بسخرية) مفاجأة طبعًا، بس نقطتي إن احتياجات البشر أهم من احتياجات «الجني» ضاعت شوية. لو عايزين نستفيد أكتر من جنّيات الكود (ده لو)، ينفع إما: ناخد اللي بيجيلنا من أداة زي Claude Code ونحاول نستخدمه أحسن، أو نكتب واحد جديد من الصفر على مجموعة قيم ومبادئ مختلفة. أنا بقترح نجرّب التاني على الأقل.",
+      "screenshot": "tweets/img/2-2129705111207416082.png",
+      "tags": [
+        "software engineering",
+        "ai-agents",
+        "opinion"
+      ],
+      "evidence_level": "primary-source",
+      "claim_type": "opinion",
+      "cites": [],
+      "explain_ar": "Kent Beck (من مؤسسي XP) بيوضّح إن فكرته «احتياجات البشر أهم من احتياجات الجني» ضاعت. بيقترح بديلين لاستخدام أدوات البرمجة بالـAI: تحسين استخدام الأداة الجاهزة (زي Claude Code)، أو بناء أداة جديدة من الصفر على قيم ومبادئ مختلفة، وهو بيرجّح التاني. ده رأي منه، والمتحقق إنه بوست بتاعه (غير متحقق من أي ادعاء تقني). تاريخ البوست 2026-12-06 22:30 UTC (01:30 +03 يوم 7 ديسمبر)، والبوست متعدّل (Last edited 1:30 AM)."
     }
   ],
   "replies_note_ar": "الردود لقطة بتاريخ 2026-12-04 14:00 (+03). أغلبها رأي بدليل ضعيف: قريتها كنقاش حواليه مش كمصدر للتحقق."
