@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T15:50:00+03:00",
+  "updated_at": "2026-12-09T13:00:00+03:00",
   "tweets": [
     {
       "id": "2129520044862210477",
@@ -1043,6 +1043,30 @@
       "claim_type": "verified",
       "cites": [],
       "explain_ar": "حساب NCSC البريطاني (رسمي) بينشر إن رئيسه التنفيذي Richard Horne اتكلم مع Laura Kuenssberg على BBC في عطلة الأسبوع، وإن رسالتهم إن المؤسسات لازم تتحرك حسب جداول NCSC للانتقال لتشفير ما بعد الكم. التغريدة بتقتبس تغريدة BBC Politics (6 ديسمبر) اللي فيها «مفيش تهديد فوري واسع الانتشار للتشفير» وإن فيه حاجة لـ«استعجال أكتر». المتحقق: إنه بوست الحساب الرسمي نفسه. فيديو BBC ما اتفتحش عندنا، فمحتوى كلام هورن نفسه ما اتحققش من الأصل. تاريخ التغريدة 2026-12-07 10:41 UTC (13:41 بتوقيت +03)."
+    },
+    {
+      "id": "2130593542355435541",
+      "url": "https://x.com/kaepora/status/2130593542355435541",
+      "author_handle": "kaepora",
+      "author_name": "Nadim Kobeissi",
+      "author_type": "researcher",
+      "kind": "tweet",
+      "posted_at": "2026-12-09T09:20:59Z",
+      "added_at": "2026-12-09T13:00:00+03:00",
+      "lang": "en",
+      "text_original": "Cryptographers and security engineers I know are currently heads-down, scrambling to fix everything: auditing deployed systems, accelerating post-quantum migrations and protecting live infrastructure on brutal timeline.\n\nThe NSA is almost certainly relying on us being too distracted by this in order to navigate the politics that are being imposed on us at the same time.\n\nIt's imperative that we do both. If we spend the next year just patching systems while ignoring the intellectual monopolization happening right above our heads, we will end up having migrated towards safer algorithms but with our discipline permanently captured.\n\nYou can be focused on fixing deployed cryptography while also sounding the alarm on the importance of not allowing models to be stratified into classes of availability, with the NSA and tech CEOs as the haves and academic researchers as the have-nots.\n\nFinally, rented access is not autonomy. Fighting for narrow safeguards and open researcher access matters today, but long term we need public investment in competitive open models and shared compute so no terms-of-service change can shut down a field overnight.\n\nKeep fixing the systems, and still make time to organize: we won't win unless we do both.",
+      "text_ar": "كوبيسي: الكريبتوجرافرز ومهندسين الأمن اللي أعرفهم واخدين رؤوسهم لتحت دلوقتي، بيحاولوا يصلّحوا كل حاجة: بيراجعوا الأنظمة المنشورة، وبيسرّعوا ترحيلات ما بعد الكم، وبيحمّوا بنية تحتية شغالة على جدول زمني قاسي.\n\nNSA شبه مؤكد معتمدة على إننا نكون مشتتين جدًا بده بالشكل اللي يخلينا نتعامل مع السياسات اللي بتتفرض علينا في نفس الوقت.\n\nلازم نعمل الاتنين. لو قضينا السنة الجاية بنرقّع الأنظمة بس وبنتجاهل الاحتكار الفكري اللي بيحصل فوق رؤوسنا، هنكون رحّلنا لخوارزميات أأمن بس تخصصنا هيتأسر بشكل دائم.\n\nتقدر تكون مركّز على إصلاح التشفير المنشور وفي نفس الوقت بتدق جرس الإنذار عن أهمية إننا ما نسمحش إن النماذج تتقسم لطبقات من التوفّر، NSA ومديرين شركات التقنية هم اللي معاهم، والباحثين الأكاديميين هم اللي من غير.\n\nأخيرًا، الوصول المأجور مش استقلالية. الكفاح من أجل ضمانات ضيقة ووصول مفتوح للباحثين مهم النهاردة، بس على المدى الطويل محتاجين استثمار عام في نماذج مفتوحة تنافسية وقدرة حوسبية مشتركة، عشان مفيش تغيير في شروط الخدمة يقدر يقفل مجال كامل بين يوم وليلة.\n\nاستمروا في إصلاح الأنظمة، واعملوا وقت للتنظيم كمان: مش هنكسب غير لو عملنا الاتنين.",
+      "screenshot": "tweets/img/12-2130593542355435541.png",
+      "tags": [
+        "nsa",
+        "ai-cryptography",
+        "policy"
+      ],
+      "evidence_level": "opinion",
+      "claim_type": "opinion",
+      "cites": [],
+      "story": "rsa-pqc-2026-12",
+      "explain_ar": "منشور رأي من كوبيسي (باحث تشفير تطبيقي، مش مصدر لخبر مؤكد): بيجادل إن مجال التشفير لازم يشتغل على خطين في نفس الوقت — ترقيع الأنظمة المنشورة وتسريع ترحيلات ما بعد الكم، ومقاومة تقسيم نماذج الذكاء الاصطناعي لطبقات توفّر تكون فيها NSA وكبار شركات التقنية «اللي معاهم» والباحثين الأكاديميين «اللي من غير» — وبيدعو لاستثمار عام في نماذج مفتوحة تنافسية وقدرة حوسبية مشتركة عشان تغيير شروط خدمة واحد ما يقفلش المجال. النص اتقرا كامل من المنشور نفسه (screenshot من حسابنا على X)؛ مفيش تحقق مستقل لأنه رأي. تاريخ المنشور 2026-12-09 09:20 UTC (12:20 بتوقيت +03)."
     }
   ],
   "replies_note_ar": "الردود لقطة بتاريخ 2026-12-04 14:00 (+03). أغلبها رأي بدليل ضعيف: قريتها كنقاش حواليه مش كمصدر للتحقق."
