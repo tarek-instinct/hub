@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T14:10:00+03:00",
+  "updated_at": "2026-12-09T19:00:00+03:00",
   "tweets": [
     {
       "id": "2129520044862210477",
@@ -1092,6 +1092,75 @@
       ],
       "story": "rsa-pqc-2026-12",
       "explain_ar": "رأي من Peter Todd (مؤسس OpenTimestamps، شخصية معروفة في بيتكوين والتشفير): بيشكك إن موجة تحذيرات التشفير كلها «احتيال» هدفه إن Anthropic وشركائها يبنوا خندق تنظيمي (regulatory moat) ضد المنافسين، وبيقدّم اختبار للتشكك: لو النماذج الصينية مفتوحة الأوزان ما قدرتش تعيد اكتشاف الثغرات المدّعاة. تود ما قدّمش أي دليل مع كلامه — رأي وتكهن، اتنسب لصاحبه زي ما هو. المنشور بيقتبس إعلان Sam McCandlish (مسؤول Responsible Scaling في Anthropic) عن توسيع ضمانات الأمن السيبراني وتحديث سياسة الاستخدام. تاريخ المنشور 2026-12-08 22:33 UTC (01:33 بعد منتصف ليل 2026-12-09 بتوقيت +03)."
+    },
+    {
+      "id": "2130658316531777660",
+      "url": "https://x.com/matthew_d_green/status/2130658316531777660",
+      "author_handle": "matthew_d_green",
+      "author_name": "Matthew Green",
+      "author_type": "researcher",
+      "kind": "tweet",
+      "posted_at": "2026-12-09T13:38:23Z",
+      "added_at": "2026-12-09T19:00:00+03:00",
+      "lang": "en",
+      "text_original": "Whatever you cryptocurrency people are doing against Cloudflare, it’s poorly thought out and ill-advised.",
+      "text_ar": "ماثيو جرين: مهما كان اللي ناس العملات الرقمية بتعملوه ضد Cloudflare، فهو سيئ التخطيط وغير محسوب.",
+      "screenshot": "tweets/img/14-2130658316531777660.png",
+      "tags": [
+        "cloudflare",
+        "ai-cryptography"
+      ],
+      "evidence_level": "opinion",
+      "claim_type": "opinion",
+      "cites": [],
+      "explain_ar": "رأي من Matthew Green (أستاذ التشفير بجامعة Johns Hopkins): بيعترض على حاجة بيعملها «ناس العملات الرقمية» ضد Cloudflare وبيصفها إنها «سيئة التخطيط وغير محسوبة». المنشور ما بيحددش إيه بالظبط اللي بيتعمل ضد Cloudflare، ومش هنستنتجه — بننسب الكلام زي ما هو. رأي اتنسب لصاحبه؛ مفيش تحقق مستقل. تاريخ المنشور 2026-12-09 13:38 UTC (16:38 بتوقيت +03)."
+    },
+    {
+      "id": "2130668985356296241",
+      "url": "https://x.com/matthew_d_green/status/2130668985356296241",
+      "author_handle": "matthew_d_green",
+      "author_name": "Matthew Green",
+      "author_type": "researcher",
+      "kind": "tweet",
+      "posted_at": "2026-12-09T14:20:46Z",
+      "added_at": "2026-12-09T19:00:00+03:00",
+      "lang": "en",
+      "text_original": "Now obviously admonishing “cryptocurrency people” is like being mad at the wind. But some of you know what you’re doing. Be more serious.",
+      "text_ar": "ماثيو جرين: دلوقتي، واضح إن لوم «ناس العملات الرقمية» زي الغضب من الريح. بس بعضكم عارف بيعمل إيه. كونوا أجدّ.",
+      "screenshot": "tweets/img/15-2130668985356296241.png",
+      "tags": [
+        "cloudflare",
+        "ai-cryptography"
+      ],
+      "evidence_level": "opinion",
+      "claim_type": "opinion",
+      "cites": [],
+      "explain_ar": "تكملة من Matthew Green في نفس الخيط (رد على منشوره السابق بعد أقل من ساعة): بيعترف إن لوم مجتمع كامل «زي الغضب من الريح»، بس بيوجّه كلامه لـ«اللي عارفين بيعملوا إيه» إنهم «يكونوا أجدّ». برضه من غير تحديد إيه الموضوع. رأي اتنسب لصاحبه؛ مفيش تحقق مستقل. تاريخ المنشور 2026-12-09 14:20 UTC (17:20 بتوقيت +03)."
+    },
+    {
+      "id": "2130675390746071313",
+      "url": "https://x.com/kaepora/status/2130675390746071313",
+      "author_handle": "kaepora",
+      "author_name": "Nadim Kobeissi",
+      "author_type": "researcher",
+      "kind": "tweet",
+      "posted_at": "2026-12-09T14:46:13Z",
+      "added_at": "2026-12-09T19:00:00+03:00",
+      "lang": "en",
+      "text_original": "It was a pleasure to participate in the Chopping Block podcast. Full episode below:\n\n[اقتباس لمنشور The Chopping Block: «The NSA blasted urgent warnings and Justin Drake went war mode.\n\n@kaepora's verdict: \"It's irresponsible to delay for more than a year or two, but it is also irresponsible to act like everything is broken today.\" …»]",
+      "text_ar": "كوبيسي: كان سرور إني أشارك في بودكاست Chopping Block. الحلقة الكاملة تحت:\n\n(اقتباس لمنشور The Chopping Block: «NSA وجّهت تحذيرات عاجلة وJustin Drake دخل وضع الحرب.\n\nحكم @kaepora: \"التأجيل لأكتر من سنة أو سنتين تصرف غير مسؤول، بس كمان التعامل كإن كل حاجة مكسورة النهارده غير مسؤول.\" …»)",
+      "screenshot": "tweets/img/16-2130675390746071313.png",
+      "tags": [
+        "ai-cryptography",
+        "nsa",
+        "policy"
+      ],
+      "evidence_level": "opinion",
+      "claim_type": "opinion",
+      "cites": [
+        "https://x.com/_choppingblock/status/2130666523660280287"
+      ],
+      "explain_ar": "كوبيسي بيروّج لمشاركته في حلقة بودكاست Chopping Block (مدتها حوالي ساعة) عن ترند التشفير. منشور البودكاست المقتبس بيذكر «حكمه» في الحلقة: «التأجيل لأكتر من سنة أو سنتين تصرف غير مسؤول، بس كمان التعامل كإن كل حاجة مكسورة النهارده غير مسؤول» — موقف متوازن بين التسرّع والتهاون. ملاحظة: نص الحكم من منشور البودكاست نفسه، مش متحقق منه من الحلقة الصوتية. رأي اتنسب لصاحبه. تاريخ المنشور 2026-12-09 14:46 UTC (17:46 بتوقيت +03)."
     }
   ],
   "replies_note_ar": "الردود لقطة بتاريخ 2026-12-04 14:00 (+03). أغلبها رأي بدليل ضعيف: قريتها كنقاش حواليه مش كمصدر للتحقق."
