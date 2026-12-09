@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T13:00:00+03:00",
+  "updated_at": "2026-12-09T14:10:00+03:00",
   "tweets": [
     {
       "id": "2129520044862210477",
@@ -1067,6 +1067,31 @@
       "cites": [],
       "story": "rsa-pqc-2026-12",
       "explain_ar": "منشور رأي من كوبيسي (باحث تشفير تطبيقي، مش مصدر لخبر مؤكد): بيجادل إن مجال التشفير لازم يشتغل على خطين في نفس الوقت — ترقيع الأنظمة المنشورة وتسريع ترحيلات ما بعد الكم، ومقاومة تقسيم نماذج الذكاء الاصطناعي لطبقات توفّر تكون فيها NSA وكبار شركات التقنية «اللي معاهم» والباحثين الأكاديميين «اللي من غير» — وبيدعو لاستثمار عام في نماذج مفتوحة تنافسية وقدرة حوسبية مشتركة عشان تغيير شروط خدمة واحد ما يقفلش المجال. النص اتقرا كامل من المنشور نفسه (screenshot من حسابنا على X)؛ مفيش تحقق مستقل لأنه رأي. تاريخ المنشور 2026-12-09 09:20 UTC (12:20 بتوقيت +03)."
+    },
+    {
+      "id": "2130430495146061886",
+      "url": "https://x.com/peterktodd/status/2130430495146061886",
+      "author_handle": "peterktodd",
+      "author_name": "Peter Todd",
+      "author_type": "researcher",
+      "kind": "tweet",
+      "posted_at": "2026-12-08T22:33:06Z",
+      "added_at": "2026-12-09T14:10:00+03:00",
+      "lang": "en",
+      "text_original": "High chance this whole thing is a scam that Anthropic and co are running to lock in a regulatory moat to wield against their competitors.\n\nIf China doesn't play ball, and open weights models from China fail to re-find these claimed vulnerabilities, we should be very suspicious.\n\n[اقتباس لمنشور Sam McCandlish: «We've expanded our cybersecurity safeguards for Fable 5.2, Opus 5.5, and Mythos 5.2, and we're updating our usage policy. We aim to stop Claude from being used to advance methods to break the cryptography that the world's digital infrastructure depends on. …»]",
+      "text_ar": "بيتر تود: احتمال كبير إن الموضوع ده كله عملية احتيال بتديرها Anthropic وشركاؤها عشان يبنوا خندق تنظيمي يستخدموه ضد منافسيهم.\n\nلو الصين ما تعاونتش، ونماذج الأوزان المفتوحة الصينية فشلت في إنها تعيد اكتشاف الثغرات المدّعاة دي، لازم نكون متشككين جدًا.\n\n(اقتباس لمنشور Sam McCandlish: «وسّعنا ضمانات الأمن السيبراني في Fable 5.2 وOpus 5.5 وMythos 5.2، وبنحدّث سياسة الاستخدام. هدفنا منع Claude من استخدامه في تطوير أساليب لكسر التشفير اللي بتعتمد عليه البنية الرقمية للعالم. …»)",
+      "screenshot": "tweets/img/13-2130430495146061886.png",
+      "tags": [
+        "ai-cryptography",
+        "policy"
+      ],
+      "evidence_level": "opinion",
+      "claim_type": "opinion",
+      "cites": [
+        "https://x.com/Sam_McCandlish/status/2130348692603597277"
+      ],
+      "story": "rsa-pqc-2026-12",
+      "explain_ar": "رأي من Peter Todd (مؤسس OpenTimestamps، شخصية معروفة في بيتكوين والتشفير): بيشكك إن موجة تحذيرات التشفير كلها «احتيال» هدفه إن Anthropic وشركائها يبنوا خندق تنظيمي (regulatory moat) ضد المنافسين، وبيقدّم اختبار للتشكك: لو النماذج الصينية مفتوحة الأوزان ما قدرتش تعيد اكتشاف الثغرات المدّعاة. تود ما قدّمش أي دليل مع كلامه — رأي وتكهن، اتنسب لصاحبه زي ما هو. المنشور بيقتبس إعلان Sam McCandlish (مسؤول Responsible Scaling في Anthropic) عن توسيع ضمانات الأمن السيبراني وتحديث سياسة الاستخدام. تاريخ المنشور 2026-12-08 22:33 UTC (01:33 بعد منتصف ليل 2026-12-09 بتوقيت +03)."
     }
   ],
   "replies_note_ar": "الردود لقطة بتاريخ 2026-12-04 14:00 (+03). أغلبها رأي بدليل ضعيف: قريتها كنقاش حواليه مش كمصدر للتحقق."
