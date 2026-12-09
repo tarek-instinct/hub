@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T19:00:00+03:00",
+  "updated_at": "2026-12-09T21:57:00+03:00",
   "tweets": [
     {
       "id": "2129520044862210477",
@@ -1161,6 +1161,55 @@
         "https://x.com/_choppingblock/status/2130666523660280287"
       ],
       "explain_ar": "كوبيسي بيروّج لمشاركته في حلقة بودكاست Chopping Block (مدتها حوالي ساعة) عن ترند التشفير. منشور البودكاست المقتبس بيذكر «حكمه» في الحلقة: «التأجيل لأكتر من سنة أو سنتين تصرف غير مسؤول، بس كمان التعامل كإن كل حاجة مكسورة النهارده غير مسؤول» — موقف متوازن بين التسرّع والتهاون. ملاحظة: نص الحكم من منشور البودكاست نفسه، مش متحقق منه من الحلقة الصوتية. رأي اتنسب لصاحبه. تاريخ المنشور 2026-12-09 14:46 UTC (17:46 بتوقيت +03)."
+    },
+    {
+      "id": "2130726682440900635",
+      "url": "https://x.com/matthew_d_green/status/2130726682440900635",
+      "author_handle": "matthew_d_green",
+      "author_name": "Matthew Green",
+      "author_type": "researcher",
+      "kind": "tweet",
+      "posted_at": "2026-12-09T18:10:02Z",
+      "added_at": "2026-12-09T21:57:00+03:00",
+      "lang": "en",
+      "text_original": "https://soghoian.net/blog/internet-needs-new-locks/",
+      "text_ar": "ماثيو جرين شارك الرابط ده من غير أي تعليق: مقال بعنوان «The Internet Needs New Locks. Don't Let NSA Pick Them».",
+      "screenshot": "tweets/img/17-2130726682440900635.png",
+      "tags": [
+        "nsa",
+        "pqc",
+        "opinion",
+        "ai-cryptography"
+      ],
+      "evidence_level": "opinion",
+      "claim_type": "opinion",
+      "cites": [
+        "https://soghoian.net/blog/internet-needs-new-locks/"
+      ],
+      "explain_ar": "مشاركة بلا نص من Matthew Green لمقال رأي نُشر 2026-12-09. المقال اتقرا كاملًا من موقع المؤلف (سطر الحقوق في الصفحة بيعزو النص لـ Christopher Soghoian، باحث أمني): حجته إن الـ AI كشف شقوقًا في تشفير الإنترنت والاستبدال هيتكرر، وبيحذر من اتباع قائمة NSA لوحدها — تاريخها في إخفاء الثغرات وزرعها (Dual_EC)، تحذيراتها تلميحية، واختياراتها الحالية (ML-KEM وML-DSA) ليست الأكثر تحفظًا مقارنة بـ FrodoKEM وSLH-DSA. التفاصيل في بطاقة الترند. رأي اتنسب لصاحبه؛ مفيش تحقق مستقل من حججه هنا. تاريخ المشاركة 2026-12-09 18:10 UTC (21:10 بتوقيت +03)."
+    },
+    {
+      "id": "2130711389941751935",
+      "url": "https://x.com/KentBeck/status/2130711389941751935",
+      "author_handle": "KentBeck",
+      "author_name": "Kent Beck",
+      "kind": "tweet",
+      "posted_at": "2026-12-09T17:09:16Z",
+      "added_at": "2026-12-09T21:57:00+03:00",
+      "lang": "en",
+      "text_original": "Attention comes in quanta: \n0.1s = instant \n1s = still on task \n10s = train of thought gone \n1min = doom scrolling\n\nThis week's experiment: What would a genie look like that cherishes your attention? More on my Human Needs Meet the Genie series in my https://newsletter.kentbeck.com",
+      "text_ar": "كينت بيك: الانتباه بييجي في كمّات: 0.1 ثانية = فوري · ثانية = لسه على المهمة · 10 ثواني = قطار الأفكار ضاع · دقيقة = doom scrolling. تجربة الأسبوع: شكل «الجني» اللي بيقدّر انتباهك هيكون عامل إزاي؟ المزيد في سلسلته «Human Needs Meet the Genie» في نشرته البريدية.",
+      "screenshot": "tweets/img/18-2130711389941751935.png",
+      "tags": [
+        "software engineering",
+        "opinion"
+      ],
+      "evidence_level": "opinion",
+      "claim_type": "opinion",
+      "cites": [
+        "https://newsletter.kentbeck.com"
+      ],
+      "explain_ar": "منشور شخصي من Kent Beck (مهندس برمجيات ومؤلف) عن الانتباه: بيقسّمه لكمّات (0.1 ثانية فوري، ثانية لسه على المهمة، 10 ثواني قطار الأفكار ضاع، دقيقة doom scrolling)، وبيقدّم «تجربة الأسبوع»: تصوّر مساعد ذكي («جني») بيقدّر انتباهك، ضمن سلسلته «Human Needs Meet the Genie» مع رابط نشرته البريدية. خواطر شخصية؛ خارج موضوع التشفير. تاريخ المنشور 2026-12-09 17:09 UTC (20:09 بتوقيت +03)."
     }
   ],
   "replies_note_ar": "الردود لقطة بتاريخ 2026-12-04 14:00 (+03). أغلبها رأي بدليل ضعيف: قريتها كنقاش حواليه مش كمصدر للتحقق."
