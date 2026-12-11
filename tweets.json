@@ -1,6 +1,33 @@
 {
-  "updated_at": "2026-12-11T13:06:00+03:00",
+  "updated_at": "2026-12-11T19:13:00+03:00",
   "tweets": [
+    {
+      "id": "2131375424819134487",
+      "url": "https://x.com/matthew_d_green/status/2131375424819134487",
+      "author_handle": "matthew_d_green",
+      "author_name": "Matthew Green",
+      "author_type": "researcher",
+      "kind": "tweet",
+      "posted_at": "2026-12-11T16:07:00+03:00",
+      "lang": "en",
+      "text_original": "Some of the top cryptographers in my field have written an open letter to the frontier AI labs, explaining the impact that closing access to research models will have on our security. cryptography-letter.ai",
+      "text_ar": "بعض أبرز الباحثين في التشفير كتبوا خطاب مفتوح لمعامل الذكاء الاصطناعي المتقدمة، بيوضحوا فيه تأثير إغلاق الوصول لنماذج البحث على أماننا.",
+      "screenshot": "tweets/img/2131375424819134487.png",
+      "tags": [
+        "ai-cryptography",
+        "research",
+        "policy",
+        "open-letter"
+      ],
+      "evidence_level": "primary-source",
+      "claim_type": "verified",
+      "cites": [
+        "https://cryptography-letter.ai/"
+      ],
+      "story": "rsa-pqc-2026-12",
+      "explain_ar": "جرين واحد من الموقّعين بصفته الشخصية. الخطاب المنشور يوم 11 ديسمبر بيدعو OpenAI وAnthropic للتعاون مع باحثي التشفير وإتاحة النماذج المتقدمة تحت ضوابط ضد إساءة الاستخدام. ده طلب من الباحثين، مش إعلان تغيير سياسة من الشركتين.",
+      "added_at": "2026-12-11T19:13:00+03:00"
+    },
     {
       "id": "2131315374633177493",
       "url": "https://x.com/kaepora/status/2131315374633177493",
