@@ -1,6 +1,32 @@
 {
-  "updated_at": "2026-12-09T21:57:00+03:00",
+  "updated_at": "2026-12-11T13:06:00+03:00",
   "tweets": [
+    {
+      "id": "2131315374633177493",
+      "url": "https://x.com/kaepora/status/2131315374633177493",
+      "author_handle": "kaepora",
+      "author_name": "Nadim Kobeissi",
+      "author_type": "researcher",
+      "kind": "tweet",
+      "posted_at": "2026-12-11T12:09:00+03:00",
+      "added_at": "2026-12-11T13:06:00+03:00",
+      "lang": "en",
+      "text_original": "Also had a talk accepted at RWC’27, taking a critical look at formal verification and high-assurance cryptography.\n\nI’m also helping organize two affiliated workshops: one to teach formal methods and one to talk about cryptography education worldwide.\n\nSee you in Seattle!",
+      "text_ar": "اتقبلت لي كمان محاضرة في RWC’27 بتاخد نظرة نقدية على التحقق الرسمي والتشفير عالي الضمان. وبساعد كمان في تنظيم ورشتين مرتبطين بالمؤتمر: واحدة لتدريس الأساليب الرسمية، والتانية للكلام عن تعليم التشفير في العالم. أشوفكم في سياتل!",
+      "screenshot": "tweets/img/2131315374633177493.png",
+      "tags": [
+        "community",
+        "research",
+        "rwc-2027",
+        "formal-methods",
+        "cryptography-education",
+        "ai-cryptography"
+      ],
+      "evidence_level": "primary-source",
+      "claim_type": "verified",
+      "cites": [],
+      "explain_ar": "خبر من مجتمع أبحاث التشفير. نَديم كوبيسي أعلن من حسابه إن محاضرته اتقبلت في Real World Crypto 2027 في سياتل، وإنه بيساعد في تنظيم ورشتين. وفي المنشورات المقتبسة، @mjos_crypto أعلن قبول محاضرة عن تحليل التشفير بالذكاء الاصطناعي، هيذكر فيها ngcc.dev وشغل جاي على نماذج تشفير مفتوحة الأوزان. وOrr Dunkelman أعلن قبول عرض CryptanalysisBench. القبول هنا خبر عن عروض في مؤتمر، مش تحقق من نتائج بحثية أو إعلان عن كسر تشفير."
+    },
     {
       "id": "2129520044862210477",
       "url": "https://x.com/NCSC/status/2129520044862210477",
