@@ -1,6 +1,90 @@
 {
-  "updated_at": "2026-12-11T19:13:00+03:00",
+  "updated_at": "2026-12-11T22:20:00+03:00",
   "tweets": [
+    {
+      "id": "2131443078518972906",
+      "url": "https://x.com/Cloudflare/status/2131443078518972906",
+      "author_handle": "Cloudflare",
+      "author_name": "Cloudflare",
+      "author_type": "company",
+      "kind": "tweet",
+      "posted_at": "2026-12-11T20:36:00+03:00",
+      "lang": "en",
+      "text_original": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps you can take for better security.",
+      "text_ar": "كلاودفلير أعلنت خطة لتجهيز المواقع عندها قبل حظر مفاتيح جهات إصدار P-256.",
+      "screenshot": "tweets/img/1-2131443078518972906.png",
+      "tags": [
+        "tls",
+        "pqc",
+        "cloudflare",
+        "certificates"
+      ],
+      "evidence_level": "primary-source",
+      "claim_type": "verified",
+      "cites": [
+        "https://blog.cloudflare.com/pq-your-domain/",
+        "https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/",
+        "https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o",
+        "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/",
+        "http://www.mail-archive.com/dev-security-policy@mozilla.org/msg02574.html",
+        "https://github.com/apple/apple-root-program/blob/main/policy.md",
+        "https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md"
+      ],
+      "explain_ar": "الموعد الجديد هنا لخطة الشركة: تغيير الشهادات المُدارة تلقائيًا بحلول 15 يناير 2027، بما فيها Universal SSL المجاني. لو رافع شهادتك وسلسلتها فيها جهة إصدار بمفتاح P-256، بدّلها قبل 23 فبراير. موعد المتصفحات 15 مارس كان مُعلن، والحظر على مفاتيح جهات الإصدار، مش مفتاح شهادة الموقع في حد ذاته.",
+      "added_at": "2026-12-11T22:20:00+03:00",
+      "story": "rsa-pqc-2026-12"
+    },
+    {
+      "id": "2131432777207702011",
+      "url": "https://x.com/kaepora/status/2131432777207702011",
+      "author_handle": "kaepora",
+      "author_name": "Nadim Kobeissi",
+      "author_type": "researcher",
+      "kind": "tweet",
+      "posted_at": "2026-12-11T19:55:00+03:00",
+      "lang": "en",
+      "text_original": "This week has made one thing clear: relying exclusively on closed, US-based labs is a growing risk for independent research and European builders.\n\nIf you're looking for a practical alternative, I strongly recommend checking out @MistralAI's open model inference API.\n\nFor those of us based in France and the EU who need GDPR and Zero Data Retention (ZDR) compliance without sacrificing capability, Mistral now hosts a strong lineup of open-weight models, including GLM 5.4, DeepSeek, Mistral Large 4, and more.\n\nI’m experimenting with GLM 5.4 on their API right now. Open weights paired with sovereign, compliant European infrastructure isn’t just a nice-to-have anymore: it’s how we at Symbolic Software intend to keep our work independent.\n\nWhat open models are you running in production or research right now?",
+      "text_ar": "ناديم كوبيسي شايف إن الاعتماد على معامل أمريكية مغلقة بس فيه مخاطرة للبحث المستقل. بيرشّح واجهة Mistral للنماذج المفتوحة الأوزان، وبيقول إنه بيجرّب GLM 5.4 عليها.",
+      "screenshot": "tweets/img/3-2131432777207702011.png",
+      "tags": [
+        "ai-cryptography",
+        "open-models",
+        "research"
+      ],
+      "evidence_level": "primary-source",
+      "claim_type": "opinion",
+      "cites": [],
+      "explain_ar": "رأي وتجربة شخصية. كلامه عن GDPR أو عدم الاحتفاظ بالبيانات مش تأكيد لشروط Mistral أو لأي نموذج أو خطة. لو ده شرط في شغلك، راجع اتفاقك وإعدادات الخدمة قبل إرسال بيانات حساسة.",
+      "added_at": "2026-12-11T22:20:00+03:00"
+    },
+    {
+      "id": "2131427398076014968",
+      "url": "https://x.com/eastdakota/status/2131427398076014968",
+      "author_handle": "eastdakota",
+      "author_name": "Matthew Prince",
+      "author_type": "company",
+      "kind": "tweet",
+      "posted_at": "2026-12-11T19:34:00+03:00",
+      "lang": "en",
+      "text_original": "How we're making sure all @Cloudflare customers are prepared for the shift to post-quantum cryptography for free.",
+      "text_ar": "ماثيو برنس أعاد نشر خطة كلاودفلير وقال إن الشركة بتجهّز العملاء للانتقال من غير رسوم.",
+      "screenshot": "tweets/img/2-2131427398076014968.png",
+      "tags": [
+        "tls",
+        "pqc",
+        "cloudflare",
+        "certificates"
+      ],
+      "evidence_level": "primary-source",
+      "claim_type": "verified",
+      "cites": [
+        "https://blog.cloudflare.com/pq-your-domain/",
+        "https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/"
+      ],
+      "explain_ar": "إعادة نشر لنفس إعلان الشركة، مش تأكيد مستقل أو ضمان إن كل خدمة مرتبطة بالانتقال مجانية. Universal SSL مجاني، وإعادة الإصدار للشهادات اللي الشركة بتديرها تلقائية. اللي رافع شهادة متأثرة بنفسه عليه إجراء منفصل.",
+      "added_at": "2026-12-11T22:20:00+03:00",
+      "story": "rsa-pqc-2026-12"
+    },
     {
       "id": "2131375424819134487",
       "url": "https://x.com/matthew_d_green/status/2131375424819134487",
