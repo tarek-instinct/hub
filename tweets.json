@@ -1,6 +1,29 @@
 {
-  "updated_at": "2026-12-11T22:20:00+03:00",
+  "updated_at": "2026-12-12T07:29:00+03:00",
   "tweets": [
+    {
+      "id": "2131597329644073156",
+      "url": "https://x.com/eastdakota/status/2131597329644073156",
+      "author_handle": "eastdakota",
+      "author_name": "Matthew Prince",
+      "author_type": "company",
+      "kind": "tweet",
+      "posted_at": "2026-12-12T06:49:00+03:00",
+      "lang": "en",
+      "text_original": "This. 100% this.",
+      "text_ar": "ماثيو برنس بيؤيد كلام منيب في النقاش عن طلب دليل على وجود مشكلة في تشفير التوقيعات في بيتكوين قبل أي ترقية.",
+      "screenshot": "tweets/img/1-2131597329644073156.png",
+      "tags": [
+        "bitcoin",
+        "opinion",
+        "cryptography"
+      ],
+      "evidence_level": "opinion",
+      "claim_type": "opinion",
+      "cites": [],
+      "explain_ar": "برنس هنا بيقول إنه متفق مع منيب. الجزء الظاهر من كلام منيب بيقول إنه هو كمان عايز يشوف دليل أو تفاصيل أكتر؛ باقي الاقتباس مش ظاهر. ده موقف في النقاش، مش دليل تقني ولا تأكيد مستقل لمشكلة في بيتكوين ولا تغيير سياسة من كلاودفلير.",
+      "added_at": "2026-12-12T07:29:00+03:00"
+    },
     {
       "id": "2131443078518972906",
       "url": "https://x.com/Cloudflare/status/2131443078518972906",
