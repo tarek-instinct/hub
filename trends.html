@@ -215,6 +215,10 @@
   function apply(){ var a=Object.keys(selT).length,b=Object.keys(selK).length,n=0; cards.forEach(function(c){ var on=(!a||selT[c.dataset.trend])&&(!b||selK[c.dataset.kind]); c.style.display=on?'':'none'; if(on)n++; }); document.getElementById('fcount').textContent=(a||b)?('بيعرض '+n+' من '+cards.length):('كل البنود: '+cards.length); }
   document.getElementById('fclear').addEventListener('click',function(){ for(var t in selT)delete selT[t];for(var k in selK)delete selK[k]; [].forEach.call(document.querySelectorAll('.chip'),function(b){b.setAttribute('aria-pressed','false')}); apply(); });
   apply();
+  if (location.hash) {
+    const card = document.getElementById(location.hash.slice(1));
+    if (card) card.scrollIntoView();
+  }
 })();
 </script>
 </body>
