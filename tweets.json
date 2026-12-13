@@ -1,6 +1,30 @@
 {
-  "updated_at": "2026-12-12T07:29:00+03:00",
+  "updated_at": "2026-12-13T19:41:00+03:00",
   "tweets": [
+    {
+      "id": "2132117638822101145",
+      "url": "https://x.com/unclebobmartin/status/2132117638822101145",
+      "author_handle": "unclebobmartin",
+      "author_name": "Uncle Bob Martin",
+      "author_type": "researcher",
+      "kind": "tweet",
+      "posted_at": "2026-12-13T17:17:00+03:00",
+      "lang": "en",
+      "text_original": "Every day there's a new idea.  Something new I can do with the bots.\nSome new configuration of bots and tools.  Some new MCP I can use to\nconnect to my tools.\n\nIt's exhausting.  It's exhilarating.  It's unbelievable.\n\nThis is way beyond star trek.  It's a lot closer to HAL.",
+      "text_ar": "كل يوم فيه فكرة جديدة. حاجة جديدة أقدر أعملها بالبوتات. توليفة جديدة من البوتات والأدوات. أو وصلة MCP جديدة أقدر أوصّل بيها أدواتي.\n\nالموضوع مُرهق. ومُثير. ومش معقول.\n\nده أبعد بكتير من Star Trek. أقرب بكتير لـHAL.",
+      "screenshot": "tweets/img/1-2132117638822101145.png",
+      "tags": [
+        "software-engineering",
+        "ai-agents",
+        "mcp",
+        "opinion"
+      ],
+      "evidence_level": "opinion",
+      "claim_type": "opinion",
+      "cites": [],
+      "explain_ar": "دي انطباعات روبرت «أنكل بوب» مارتن عن سرعة تطوّر توصيل الوكلاء بالأدوات، مش إعلان منتج. MCP بروتوكول بيسهّل ربط المساعد بالأدوات ومصادر البيانات. وHAL هو الكمبيوتر في فيلم «2001: A Space Odyssey».",
+      "added_at": "2026-12-13T19:41:00+03:00"
+    },
     {
       "id": "2131597329644073156",
       "url": "https://x.com/eastdakota/status/2131597329644073156",
