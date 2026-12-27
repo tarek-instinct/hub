@@ -422,7 +422,8 @@ expect(await calculatePrice(sampleOrder)).toStrictEqual(153)</code></pre><p dir=
       const doc=new DOMParser().parseFromString(await r.text(),'text/html');
       const root=doc.getElementById('fowler-fragment');
       const cards=root ? [...root.children] : [];
-      if(!cards.length || new Set(cards.map(c=>c.id)).size!==cards.length || cards.some(c=>!c.matches('.card[id^="fowler-"]')||document.getElementById(c.id))) continue;
+      const ids=cards.map(c=>c.id).filter(Boolean);
+      if(!cards.length || new Set(ids).size!==ids.length || cards.some(c=>!c.matches('.card')||(c.id&&document.getElementById(c.id)))) continue;
       slot.replaceWith(...cards);
       const target=cards.find(c=>c.id===location.hash.slice(1));
       if(target) target.scrollIntoView();
