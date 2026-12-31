@@ -81,7 +81,8 @@
     border-radius:8px; padding:5px 9px;
   }
   .src-link { font-size:11px; color:var(--brand); margin-top:7px; display:inline-block; text-decoration:underline; text-underline-offset:3px; }
-  html.dark a, html.dark .src-link { color:#8fd0c2; }
+  .card p a:not(.src-link), .card li a:not(.src-link), .card blockquote a:not(.src-link), .card dd a:not(.src-link) { color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+  html.dark a, html.dark .src-link, html.dark .card p a:not(.src-link), html.dark .card li a:not(.src-link), html.dark .card blockquote a:not(.src-link), html.dark .card dd a:not(.src-link) { color:#8fd0c2; }
   blockquote { margin:9px 0; padding:8px 11px; border-inline-start:3px solid var(--brand-soft-border); background:var(--panel); border-radius:6px; }
   blockquote p { margin-top:5px; }
   blockquote p:first-child { margin-top:0; }
